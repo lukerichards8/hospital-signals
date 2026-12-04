@@ -1004,10 +1004,894 @@
 </div>
 </div>
 </section>
+<section class="dv-turn" id="t4">
+<div class="dv-thd"><a class="dv-tid" href="#t4">4</a><span class="dv-tname">Above the fold, back to 1d's simplicity</span></div>
+<p class="dv-sub">Three versions of the top of the screen in the style of <a class="dv-oid" href="#1d">1d</a>: a title that says whether next week is busier, lighter or typical, three numbers, and bars. Bars are weeks (the forecast is weekly), labeled by the date each week starts; the forecast week is the dark bar marked “Forecast”, and the dashed box is the week whose report has not come in yet. Everything below the fold is the same as <a class="dv-oid" href="#3a">3a</a>; Info works the same way.</p>
+<div class="dv-opts">
+<div class="dv-opt" id="4a">
+<div class="dv-olabel"><a class="dv-oid" href="#4a">4a</a>Simple: total load, forecast week highlighted</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div ref="{{ p4a.ref }}" style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased">
+<sc-if value="{{ p4a.isOv }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+      <div style="font-size:17px;font-weight:700;letter-spacing:-0.01em">{{ p4a.hosp.name }}</div>
+      <div style="font-size:13px;color:#77718f">{{ p4a.hosp.place }}</div>
+    </div>
+    <button onClick="{{ p4a.openInfo }}" aria-label="About the data and model" style="flex:none;display:flex;align-items:center;gap:5px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:5px 11px 5px 8px;font:600 12px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer"><span style="width:15px;height:15px;border-radius:50%;border:1.5px solid #7464c4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;box-sizing:border-box">i</span>Info</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#77718f"><span>{{ p4a.kicker }}</span><span style="width:3px;height:3px;background:#b6aee0"></span><span>{{ p4a.week }}</span></div>
+    <div style="font-size:40px;line-height:1.04;font-weight:500;letter-spacing:-0.035em;text-wrap:balance">{{ p4a.hero.t1 }} <span style="background:linear-gradient(90deg,#3d3275,#7464c4);-webkit-background-clip:text;background-clip:text;color:transparent">{{ p4a.hero.t2 }}</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+    <sc-for list="{{ p4a.hero.stats }}" as="st" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:{{ st.c }};white-space:nowrap">{{ st.v }}</div><div style="font-size:12px;color:#77718f">{{ st.l }}</div></div></sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="position:relative;height:118px;display:flex;align-items:flex-end;gap:6px;padding-top:18px">
+      <div style="position:absolute;left:0;right:0;bottom:{{ p4a.hero.typ }};border-top:1px dashed #a9a2cf;z-index:1"></div>
+      <sc-for list="{{ p4a.hero.bars }}" as="b" hint-placeholder-count="9">
+        <div style="flex:1;min-width:0;height:100%;position:relative">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:{{ b.h }};background:{{ b.c }};border:{{ b.bd }};box-sizing:border-box;border-radius:3px 3px 0 0"></div>
+          <div style="display:{{ b.tagD }};position:absolute;left:-6px;right:-6px;bottom:calc({{ b.h }} + 4px);text-align:center;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:{{ b.tagC }}">{{ b.tag }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:6px">
+      <sc-for list="{{ p4a.hero.bars }}" as="b" hint-placeholder-count="9"><div style="flex:1;min-width:0;text-align:center;font-size:10px;color:{{ b.fc }};font-weight:{{ b.fw }};white-space:nowrap">{{ b.label }}</div></sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:11px;color:#8a85a3">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:1px dashed #a9a2cf"></span>{{ p4a.hero.typLabel }}</div>
+      <div style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border:1.5px dashed #c9c2e6;box-sizing:border-box;border-radius:2px"></span>Not reported yet</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:15px;font-weight:600">Utah illness mix, next week</div><div style="font-size:11px;color:#8a85a3">admissions</div></div>
+    <sc-for list="{{ p4a.illness }}" as="il" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:14px;font-weight:600;width:56px">{{ il.name }}</div><div style="font-size:18px;font-weight:600;letter-spacing:-0.02em">{{ il.pred }}</div><div style="font-size:12px;color:#8a85a3;flex:1">likely {{ il.range }}</div><div style="font-size:12px;font-weight:700;color:{{ il.vsColor }}">{{ il.vs }}</div></div>
+        <div style="position:relative;height:10px;border-radius:3px;background:#f1eff7">
+          <div style="position:absolute;top:0;bottom:0;left:{{ il.lowL }};width:{{ il.rangeW }};background:#ddd8ef;border-radius:3px"></div>
+          <div style="position:absolute;top:2px;bottom:2px;left:0;width:{{ il.barW }};background:{{ il.barC }};border-radius:2px"></div>
+          <div style="position:absolute;top:-3px;bottom:-3px;left:{{ il.typL }};width:2px;background:#2b2550"></div>
+        </div>
+      </div>
+    </sc-for>
+    <div style="font-size:11px;color:#77718f">Dark bar: forecast · light band: likely range · tick: typical for this week</div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em">Signals</div><div style="font-size:12px;color:#8a85a3;line-height:1.4">Bars show how much each signal moves next week's forecast, compared with leaving it out.</div></div>
+    <sc-for list="{{ p4a.signals }}" as="s" hint-placeholder-count="7">
+      <button onClick="{{ s.open }}" style="text-align:left;font-family:inherit;color:inherit;border:1px solid #e8e6ef;border-radius:14px;background:#fbfbfc;padding:15px 15px 13px;display:flex;flex-direction:column;gap:11px;cursor:pointer;width:100%">
+        <div style="display:flex;gap:12px;align-items:flex-start;width:100%">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:12px;font-weight:600;color:#77718f">{{ s.name }}</div>
+            <div style="font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;text-wrap:pretty">{{ s.headline }}</div>
+          </div>
+          <svg width="56" height="28" viewBox="0 0 56 28" style="flex:none;margin-top:4px;overflow:visible" aria-hidden="true"><path d="{{ s.spark }}" style="fill:none;stroke:#6656ab;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"></path></svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #eeecf3;width:100%">
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a85a3">Effect on next week's forecast</div>
+            <sc-if value="{{ s.hasEff }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <sc-for list="{{ s.effects }}" as="e" hint-placeholder-count="1">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%"><span style="font-size:12px;color:#5d5779;width:104px;flex:none">{{ e.t }}</span><span style="flex:1;height:6px;border-radius:3px;background:#f1eff7;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ e.w }};background:{{ e.c }};border-radius:3px"></span></span><span style="font-size:12.5px;font-weight:700;color:{{ e.c }};width:46px;text-align:right">{{ e.v }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ s.noEff }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#8a85a3">Not used by the forecast · context only</div></sc-if>
+        </div>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ p4a.isDet }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <button onClick="{{ p4a.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Overview</button>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">{{ p4a.sel.name }}</div>
+    <div style="font-size:16px;line-height:1.45;color:#6e6888;text-wrap:pretty">{{ p4a.sel.headline }}</div>
+  </div>
+  <div style="padding:16px;background:#f7f6fc;border-radius:12px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6656ab">In the forecast</div>
+    <sc-if value="{{ p4a.sel.hasEff }}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{ p4a.sel.effects }}" as="e" hint-placeholder-count="1">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;color:#3a3360;width:112px;flex:none">{{ e.t }}</span><span style="flex:1;height:8px;border-radius:3px;background:#e9e6f3;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ e.w }};background:{{ e.c }};border-radius:3px"></span></span><span style="font-size:14px;font-weight:700;color:{{ e.c }};width:48px;text-align:right">{{ e.v }}</span></div>
+      </sc-for>
+    </sc-if>
+    <div style="font-size:13px;line-height:1.5;color:#5d5779;text-wrap:pretty">{{ p4a.sel.effNote }}</div>
+  </div>
+  <sc-if value="{{ p4a.sel.hasChart }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;color:#8a85a3">{{ p4a.sel.unit }}</div>
+    <svg viewBox="0 0 358 150" width="100%" style="display:block;overflow:visible" role="img" aria-label="This season compared with last season">
+      <line x1="0" y1="150" x2="358" y2="150" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p4a.sel.ly }}" style="fill:none;stroke:#b6aee0;stroke-width:1.5;stroke-dasharray:4 4"></path>
+      <path d="{{ p4a.sel.line }}" style="fill:none;stroke:#5b4aa8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p4a.sel.from }}</span><span>{{ p4a.sel.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #5b4aa8"></span>{{ p4a.sel.curLabel }}</div>
+      <sc-if value="{{ p4a.sel.hasLy }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #b6aee0"></span>Same weeks last year</div></sc-if>
+    </div>
+  </div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;padding-bottom:6px">Current readings</div>
+    <sc-for list="{{ p4a.sel.readings }}" as="rd" hint-placeholder-count="3">
+      <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #eeecf3">
+        <div style="flex:1;min-width:0;font-size:14px;color:#3a3360">{{ rd.label }}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><div style="font-size:14px;font-weight:700">{{ rd.value }}</div><div style="font-size:11.5px;color:#8a85a3;text-align:right">{{ rd.note }}</div></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">{{ p4a.sel.why }}</div>
+  <sc-if value="{{ p4a.sel.hasActions }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Suggested actions</div>
+    <sc-for list="{{ p4a.sel.actions }}" as="a" hint-placeholder-count="2">
+      <button onClick="{{ a.toggle }}" style="text-align:left;font-family:inherit;display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1px solid #e8e6ef;border-radius:12px;background:#fbfbfc;cursor:pointer;width:100%">
+        <span style="flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid #9d94c9;border-radius:4px;background:{{ a.box }};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{ a.check }}</span>
+        <span style="font-size:14px;line-height:1.45;color:{{ a.fg }};text-decoration:{{ a.deco }};text-wrap:pretty">{{ a.text }}</span>
+      </button>
+    </sc-for>
+  </div>
+  </sc-if>
+  <div style="font:11px/1.5 ui-monospace,Menlo,monospace;color:#8a85a3;padding-top:4px;border-top:1px solid #eeecf3">Source · {{ p4a.sel.source }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ p4a.isInfo }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:26px">
+  <button onClick="{{ p4a.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Back</button>
+  <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">How this works</div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a85a3">Settings · hospital</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <sc-for list="{{ p4a.hosps }}" as="h" hint-placeholder-count="3"><button onClick="{{ h.pick }}" style="border:1px solid {{ h.bd }};border-radius:999px;padding:7px 12px;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }}">{{ h.short }}</button></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Where the data comes from</div>
+    <div style="font-size:13.5px;line-height:1.5;color:#6e6888;text-wrap:pretty">14 public sources, refreshed daily or weekly. Solid lines feed the forecast; dashed lines are shown for context.</div>
+    <div style="position:relative;height:500px">
+      <svg viewBox="0 0 358 500" width="358" height="500" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">
+        <sc-for list="{{ p4a.sources }}" as="src" hint-placeholder-count="14"><path d="{{ src.path }}" style="fill:none;stroke:{{ src.c }};stroke-width:1.6;stroke-dasharray:{{ src.dash }};opacity:{{ src.op }}"></path></sc-for>
+      </svg>
+      <sc-for list="{{ p4a.sources }}" as="src" hint-placeholder-count="14">
+        <div style="position:absolute;left:0;top:{{ src.top }};width:116px;display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#2b2550;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:{{ src.c }};flex:none"></span>{{ src.name }}</div>
+          <div style="font-size:9.5px;color:#8a85a3;padding-left:12px;white-space:nowrap">{{ src.what }}</div>
+        </div>
+      </sc-for>
+      <div style="position:absolute;left:262px;top:205px;width:96px;height:90px;border-radius:14px;background:linear-gradient(160deg,#3d3275,#7464c4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 8px 24px rgba(61,50,117,.3)">
+        <div style="font-size:12px;font-weight:700">Forecast</div><div style="font-size:10px;opacity:.85">model</div><div style="font-size:10px;opacity:.85">→ this app</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#77718f">
+      <sc-for list="{{ p4a.legend }}" as="lg" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:{{ lg.c }}"></span>{{ lg.name }}</div></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">The model</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Each Saturday, a separate model for each measure predicts next week from everything known that day: the last three weeks, the same weeks in past years, holidays, and the outside signals that proved useful for that measure. It is a ridge regression, a linear model kept deliberately simple so a few years of weekly data can't fool it. It is retrained every week, and the likely range comes from its own past misses.</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Public per-hospital reporting stopped in April 2024, so hospital numbers today are the Utah forecast times that hospital's past share. Connecting a hospital's own census replaces the estimate with a true forecast.</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Predictive power</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888">How much smaller its misses were than “next week = this week”, tested on weeks it had never seen.</div>
+    <sc-for list="{{ p4a.acc }}" as="a" hint-placeholder-count="6">
+      <div style="display:flex;flex-direction:column;gap:5px;padding:8px 0;border-bottom:1px solid #eeecf3">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><span style="font-weight:600">{{ a.name }}</span><span style="color:#8a85a3">typical miss {{ a.miss }}</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:8px;border-radius:3px;background:#f1eff7;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ a.w }};background:#5b4aa8;border-radius:3px"></span></span><span style="font-size:13px;font-weight:700;color:#5b4aa8;width:78px;text-align:right">{{ a.better }} better</span></div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Replay · winter 2023–24</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888;text-wrap:pretty">{{ p4a.rp.who }}: each week's forecast, made the week before, against what actually happened. Real per-hospital reports.</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+      <sc-for list="{{ p4a.metrics }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="border:0;border-radius:7px;padding:7px 0;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }};box-shadow:{{ m.shadow }}">{{ m.label }}</button></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600;color:#5b4aa8">{{ p4a.rp.mape }}</div><div style="font-size:12px;color:#77718f">typical miss</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p4a.rp.peak }}</div><div style="font-size:12px;color:#77718f">actual peak</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p4a.rp.peakF }}</div><div style="font-size:12px;color:#77718f">forecast that week</div></div>
+    </div>
+    <div style="font-size:12px;color:#8a85a3">{{ p4a.rp.unit }}</div>
+    <svg viewBox="0 0 358 160" width="100%" style="display:block;overflow:visible" role="img" aria-label="Weekly forecast compared with actual load, winter 2023 to 2024">
+      <line x1="0" y1="160" x2="358" y2="160" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p4a.rp.actual }}" style="fill:none;stroke:#2b2550;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+      <path d="{{ p4a.rp.pred }}" style="fill:none;stroke:#7464c4;stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p4a.rp.from }}</span><span>{{ p4a.rp.lo }} – {{ p4a.rp.hi }}</span><span>{{ p4a.rp.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #2b2550"></span>Actual</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #7464c4"></span>Forecast made the week before</div>
+    </div>
+  </div>
+  <div style="font-size:11.5px;line-height:1.5;color:#8a85a3">{{ p4a.asof }}</div>
+</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+<div class="dv-opt" id="4b">
+<div class="dv-olabel"><a class="dv-oid" href="#4b">4b</a>ER visits stacked by illness</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div ref="{{ p4b.ref }}" style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased">
+<sc-if value="{{ p4b.isOv }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+      <div style="font-size:17px;font-weight:700;letter-spacing:-0.01em">{{ p4b.hosp.name }}</div>
+      <div style="font-size:13px;color:#77718f">{{ p4b.hosp.place }}</div>
+    </div>
+    <button onClick="{{ p4b.openInfo }}" aria-label="About the data and model" style="flex:none;display:flex;align-items:center;gap:5px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:5px 11px 5px 8px;font:600 12px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer"><span style="width:15px;height:15px;border-radius:50%;border:1.5px solid #7464c4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;box-sizing:border-box">i</span>Info</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#77718f"><span>{{ p4b.kicker }}</span><span style="width:3px;height:3px;background:#b6aee0"></span><span>{{ p4b.week }}</span></div>
+    <div style="font-size:40px;line-height:1.04;font-weight:500;letter-spacing:-0.035em;text-wrap:balance">{{ p4b.hero.t1 }} <span style="background:linear-gradient(90deg,#3d3275,#7464c4);-webkit-background-clip:text;background-clip:text;color:transparent">{{ p4b.hero.t2 }}</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+    <sc-for list="{{ p4b.hero.stats }}" as="st" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:{{ st.c }};white-space:nowrap">{{ st.v }}</div><div style="font-size:12px;color:#77718f">{{ st.l }}</div></div></sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="position:relative;height:130px;display:flex;align-items:flex-end;gap:6px;padding-top:18px">
+      <sc-for list="{{ p4b.stk.bars }}" as="b" hint-placeholder-count="9">
+        <div style="flex:1;min-width:0;height:100%;position:relative">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:{{ b.h }};border:{{ b.bd }};box-sizing:border-box;border-radius:3px 3px 0 0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;opacity:{{ b.op }}">
+            <sc-for list="{{ b.parts }}" as="pt" hint-placeholder-count="3"><div style="flex:none;height:{{ pt.hh }};background:{{ pt.c }}"></div></sc-for>
+          </div>
+          <div style="display:{{ b.tagD }};position:absolute;left:-6px;right:-6px;bottom:calc({{ b.h }} + 4px);text-align:center;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:{{ b.tagC }}">Forecast</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:6px">
+      <sc-for list="{{ p4b.hero.bars }}" as="b" hint-placeholder-count="9"><div style="flex:1;min-width:0;text-align:center;font-size:10px;color:{{ b.fc }};font-weight:{{ b.fw }};white-space:nowrap">{{ b.label }}</div></sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:11px;color:#77718f">
+      <sc-for list="{{ p4b.stk.legend }}" as="lg" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:{{ lg.c }}"></span>{{ lg.n }}</div></sc-for>
+      <div style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border:1.5px dashed #c9c2e6;box-sizing:border-box;border-radius:2px"></span>Not reported yet</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:15px;font-weight:600">Utah illness mix, next week</div><div style="font-size:11px;color:#8a85a3">admissions</div></div>
+    <sc-for list="{{ p4b.illness }}" as="il" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:14px;font-weight:600;width:56px">{{ il.name }}</div><div style="font-size:18px;font-weight:600;letter-spacing:-0.02em">{{ il.pred }}</div><div style="font-size:12px;color:#8a85a3;flex:1">likely {{ il.range }}</div><div style="font-size:12px;font-weight:700;color:{{ il.vsColor }}">{{ il.vs }}</div></div>
+        <div style="position:relative;height:10px;border-radius:3px;background:#f1eff7">
+          <div style="position:absolute;top:0;bottom:0;left:{{ il.lowL }};width:{{ il.rangeW }};background:#ddd8ef;border-radius:3px"></div>
+          <div style="position:absolute;top:2px;bottom:2px;left:0;width:{{ il.barW }};background:{{ il.barC }};border-radius:2px"></div>
+          <div style="position:absolute;top:-3px;bottom:-3px;left:{{ il.typL }};width:2px;background:#2b2550"></div>
+        </div>
+      </div>
+    </sc-for>
+    <div style="font-size:11px;color:#77718f">Dark bar: forecast · light band: likely range · tick: typical for this week</div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em">Signals</div><div style="font-size:12px;color:#8a85a3;line-height:1.4">Bars show how much each signal moves next week's forecast, compared with leaving it out.</div></div>
+    <sc-for list="{{ p4b.signals }}" as="s" hint-placeholder-count="7">
+      <button onClick="{{ s.open }}" style="text-align:left;font-family:inherit;color:inherit;border:1px solid #e8e6ef;border-radius:14px;background:#fbfbfc;padding:15px 15px 13px;display:flex;flex-direction:column;gap:11px;cursor:pointer;width:100%">
+        <div style="display:flex;gap:12px;align-items:flex-start;width:100%">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:12px;font-weight:600;color:#77718f">{{ s.name }}</div>
+            <div style="font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;text-wrap:pretty">{{ s.headline }}</div>
+          </div>
+          <svg width="56" height="28" viewBox="0 0 56 28" style="flex:none;margin-top:4px;overflow:visible" aria-hidden="true"><path d="{{ s.spark }}" style="fill:none;stroke:#6656ab;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"></path></svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #eeecf3;width:100%">
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a85a3">Effect on next week's forecast</div>
+            <sc-if value="{{ s.hasEff }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <sc-for list="{{ s.effects }}" as="e" hint-placeholder-count="1">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%"><span style="font-size:12px;color:#5d5779;width:104px;flex:none">{{ e.t }}</span><span style="flex:1;height:6px;border-radius:3px;background:#f1eff7;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ e.w }};background:{{ e.c }};border-radius:3px"></span></span><span style="font-size:12.5px;font-weight:700;color:{{ e.c }};width:46px;text-align:right">{{ e.v }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ s.noEff }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#8a85a3">Not used by the forecast · context only</div></sc-if>
+        </div>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ p4b.isDet }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <button onClick="{{ p4b.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Overview</button>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">{{ p4b.sel.name }}</div>
+    <div style="font-size:16px;line-height:1.45;color:#6e6888;text-wrap:pretty">{{ p4b.sel.headline }}</div>
+  </div>
+  <div style="padding:16px;background:#f7f6fc;border-radius:12px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6656ab">In the forecast</div>
+    <sc-if value="{{ p4b.sel.hasEff }}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{ p4b.sel.effects }}" as="e" hint-placeholder-count="1">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;color:#3a3360;width:112px;flex:none">{{ e.t }}</span><span style="flex:1;height:8px;border-radius:3px;background:#e9e6f3;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ e.w }};background:{{ e.c }};border-radius:3px"></span></span><span style="font-size:14px;font-weight:700;color:{{ e.c }};width:48px;text-align:right">{{ e.v }}</span></div>
+      </sc-for>
+    </sc-if>
+    <div style="font-size:13px;line-height:1.5;color:#5d5779;text-wrap:pretty">{{ p4b.sel.effNote }}</div>
+  </div>
+  <sc-if value="{{ p4b.sel.hasChart }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;color:#8a85a3">{{ p4b.sel.unit }}</div>
+    <svg viewBox="0 0 358 150" width="100%" style="display:block;overflow:visible" role="img" aria-label="This season compared with last season">
+      <line x1="0" y1="150" x2="358" y2="150" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p4b.sel.ly }}" style="fill:none;stroke:#b6aee0;stroke-width:1.5;stroke-dasharray:4 4"></path>
+      <path d="{{ p4b.sel.line }}" style="fill:none;stroke:#5b4aa8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p4b.sel.from }}</span><span>{{ p4b.sel.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #5b4aa8"></span>{{ p4b.sel.curLabel }}</div>
+      <sc-if value="{{ p4b.sel.hasLy }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #b6aee0"></span>Same weeks last year</div></sc-if>
+    </div>
+  </div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;padding-bottom:6px">Current readings</div>
+    <sc-for list="{{ p4b.sel.readings }}" as="rd" hint-placeholder-count="3">
+      <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #eeecf3">
+        <div style="flex:1;min-width:0;font-size:14px;color:#3a3360">{{ rd.label }}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><div style="font-size:14px;font-weight:700">{{ rd.value }}</div><div style="font-size:11.5px;color:#8a85a3;text-align:right">{{ rd.note }}</div></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">{{ p4b.sel.why }}</div>
+  <sc-if value="{{ p4b.sel.hasActions }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Suggested actions</div>
+    <sc-for list="{{ p4b.sel.actions }}" as="a" hint-placeholder-count="2">
+      <button onClick="{{ a.toggle }}" style="text-align:left;font-family:inherit;display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1px solid #e8e6ef;border-radius:12px;background:#fbfbfc;cursor:pointer;width:100%">
+        <span style="flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid #9d94c9;border-radius:4px;background:{{ a.box }};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{ a.check }}</span>
+        <span style="font-size:14px;line-height:1.45;color:{{ a.fg }};text-decoration:{{ a.deco }};text-wrap:pretty">{{ a.text }}</span>
+      </button>
+    </sc-for>
+  </div>
+  </sc-if>
+  <div style="font:11px/1.5 ui-monospace,Menlo,monospace;color:#8a85a3;padding-top:4px;border-top:1px solid #eeecf3">Source · {{ p4b.sel.source }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ p4b.isInfo }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:26px">
+  <button onClick="{{ p4b.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Back</button>
+  <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">How this works</div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a85a3">Settings · hospital</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <sc-for list="{{ p4b.hosps }}" as="h" hint-placeholder-count="3"><button onClick="{{ h.pick }}" style="border:1px solid {{ h.bd }};border-radius:999px;padding:7px 12px;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }}">{{ h.short }}</button></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Where the data comes from</div>
+    <div style="font-size:13.5px;line-height:1.5;color:#6e6888;text-wrap:pretty">14 public sources, refreshed daily or weekly. Solid lines feed the forecast; dashed lines are shown for context.</div>
+    <div style="position:relative;height:500px">
+      <svg viewBox="0 0 358 500" width="358" height="500" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">
+        <sc-for list="{{ p4b.sources }}" as="src" hint-placeholder-count="14"><path d="{{ src.path }}" style="fill:none;stroke:{{ src.c }};stroke-width:1.6;stroke-dasharray:{{ src.dash }};opacity:{{ src.op }}"></path></sc-for>
+      </svg>
+      <sc-for list="{{ p4b.sources }}" as="src" hint-placeholder-count="14">
+        <div style="position:absolute;left:0;top:{{ src.top }};width:116px;display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#2b2550;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:{{ src.c }};flex:none"></span>{{ src.name }}</div>
+          <div style="font-size:9.5px;color:#8a85a3;padding-left:12px;white-space:nowrap">{{ src.what }}</div>
+        </div>
+      </sc-for>
+      <div style="position:absolute;left:262px;top:205px;width:96px;height:90px;border-radius:14px;background:linear-gradient(160deg,#3d3275,#7464c4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 8px 24px rgba(61,50,117,.3)">
+        <div style="font-size:12px;font-weight:700">Forecast</div><div style="font-size:10px;opacity:.85">model</div><div style="font-size:10px;opacity:.85">→ this app</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#77718f">
+      <sc-for list="{{ p4b.legend }}" as="lg" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:{{ lg.c }}"></span>{{ lg.name }}</div></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">The model</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Each Saturday, a separate model for each measure predicts next week from everything known that day: the last three weeks, the same weeks in past years, holidays, and the outside signals that proved useful for that measure. It is a ridge regression, a linear model kept deliberately simple so a few years of weekly data can't fool it. It is retrained every week, and the likely range comes from its own past misses.</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Public per-hospital reporting stopped in April 2024, so hospital numbers today are the Utah forecast times that hospital's past share. Connecting a hospital's own census replaces the estimate with a true forecast.</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Predictive power</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888">How much smaller its misses were than “next week = this week”, tested on weeks it had never seen.</div>
+    <sc-for list="{{ p4b.acc }}" as="a" hint-placeholder-count="6">
+      <div style="display:flex;flex-direction:column;gap:5px;padding:8px 0;border-bottom:1px solid #eeecf3">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><span style="font-weight:600">{{ a.name }}</span><span style="color:#8a85a3">typical miss {{ a.miss }}</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:8px;border-radius:3px;background:#f1eff7;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ a.w }};background:#5b4aa8;border-radius:3px"></span></span><span style="font-size:13px;font-weight:700;color:#5b4aa8;width:78px;text-align:right">{{ a.better }} better</span></div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Replay · winter 2023–24</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888;text-wrap:pretty">{{ p4b.rp.who }}: each week's forecast, made the week before, against what actually happened. Real per-hospital reports.</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+      <sc-for list="{{ p4b.metrics }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="border:0;border-radius:7px;padding:7px 0;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }};box-shadow:{{ m.shadow }}">{{ m.label }}</button></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600;color:#5b4aa8">{{ p4b.rp.mape }}</div><div style="font-size:12px;color:#77718f">typical miss</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p4b.rp.peak }}</div><div style="font-size:12px;color:#77718f">actual peak</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p4b.rp.peakF }}</div><div style="font-size:12px;color:#77718f">forecast that week</div></div>
+    </div>
+    <div style="font-size:12px;color:#8a85a3">{{ p4b.rp.unit }}</div>
+    <svg viewBox="0 0 358 160" width="100%" style="display:block;overflow:visible" role="img" aria-label="Weekly forecast compared with actual load, winter 2023 to 2024">
+      <line x1="0" y1="160" x2="358" y2="160" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p4b.rp.actual }}" style="fill:none;stroke:#2b2550;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+      <path d="{{ p4b.rp.pred }}" style="fill:none;stroke:#7464c4;stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p4b.rp.from }}</span><span>{{ p4b.rp.lo }} – {{ p4b.rp.hi }}</span><span>{{ p4b.rp.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #2b2550"></span>Actual</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #7464c4"></span>Forecast made the week before</div>
+    </div>
+  </div>
+  <div style="font-size:11.5px;line-height:1.5;color:#8a85a3">{{ p4b.asof }}</div>
+</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+<div class="dv-opt" id="4c">
+<div class="dv-olabel"><a class="dv-oid" href="#4c">4c</a>Utah admissions stacked by illness</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div ref="{{ p4c.ref }}" style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased">
+<sc-if value="{{ p4c.isOv }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+      <div style="font-size:17px;font-weight:700;letter-spacing:-0.01em">{{ p4c.hosp.name }}</div>
+      <div style="font-size:13px;color:#77718f">{{ p4c.hosp.place }}</div>
+    </div>
+    <button onClick="{{ p4c.openInfo }}" aria-label="About the data and model" style="flex:none;display:flex;align-items:center;gap:5px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:5px 11px 5px 8px;font:600 12px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer"><span style="width:15px;height:15px;border-radius:50%;border:1.5px solid #7464c4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;box-sizing:border-box">i</span>Info</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#77718f"><span>{{ p4c.kicker }}</span><span style="width:3px;height:3px;background:#b6aee0"></span><span>{{ p4c.week }}</span></div>
+    <div style="font-size:40px;line-height:1.04;font-weight:500;letter-spacing:-0.035em;text-wrap:balance">{{ p4c.hero.t1 }} <span style="background:linear-gradient(90deg,#3d3275,#7464c4);-webkit-background-clip:text;background-clip:text;color:transparent">{{ p4c.hero.t2 }}</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+    <sc-for list="{{ p4c.hero.stats }}" as="st" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:{{ st.c }};white-space:nowrap">{{ st.v }}</div><div style="font-size:12px;color:#77718f">{{ st.l }}</div></div></sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="position:relative;height:130px;display:flex;align-items:flex-end;gap:6px;padding-top:18px">
+      <sc-for list="{{ p4c.stk.bars }}" as="b" hint-placeholder-count="9">
+        <div style="flex:1;min-width:0;height:100%;position:relative">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:{{ b.h }};border:{{ b.bd }};box-sizing:border-box;border-radius:3px 3px 0 0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;opacity:{{ b.op }}">
+            <sc-for list="{{ b.parts }}" as="pt" hint-placeholder-count="3"><div style="flex:none;height:{{ pt.hh }};background:{{ pt.c }}"></div></sc-for>
+          </div>
+          <div style="display:{{ b.tagD }};position:absolute;left:-6px;right:-6px;bottom:calc({{ b.h }} + 4px);text-align:center;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:{{ b.tagC }}">Forecast</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:6px">
+      <sc-for list="{{ p4c.hero.bars }}" as="b" hint-placeholder-count="9"><div style="flex:1;min-width:0;text-align:center;font-size:10px;color:{{ b.fc }};font-weight:{{ b.fw }};white-space:nowrap">{{ b.label }}</div></sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:11px;color:#77718f">
+      <sc-for list="{{ p4c.stk.legend }}" as="lg" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:{{ lg.c }}"></span>{{ lg.n }}</div></sc-for>
+      <div style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border:1.5px dashed #c9c2e6;box-sizing:border-box;border-radius:2px"></span>Not reported yet</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:15px;font-weight:600">Utah illness mix, next week</div><div style="font-size:11px;color:#8a85a3">admissions</div></div>
+    <sc-for list="{{ p4c.illness }}" as="il" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:14px;font-weight:600;width:56px">{{ il.name }}</div><div style="font-size:18px;font-weight:600;letter-spacing:-0.02em">{{ il.pred }}</div><div style="font-size:12px;color:#8a85a3;flex:1">likely {{ il.range }}</div><div style="font-size:12px;font-weight:700;color:{{ il.vsColor }}">{{ il.vs }}</div></div>
+        <div style="position:relative;height:10px;border-radius:3px;background:#f1eff7">
+          <div style="position:absolute;top:0;bottom:0;left:{{ il.lowL }};width:{{ il.rangeW }};background:#ddd8ef;border-radius:3px"></div>
+          <div style="position:absolute;top:2px;bottom:2px;left:0;width:{{ il.barW }};background:{{ il.barC }};border-radius:2px"></div>
+          <div style="position:absolute;top:-3px;bottom:-3px;left:{{ il.typL }};width:2px;background:#2b2550"></div>
+        </div>
+      </div>
+    </sc-for>
+    <div style="font-size:11px;color:#77718f">Dark bar: forecast · light band: likely range · tick: typical for this week</div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em">Signals</div><div style="font-size:12px;color:#8a85a3;line-height:1.4">Bars show how much each signal moves next week's forecast, compared with leaving it out.</div></div>
+    <sc-for list="{{ p4c.signals }}" as="s" hint-placeholder-count="7">
+      <button onClick="{{ s.open }}" style="text-align:left;font-family:inherit;color:inherit;border:1px solid #e8e6ef;border-radius:14px;background:#fbfbfc;padding:15px 15px 13px;display:flex;flex-direction:column;gap:11px;cursor:pointer;width:100%">
+        <div style="display:flex;gap:12px;align-items:flex-start;width:100%">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:12px;font-weight:600;color:#77718f">{{ s.name }}</div>
+            <div style="font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;text-wrap:pretty">{{ s.headline }}</div>
+          </div>
+          <svg width="56" height="28" viewBox="0 0 56 28" style="flex:none;margin-top:4px;overflow:visible" aria-hidden="true"><path d="{{ s.spark }}" style="fill:none;stroke:#6656ab;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"></path></svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #eeecf3;width:100%">
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a85a3">Effect on next week's forecast</div>
+            <sc-if value="{{ s.hasEff }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <sc-for list="{{ s.effects }}" as="e" hint-placeholder-count="1">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%"><span style="font-size:12px;color:#5d5779;width:104px;flex:none">{{ e.t }}</span><span style="flex:1;height:6px;border-radius:3px;background:#f1eff7;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ e.w }};background:{{ e.c }};border-radius:3px"></span></span><span style="font-size:12.5px;font-weight:700;color:{{ e.c }};width:46px;text-align:right">{{ e.v }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ s.noEff }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#8a85a3">Not used by the forecast · context only</div></sc-if>
+        </div>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ p4c.isDet }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <button onClick="{{ p4c.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Overview</button>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">{{ p4c.sel.name }}</div>
+    <div style="font-size:16px;line-height:1.45;color:#6e6888;text-wrap:pretty">{{ p4c.sel.headline }}</div>
+  </div>
+  <div style="padding:16px;background:#f7f6fc;border-radius:12px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6656ab">In the forecast</div>
+    <sc-if value="{{ p4c.sel.hasEff }}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{ p4c.sel.effects }}" as="e" hint-placeholder-count="1">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;color:#3a3360;width:112px;flex:none">{{ e.t }}</span><span style="flex:1;height:8px;border-radius:3px;background:#e9e6f3;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ e.w }};background:{{ e.c }};border-radius:3px"></span></span><span style="font-size:14px;font-weight:700;color:{{ e.c }};width:48px;text-align:right">{{ e.v }}</span></div>
+      </sc-for>
+    </sc-if>
+    <div style="font-size:13px;line-height:1.5;color:#5d5779;text-wrap:pretty">{{ p4c.sel.effNote }}</div>
+  </div>
+  <sc-if value="{{ p4c.sel.hasChart }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;color:#8a85a3">{{ p4c.sel.unit }}</div>
+    <svg viewBox="0 0 358 150" width="100%" style="display:block;overflow:visible" role="img" aria-label="This season compared with last season">
+      <line x1="0" y1="150" x2="358" y2="150" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p4c.sel.ly }}" style="fill:none;stroke:#b6aee0;stroke-width:1.5;stroke-dasharray:4 4"></path>
+      <path d="{{ p4c.sel.line }}" style="fill:none;stroke:#5b4aa8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p4c.sel.from }}</span><span>{{ p4c.sel.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #5b4aa8"></span>{{ p4c.sel.curLabel }}</div>
+      <sc-if value="{{ p4c.sel.hasLy }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #b6aee0"></span>Same weeks last year</div></sc-if>
+    </div>
+  </div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;padding-bottom:6px">Current readings</div>
+    <sc-for list="{{ p4c.sel.readings }}" as="rd" hint-placeholder-count="3">
+      <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #eeecf3">
+        <div style="flex:1;min-width:0;font-size:14px;color:#3a3360">{{ rd.label }}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><div style="font-size:14px;font-weight:700">{{ rd.value }}</div><div style="font-size:11.5px;color:#8a85a3;text-align:right">{{ rd.note }}</div></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">{{ p4c.sel.why }}</div>
+  <sc-if value="{{ p4c.sel.hasActions }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Suggested actions</div>
+    <sc-for list="{{ p4c.sel.actions }}" as="a" hint-placeholder-count="2">
+      <button onClick="{{ a.toggle }}" style="text-align:left;font-family:inherit;display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1px solid #e8e6ef;border-radius:12px;background:#fbfbfc;cursor:pointer;width:100%">
+        <span style="flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid #9d94c9;border-radius:4px;background:{{ a.box }};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{ a.check }}</span>
+        <span style="font-size:14px;line-height:1.45;color:{{ a.fg }};text-decoration:{{ a.deco }};text-wrap:pretty">{{ a.text }}</span>
+      </button>
+    </sc-for>
+  </div>
+  </sc-if>
+  <div style="font:11px/1.5 ui-monospace,Menlo,monospace;color:#8a85a3;padding-top:4px;border-top:1px solid #eeecf3">Source · {{ p4c.sel.source }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ p4c.isInfo }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:26px">
+  <button onClick="{{ p4c.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Back</button>
+  <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">How this works</div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a85a3">Settings · hospital</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <sc-for list="{{ p4c.hosps }}" as="h" hint-placeholder-count="3"><button onClick="{{ h.pick }}" style="border:1px solid {{ h.bd }};border-radius:999px;padding:7px 12px;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }}">{{ h.short }}</button></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Where the data comes from</div>
+    <div style="font-size:13.5px;line-height:1.5;color:#6e6888;text-wrap:pretty">14 public sources, refreshed daily or weekly. Solid lines feed the forecast; dashed lines are shown for context.</div>
+    <div style="position:relative;height:500px">
+      <svg viewBox="0 0 358 500" width="358" height="500" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">
+        <sc-for list="{{ p4c.sources }}" as="src" hint-placeholder-count="14"><path d="{{ src.path }}" style="fill:none;stroke:{{ src.c }};stroke-width:1.6;stroke-dasharray:{{ src.dash }};opacity:{{ src.op }}"></path></sc-for>
+      </svg>
+      <sc-for list="{{ p4c.sources }}" as="src" hint-placeholder-count="14">
+        <div style="position:absolute;left:0;top:{{ src.top }};width:116px;display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#2b2550;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:{{ src.c }};flex:none"></span>{{ src.name }}</div>
+          <div style="font-size:9.5px;color:#8a85a3;padding-left:12px;white-space:nowrap">{{ src.what }}</div>
+        </div>
+      </sc-for>
+      <div style="position:absolute;left:262px;top:205px;width:96px;height:90px;border-radius:14px;background:linear-gradient(160deg,#3d3275,#7464c4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 8px 24px rgba(61,50,117,.3)">
+        <div style="font-size:12px;font-weight:700">Forecast</div><div style="font-size:10px;opacity:.85">model</div><div style="font-size:10px;opacity:.85">→ this app</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#77718f">
+      <sc-for list="{{ p4c.legend }}" as="lg" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:{{ lg.c }}"></span>{{ lg.name }}</div></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">The model</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Each Saturday, a separate model for each measure predicts next week from everything known that day: the last three weeks, the same weeks in past years, holidays, and the outside signals that proved useful for that measure. It is a ridge regression, a linear model kept deliberately simple so a few years of weekly data can't fool it. It is retrained every week, and the likely range comes from its own past misses.</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Public per-hospital reporting stopped in April 2024, so hospital numbers today are the Utah forecast times that hospital's past share. Connecting a hospital's own census replaces the estimate with a true forecast.</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Predictive power</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888">How much smaller its misses were than “next week = this week”, tested on weeks it had never seen.</div>
+    <sc-for list="{{ p4c.acc }}" as="a" hint-placeholder-count="6">
+      <div style="display:flex;flex-direction:column;gap:5px;padding:8px 0;border-bottom:1px solid #eeecf3">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><span style="font-weight:600">{{ a.name }}</span><span style="color:#8a85a3">typical miss {{ a.miss }}</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:8px;border-radius:3px;background:#f1eff7;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ a.w }};background:#5b4aa8;border-radius:3px"></span></span><span style="font-size:13px;font-weight:700;color:#5b4aa8;width:78px;text-align:right">{{ a.better }} better</span></div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Replay · winter 2023–24</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888;text-wrap:pretty">{{ p4c.rp.who }}: each week's forecast, made the week before, against what actually happened. Real per-hospital reports.</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+      <sc-for list="{{ p4c.metrics }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="border:0;border-radius:7px;padding:7px 0;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }};box-shadow:{{ m.shadow }}">{{ m.label }}</button></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600;color:#5b4aa8">{{ p4c.rp.mape }}</div><div style="font-size:12px;color:#77718f">typical miss</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p4c.rp.peak }}</div><div style="font-size:12px;color:#77718f">actual peak</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p4c.rp.peakF }}</div><div style="font-size:12px;color:#77718f">forecast that week</div></div>
+    </div>
+    <div style="font-size:12px;color:#8a85a3">{{ p4c.rp.unit }}</div>
+    <svg viewBox="0 0 358 160" width="100%" style="display:block;overflow:visible" role="img" aria-label="Weekly forecast compared with actual load, winter 2023 to 2024">
+      <line x1="0" y1="160" x2="358" y2="160" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p4c.rp.actual }}" style="fill:none;stroke:#2b2550;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+      <path d="{{ p4c.rp.pred }}" style="fill:none;stroke:#7464c4;stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p4c.rp.from }}</span><span>{{ p4c.rp.lo }} – {{ p4c.rp.hi }}</span><span>{{ p4c.rp.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #2b2550"></span>Actual</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #7464c4"></span>Forecast made the week before</div>
+    </div>
+  </div>
+  <div style="font-size:11.5px;line-height:1.5;color:#8a85a3">{{ p4c.asof }}</div>
+</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+</div>
+</section>
+<section class="dv-turn" id="t5">
+<div class="dv-thd"><a class="dv-tid" href="#t5">5</a><span class="dv-tname">Predictive power vs. last year and last week</span></div>
+<p class="dv-sub">Same as <a class="dv-oid" href="#4a">4a</a>, opened on its Info screen. Predictive power now compares our forecast with two rules planners actually use: “same week last year” and “same as last week”, on the same held-out weeks. Tap Back for the overview.</p>
+<div class="dv-opts">
+<div class="dv-opt" id="5a">
+<div class="dv-olabel"><a class="dv-oid" href="#5a">5a</a>Info: model vs. last year and last week</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div ref="{{ p5a.ref }}" style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased">
+<sc-if value="{{ p5a.isOv }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+      <div style="font-size:17px;font-weight:700;letter-spacing:-0.01em">{{ p5a.hosp.name }}</div>
+      <div style="font-size:13px;color:#77718f">{{ p5a.hosp.place }}</div>
+    </div>
+    <button onClick="{{ p5a.openInfo }}" aria-label="About the data and model" style="flex:none;display:flex;align-items:center;gap:5px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:5px 11px 5px 8px;font:600 12px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer"><span style="width:15px;height:15px;border-radius:50%;border:1.5px solid #7464c4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;box-sizing:border-box">i</span>Info</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#77718f"><span>{{ p5a.kicker }}</span><span style="width:3px;height:3px;background:#b6aee0"></span><span>{{ p5a.week }}</span></div>
+    <div style="font-size:40px;line-height:1.04;font-weight:500;letter-spacing:-0.035em;text-wrap:balance">{{ p5a.hero.t1 }} <span style="background:linear-gradient(90deg,#3d3275,#7464c4);-webkit-background-clip:text;background-clip:text;color:transparent">{{ p5a.hero.t2 }}</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+    <sc-for list="{{ p5a.hero.stats }}" as="st" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:{{ st.c }};white-space:nowrap">{{ st.v }}</div><div style="font-size:12px;color:#77718f">{{ st.l }}</div></div></sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="position:relative;height:118px;display:flex;align-items:flex-end;gap:6px;padding-top:18px">
+      <div style="position:absolute;left:0;right:0;bottom:{{ p5a.hero.typ }};border-top:1px dashed #a9a2cf;z-index:1"></div>
+      <sc-for list="{{ p5a.hero.bars }}" as="b" hint-placeholder-count="9">
+        <div style="flex:1;min-width:0;height:100%;position:relative">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:{{ b.h }};background:{{ b.c }};border:{{ b.bd }};box-sizing:border-box;border-radius:3px 3px 0 0"></div>
+          <div style="display:{{ b.tagD }};position:absolute;left:-6px;right:-6px;bottom:calc({{ b.h }} + 4px);text-align:center;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:{{ b.tagC }}">{{ b.tag }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:6px">
+      <sc-for list="{{ p5a.hero.bars }}" as="b" hint-placeholder-count="9"><div style="flex:1;min-width:0;text-align:center;font-size:10px;color:{{ b.fc }};font-weight:{{ b.fw }};white-space:nowrap">{{ b.label }}</div></sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:11px;color:#8a85a3">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:1px dashed #a9a2cf"></span>{{ p5a.hero.typLabel }}</div>
+      <div style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border:1.5px dashed #c9c2e6;box-sizing:border-box;border-radius:2px"></span>Not reported yet</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:15px;font-weight:600">Utah illness mix, next week</div><div style="font-size:11px;color:#8a85a3">admissions</div></div>
+    <sc-for list="{{ p5a.illness }}" as="il" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:14px;font-weight:600;width:56px">{{ il.name }}</div><div style="font-size:18px;font-weight:600;letter-spacing:-0.02em">{{ il.pred }}</div><div style="font-size:12px;color:#8a85a3;flex:1">likely {{ il.range }}</div><div style="font-size:12px;font-weight:700;color:{{ il.vsColor }}">{{ il.vs }}</div></div>
+        <div style="position:relative;height:10px;border-radius:3px;background:#f1eff7">
+          <div style="position:absolute;top:0;bottom:0;left:{{ il.lowL }};width:{{ il.rangeW }};background:#ddd8ef;border-radius:3px"></div>
+          <div style="position:absolute;top:2px;bottom:2px;left:0;width:{{ il.barW }};background:{{ il.barC }};border-radius:2px"></div>
+          <div style="position:absolute;top:-3px;bottom:-3px;left:{{ il.typL }};width:2px;background:#2b2550"></div>
+        </div>
+      </div>
+    </sc-for>
+    <div style="font-size:11px;color:#77718f">Dark bar: forecast · light band: likely range · tick: typical for this week</div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em">Signals</div><div style="font-size:12px;color:#8a85a3;line-height:1.4">Bars show how much each signal moves next week's forecast, compared with leaving it out.</div></div>
+    <sc-for list="{{ p5a.signals }}" as="s" hint-placeholder-count="7">
+      <button onClick="{{ s.open }}" style="text-align:left;font-family:inherit;color:inherit;border:1px solid #e8e6ef;border-radius:14px;background:#fbfbfc;padding:15px 15px 13px;display:flex;flex-direction:column;gap:11px;cursor:pointer;width:100%">
+        <div style="display:flex;gap:12px;align-items:flex-start;width:100%">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:12px;font-weight:600;color:#77718f">{{ s.name }}</div>
+            <div style="font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;text-wrap:pretty">{{ s.headline }}</div>
+          </div>
+          <svg width="56" height="28" viewBox="0 0 56 28" style="flex:none;margin-top:4px;overflow:visible" aria-hidden="true"><path d="{{ s.spark }}" style="fill:none;stroke:#6656ab;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"></path></svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #eeecf3;width:100%">
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a85a3">Effect on next week's forecast</div>
+            <sc-if value="{{ s.hasEff }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <sc-for list="{{ s.effects }}" as="e" hint-placeholder-count="1">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%"><span style="font-size:12px;color:#5d5779;width:104px;flex:none">{{ e.t }}</span><span style="flex:1;height:6px;border-radius:3px;background:#f1eff7;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ e.w }};background:{{ e.c }};border-radius:3px"></span></span><span style="font-size:12.5px;font-weight:700;color:{{ e.c }};width:46px;text-align:right">{{ e.v }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ s.noEff }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#8a85a3">Not used by the forecast · context only</div></sc-if>
+        </div>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ p5a.isDet }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <button onClick="{{ p5a.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Overview</button>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">{{ p5a.sel.name }}</div>
+    <div style="font-size:16px;line-height:1.45;color:#6e6888;text-wrap:pretty">{{ p5a.sel.headline }}</div>
+  </div>
+  <div style="padding:16px;background:#f7f6fc;border-radius:12px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6656ab">In the forecast</div>
+    <sc-if value="{{ p5a.sel.hasEff }}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{ p5a.sel.effects }}" as="e" hint-placeholder-count="1">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;color:#3a3360;width:112px;flex:none">{{ e.t }}</span><span style="flex:1;height:8px;border-radius:3px;background:#e9e6f3;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ e.w }};background:{{ e.c }};border-radius:3px"></span></span><span style="font-size:14px;font-weight:700;color:{{ e.c }};width:48px;text-align:right">{{ e.v }}</span></div>
+      </sc-for>
+    </sc-if>
+    <div style="font-size:13px;line-height:1.5;color:#5d5779;text-wrap:pretty">{{ p5a.sel.effNote }}</div>
+  </div>
+  <sc-if value="{{ p5a.sel.hasChart }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;color:#8a85a3">{{ p5a.sel.unit }}</div>
+    <svg viewBox="0 0 358 150" width="100%" style="display:block;overflow:visible" role="img" aria-label="This season compared with last season">
+      <line x1="0" y1="150" x2="358" y2="150" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p5a.sel.ly }}" style="fill:none;stroke:#b6aee0;stroke-width:1.5;stroke-dasharray:4 4"></path>
+      <path d="{{ p5a.sel.line }}" style="fill:none;stroke:#5b4aa8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p5a.sel.from }}</span><span>{{ p5a.sel.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #5b4aa8"></span>{{ p5a.sel.curLabel }}</div>
+      <sc-if value="{{ p5a.sel.hasLy }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #b6aee0"></span>Same weeks last year</div></sc-if>
+    </div>
+  </div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;padding-bottom:6px">Current readings</div>
+    <sc-for list="{{ p5a.sel.readings }}" as="rd" hint-placeholder-count="3">
+      <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #eeecf3">
+        <div style="flex:1;min-width:0;font-size:14px;color:#3a3360">{{ rd.label }}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><div style="font-size:14px;font-weight:700">{{ rd.value }}</div><div style="font-size:11.5px;color:#8a85a3;text-align:right">{{ rd.note }}</div></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">{{ p5a.sel.why }}</div>
+  <sc-if value="{{ p5a.sel.hasActions }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Suggested actions</div>
+    <sc-for list="{{ p5a.sel.actions }}" as="a" hint-placeholder-count="2">
+      <button onClick="{{ a.toggle }}" style="text-align:left;font-family:inherit;display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1px solid #e8e6ef;border-radius:12px;background:#fbfbfc;cursor:pointer;width:100%">
+        <span style="flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid #9d94c9;border-radius:4px;background:{{ a.box }};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{ a.check }}</span>
+        <span style="font-size:14px;line-height:1.45;color:{{ a.fg }};text-decoration:{{ a.deco }};text-wrap:pretty">{{ a.text }}</span>
+      </button>
+    </sc-for>
+  </div>
+  </sc-if>
+  <div style="font:11px/1.5 ui-monospace,Menlo,monospace;color:#8a85a3;padding-top:4px;border-top:1px solid #eeecf3">Source · {{ p5a.sel.source }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ p5a.isInfo }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:26px">
+  <button onClick="{{ p5a.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Back</button>
+  <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">How this works</div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a85a3">Settings · hospital</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <sc-for list="{{ p5a.hosps }}" as="h" hint-placeholder-count="3"><button onClick="{{ h.pick }}" style="border:1px solid {{ h.bd }};border-radius:999px;padding:7px 12px;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }}">{{ h.short }}</button></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Where the data comes from</div>
+    <div style="font-size:13.5px;line-height:1.5;color:#6e6888;text-wrap:pretty">14 public sources, refreshed daily or weekly. Solid lines feed the forecast; dashed lines are shown for context.</div>
+    <div style="position:relative;height:500px">
+      <svg viewBox="0 0 358 500" width="358" height="500" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">
+        <sc-for list="{{ p5a.sources }}" as="src" hint-placeholder-count="14"><path d="{{ src.path }}" style="fill:none;stroke:{{ src.c }};stroke-width:1.6;stroke-dasharray:{{ src.dash }};opacity:{{ src.op }}"></path></sc-for>
+      </svg>
+      <sc-for list="{{ p5a.sources }}" as="src" hint-placeholder-count="14">
+        <div style="position:absolute;left:0;top:{{ src.top }};width:116px;display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#2b2550;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:{{ src.c }};flex:none"></span>{{ src.name }}</div>
+          <div style="font-size:9.5px;color:#8a85a3;padding-left:12px;white-space:nowrap">{{ src.what }}</div>
+        </div>
+      </sc-for>
+      <div style="position:absolute;left:262px;top:205px;width:96px;height:90px;border-radius:14px;background:linear-gradient(160deg,#3d3275,#7464c4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 8px 24px rgba(61,50,117,.3)">
+        <div style="font-size:12px;font-weight:700">Forecast</div><div style="font-size:10px;opacity:.85">model</div><div style="font-size:10px;opacity:.85">→ this app</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#77718f">
+      <sc-for list="{{ p5a.legend }}" as="lg" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:{{ lg.c }}"></span>{{ lg.name }}</div></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">The model</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Each Saturday, a separate model for each measure predicts next week from everything known that day: the last three weeks, the same weeks in past years, holidays, and the outside signals that proved useful for that measure. It is a ridge regression, a linear model kept deliberately simple so a few years of weekly data can't fool it. It is retrained every week, and the likely range comes from its own past misses.</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Public per-hospital reporting stopped in April 2024, so hospital numbers today are the Utah forecast times that hospital's past share. Connecting a hospital's own census replaces the estimate with a true forecast.</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Predictive power</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888;text-wrap:pretty">How much smaller our misses were than two simple planning rules, on weeks the model had never seen.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:#5d5779">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:8px;border-radius:2px;background:#3d3275"></span>vs. “same week last year”</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:8px;border-radius:2px;background:#b6aee0"></span>vs. “same as last week”</div>
+    </div>
+    <sc-for list="{{ p5a.acc2 }}" as="a" hint-placeholder-count="6">
+      <div style="display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid #eeecf3">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><span style="font-weight:600">{{ a.name }}</span><span style="color:#8a85a3;white-space:nowrap">our miss {{ a.miss }}</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:8px;border-radius:3px;background:#f1eff7;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ a.lyW }};background:#3d3275;border-radius:3px"></span></span><span style="font-size:12.5px;font-weight:700;color:#3d3275;width:84px;text-align:right">{{ a.ly }} better</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:8px;border-radius:3px;background:#f1eff7;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ a.lwW }};background:#b6aee0;border-radius:3px"></span></span><span style="font-size:12.5px;font-weight:700;color:#7464c4;width:84px;text-align:right">{{ a.lw }} better</span></div>
+      </div>
+    </sc-for>
+    <div style="font-size:13px;line-height:1.5;color:#5d5779;background:#f7f6fc;border-radius:10px;padding:11px 13px;text-wrap:pretty">{{ p5a.example }}</div>
+    <div style="font-size:12px;line-height:1.5;color:#8a85a3;text-wrap:pretty">Last year is a poor guide because flu and COVID waves arrive at different times and sizes each season. “Same as last week” is the hardest rule to beat, because load moves slowly.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Replay · winter 2023–24</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888;text-wrap:pretty">{{ p5a.rp.who }}: each week's forecast, made the week before, against what actually happened. Real per-hospital reports.</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+      <sc-for list="{{ p5a.metrics }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="border:0;border-radius:7px;padding:7px 0;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }};box-shadow:{{ m.shadow }}">{{ m.label }}</button></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600;color:#5b4aa8">{{ p5a.rp.mape }}</div><div style="font-size:12px;color:#77718f">typical miss</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p5a.rp.peak }}</div><div style="font-size:12px;color:#77718f">actual peak</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p5a.rp.peakF }}</div><div style="font-size:12px;color:#77718f">forecast that week</div></div>
+    </div>
+    <div style="font-size:12px;color:#8a85a3">{{ p5a.rp.unit }}</div>
+    <svg viewBox="0 0 358 160" width="100%" style="display:block;overflow:visible" role="img" aria-label="Weekly forecast compared with actual load, winter 2023 to 2024">
+      <line x1="0" y1="160" x2="358" y2="160" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p5a.rp.actual }}" style="fill:none;stroke:#2b2550;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+      <path d="{{ p5a.rp.pred }}" style="fill:none;stroke:#7464c4;stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p5a.rp.from }}</span><span>{{ p5a.rp.lo }} – {{ p5a.rp.hi }}</span><span>{{ p5a.rp.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #2b2550"></span>Actual</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #7464c4"></span>Forecast made the week before</div>
+    </div>
+  </div>
+  <div style="font-size:11.5px;line-height:1.5;color:#8a85a3">{{ p5a.asof }}</div>
+</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+</div>
+</section>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;defaultHorizon&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;3 days&quot;,&quot;7 days&quot;,&quot;14 days&quot;],&quot;default&quot;:&quot;7 days&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { h: null, sel: 'search', screen0: 'overview', range: 30, done: {}, v2h: 'imc', v2mode: 'live', v2scr: 'ov', v2sel: 'er', v2m: 'ed' };
+  state = { h: null, sel: 'search', screen0: 'overview', range: 30, done: {}, v2h: 'imc', v2mode: 'live', v2scr: 'ov', v2sel: 'er', v2m: 'ed', a5scr: 'info' };
   v2ref = React.createRef();
   detailRef = React.createRef();
   ref0 = React.createRef();
@@ -1023,6 +1907,8 @@ class Component extends DCLogic {
   ];
   // Real Utah data, exported by scripts/utah/app_export.py + app_view.py (data through 2026-11-28)
   static V2 = {"asof":"Data through Nov 28 · forecast made Dec 4, 2026","weekLabel":"Dec 6–12","hospitals":[{"id":"imc","name":"Intermountain Medical Center","place":"Murray, UT · Level I trauma","est":true,"stats":[{"value":"1,953","label":"ED visits next wk","range":"1,777–2,282"},{"value":"522","label":"beds in use (avg)","range":"486–597"},{"value":"137","label":"ICU beds in use","range":"117–169"}],"note":"Estimated: Utah load forecast × this hospital's share of it (Nov–Jan, 2021–24). Public per-hospital reporting ended 2024-04-27; connect your own census to sharpen it."},{"id":"pch","name":"Primary Children's Hospital","place":"Salt Lake City, UT · pediatric","est":true,"stats":[{"value":"1,000","label":"ED visits next wk","range":"725–1,466"},{"value":"264","label":"beds in use (avg)","range":"204–365"},{"value":"92","label":"ICU beds in use","range":"81–110"}],"note":"Estimated: Utah load forecast × this hospital's share of it (Nov–Jan, 2021–24). Public per-hospital reporting ended 2024-04-27; connect your own census to sharpen it."},{"id":"ut","name":"Utah · all hospitals","place":"CDC NHSN weekly reports","est":false,"stats":[{"value":"4,178","label":"beds in use (avg)","range":"4,128–4,497"},{"value":"216","label":"flu admissions","range":"71–424"},{"value":"25","label":"COVID admissions","range":"8–47"}],"note":"Forecast from CDC NHSN data through 2026-11-21 (reported with a one-week delay)."}],"illness":[{"name":"Flu","pred":"216","range":"71–424","vs":"3.6× typical","barW":"50.8%","lowL":"16.8%","rangeW":"83.2%","typL":"14.0%","hot":true},{"name":"COVID","pred":"25","range":"8–47","vs":"below typical","barW":"6.0%","lowL":"1.9%","rangeW":"9.1%","typL":"27.1%","hot":false},{"name":"RSV","pred":"8","range":"4–43","vs":"about typical","barW":"1.8%","lowL":"0.8%","rangeW":"9.3%","typL":"2.0%","hot":false}],"signals":[{"id":"er","name":"ER visits · Salt Lake County","role":"Drives flu forecast","drives":true,"headline":"Flu is 4.7% of ER visits, 3.1× usual for late November","short":"Flu ER share +209% vs. typical","pctv":209,"unit":"% of ER visits for flu (7-day average)","series":[0.09,0.03,0.07,0.11,0.08,0.09,0.07,0.08,0.2,0.46,0.42,0.52,0.93,1.24,1.29,1.83,2.19,3.35,3.68,4.67],"ly":[0.07,0.13,0.05,0.1,0.04,0.1,0.08,0.04,0.12,0.15,0.11,0.12,0.19,0.16,0.15,0.12,0.59,0.9,1.23,2.04],"readings":[["Flu","4.7%","+209% vs. typical"],["COVID","0.7%","-43% vs. typical"],["RSV","0.06%","-55% vs. typical"]],"why":"ER visits for flu turn into admissions within days. Adding this surveillance group cut the statewide COVID forecast error by 33% in testing.","depts":["Emergency","Inpatient medicine","Pediatrics"],"actions":["Open the respiratory fast-track for the coming week","Confirm flu swab and antiviral stock"],"source":"Utah DHHS syndromic surveillance · through 2026-11-28","lv":4,"effects":[{"t":"COVID forecast","v":"−13%","c":"#c0503a","w":"9%"}],"effNote":"Used for COVID (shared with wastewater). Not used for flu: it didn't improve the flu forecast in testing.","hasEff":true},{"id":"season","name":"Past seasons","role":"Drives flu forecast","drives":true,"lv":4,"headline":"In past years flu admissions climbed steeply through December","short":"Seasonal climb ahead","pctv":150,"unit":"Utah flu admissions per week: this season vs. last","series":[3.0,2.0,1.0,6.0,3.0,4.0,7.0,11.0,19.0,19.0,18.0,24.0,30.0,42.0,42.0,53.0,83.0,117.0,133.0,null],"ly":[3.0,4.0,1.0,8.0,3.0,3.0,4.0,2.0,4.0,1.0,2.0,2.0,1.0,2.0,1.0,1.0,2.0,11.0,15.0,32.0,47.0,64.0,130.0,234.0],"readings":[["Last reported week","133","admissions, week ending Nov 21"],["Typical next week","59","average of the past 3 years"]],"why":"The model learns how each week of the year usually moves from the past seasons. Adding seasonal history cut the flu forecast error 7% in testing.","depts":["Inpatient medicine","Emergency"],"actions":["Plan December staffing for a flu peak"],"source":"CDC NHSN, Utah, 2020–2026","effects":[{"t":"Flu forecast","v":"+150%","c":"#5b4aa8","w":"100%"}],"effNote":"The biggest single driver of the flu forecast this week.","hasEff":true},{"id":"search","name":"Searches near you","role":"Drives flu + COVID forecast","drives":true,"headline":"\"Tamiflu\" searches rising 4 weeks straight; \"urgent care\" +25% vs. typical","short":"\"Tamiflu\" climbing; \"urgent care\" up","pctv":65,"unit":"Google searches for \"tamiflu\", Salt Lake City metro (index)","series":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,2.0,2.0,3.0,3.0,4.0],"ly":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"readings":[["\"tamiflu\"","+60%","vs. prior 4 weeks"],["\"urgent care\"","+22%","vs. prior 4 weeks"],["\"instacare\"","+20%","vs. prior 4 weeks"],["\"fever\"","+8%","vs. prior 4 weeks"],["\"covid test\"","+33%","vs. prior 4 weeks"]],"why":"People search for antivirals and urgent care once they are sick and treated. Adding searches cut the statewide flu forecast error 15% and COVID 18% in testing; symptom searches did not help.","depts":["Emergency","Urgent care"],"actions":["Staff InstaCare and ED triage for a heavier week"],"source":"Google Trends, Salt Lake City DMA · week of 2026-11-28","lv":3,"effects":[{"t":"Flu forecast","v":"+108%","c":"#5b4aa8","w":"72%"},{"t":"COVID forecast","v":"−0%","c":"#c0503a","w":"0%"}],"effNote":"The biggest outside driver of the flu forecast.","hasEff":true},{"id":"ww","name":"Wastewater","role":"Drives COVID forecast","drives":true,"headline":"COVID +111% vs. typical; flu A near typical","short":"COVID +111% vs. typical","pctv":111,"unit":"COVID viral activity level, Utah (CDC WVAL)","series":[1.67,1.36,1.9,3.35,3.07,2.91,3.38,4.54,7.15,6.82,7.54,6.97,7.27,7.58,8.86,9.47,10.23,15.29,16.71,null],"ly":[7.17,7.3,10.32,13.63,15.86,18.68,16.34,20.38,15.37,13.58,9.64,6.65,5.23,4.42,3.23,4.27,3.09,5.08,4.24,3.39],"readings":[["COVID","16.7","+111% vs. typical"],["Influenza A","3.8","+7% vs. typical"],["RSV","1.0","-43% vs. typical"]],"why":"Sewage shows infection before people seek care. Wastewater is part of the surveillance group that improved the COVID forecast; on its own it is a weak predictor.","depts":["Inpatient medicine"],"actions":["Plan isolation rooms if COVID keeps rising"],"source":"CDC NWSS, Utah sewersheds · week of 2026-11-21","lv":3,"effects":[{"t":"COVID forecast","v":"−13%","c":"#c0503a","w":"9%"}],"effNote":"Used for COVID together with ER visits.","hasEff":true},{"id":"weather","name":"Weather + air","role":"Context","drives":false,"headline":"Lows 29–37°F, about 0.2 in of snow; AQI peaks at 63","short":"Lows near 29°F, clean air","pctv":0,"unit":"Overnight low next 7 days (°F)","series":[37,32,30,30,29,30,33],"ly":[],"readings":[["Coldest night","29°F","next 7 days"],["Snow","0.2 in","Salt Lake City, next 7 days"],["Worst AQI","63","no inversion in forecast"]],"why":"Weather moves same-day ER arrivals (ice, heat) but did not improve weekly hospital-load forecasts in Utah. Shown for context; watch for winter inversions.","depts":["Emergency","Orthopedics"],"actions":[],"source":"Open-Meteo forecast for Salt Lake City · issued Dec 3","lv":1,"effects":[],"effNote":"Not used: weather didn't improve weekly forecasts in testing.","hasEff":false},{"id":"injury","name":"Crashes + ski snow","role":"Context","drives":false,"headline":"Wasatch snow depth 14 in (+44% vs. typical); injury crashes near normal","short":"Snowpack +44% vs. typical","pctv":14,"unit":"Snow depth, Wasatch SNOTEL average (in)","series":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.88,0.02,0.0,1.65,1.84,11.69,14.47],"ly":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.27,0.47,0.49,0.0,0.41,0.29,0.25,1.94,1.98],"readings":[["Injury crashes, Salt Lake/Utah/Davis","317","week ending Nov 21"],["Snow depth","14 in","+44% vs. typical"]],"why":"An early snowpack means an earlier ski-injury season for trauma and orthopedics. Crashes and snow did not improve weekly load forecasts; shown for context.","depts":["Emergency","Orthopedics","Trauma"],"actions":["Check orthopedic on-call coverage for weekends"],"source":"UDOT crash data; NRCS SNOTEL","lv":1,"effects":[{"t":"COVID forecast","v":"−1%","c":"#c0503a","w":"1%"}],"effNote":"In the COVID model with almost no effect; shown mainly for context.","hasEff":true},{"id":"rising","name":"Rising searches","role":"Context","drives":false,"headline":"New this season: \"instacare near me\", \"urgent care near me\", \"flu vaccine side effects\"","short":"6 breakout searches in Salt Lake","pctv":0,"unit":"","series":[],"ly":[],"readings":[["\"instacare near me\"","Breakout","Sep–Dec 2026"],["\"urgent care near me\"","Breakout","Sep–Dec 2026"],["\"flu vaccine side effects\"","Breakout","Sep–Dec 2026"],["\"stomach flu symptoms 2026\"","Breakout","Sep–Dec 2026"],["\"pneumonia symptoms\"","Breakout","Sep–Dec 2026"],["\"walmart flu shot\"","Breakout","Sep–Dec 2026"]],"why":"Searches that jumped from near zero in the Salt Lake City metro over the past 3 months. Shown for context.","depts":[],"actions":[],"source":"Google Trends related queries, Salt Lake City DMA","lv":1,"effects":[],"effNote":"Not used: shown so you can see what people near you are searching.","hasEff":false}],"replay":{"imc":{"ed":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[1671.5,1661.8,1585.6,1605.4,1621.4,1592.0,1613.3,1649.9,1614.0,1687.6,1710.8,1734.8,1744.4,1782.8,1775.5,1764.0,1715.3,1668.9,1658.5,1685.2,1660.5,1698.0,1694.4,1663.1,1643.0,1672.3,1672.6],"actual":[1691.0,1526.0,1610.0,1661.0,1567.0,1620.0,1706.0,1596.0,1752.0,1787.0,1777.0,1788.0,1863.0,1823.0,1790.0,1714.0,1653.0,1667.0,1731.0,1662.0,1737.0,1727.0,1649.0,1633.0,1715.0,1698.0,1662.0],"mape":3.3},"beds":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[395.1,362.6,420.6,320.9,360.3,448.0,452.1,454.6,451.3,455.7,475.8,464.1,449.1,429.2,441.2,466.2,469.3,477.9,479.2,469.6,463.2,452.6,469.4,472.1,472.7,474.7,467.7],"actual":[356.0,423.4,285.0,469.4,452.3,455.1,458.4,452.1,460.9,488.9,461.0,446.7,422.6,449.3,479.3,472.6,486.9,484.1,470.0,465.0,451.1,481.7,475.7,477.4,480.0,468.4,470.9],"mape":6.9}},"pch":{"ed":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[822.8,775.9,729.8,746.3,791.9,731.8,771.5,824.5,830.5,837.8,892.2,943.2,1011.6,1060.9,1040.3,847.2,838.1,844.7,876.3,894.0,928.0,1047.6,1066.9,1091.2,1073.4,1157.7,1077.0],"actual":[770.0,708.0,744.0,807.0,714.0,774.0,849.0,840.0,843.0,919.0,979.0,1056.0,1106.0,1064.0,814.0,829.0,856.0,894.0,911.0,951.0,1106.0,1110.0,1127.0,1101.0,1212.0,1096.0,1018.0],"mape":7.0},"beds":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[161.7,165.8,228.5,173.0,239.0,230.6,245.0,247.3,234.7,251.2,275.6,271.5,273.0,249.1,283.6,294.7,269.8,270.6,260.0,277.5,282.3,292.6,316.8,309.9,316.1,327.3,334.2],"actual":[164.9,226.9,172.3,238.4,230.3,245.3,247.7,235.1,251.7,276.4,272.6,274.3,250.1,284.7,296.1,271.3,271.9,261.0,278.6,283.6,294.1,318.7,312.0,318.3,329.6,336.7,309.0],"mape":7.5}}},"loads":{"imc":{"title":"ER visits per week","unit":"ER visits / week (estimated)","bars":[{"h":"70.0%","c":"#d8d3ee","typ":"31.1%","lo":"0%","hi":"0%","wh":"none","label":"Sep 27","fw":500,"val":"1,912"},{"h":"72.2%","c":"#d8d3ee","typ":"41.3%","lo":"0%","hi":"0%","wh":"none","label":"Oct 4","fw":500,"val":"1,933"},{"h":"68.6%","c":"#d8d3ee","typ":"31.9%","lo":"0%","hi":"0%","wh":"none","label":"Oct 11","fw":500,"val":"1,898"},{"h":"67.0%","c":"#d8d3ee","typ":"53.0%","lo":"0%","hi":"0%","wh":"none","label":"Oct 18","fw":500,"val":"1,882"},{"h":"73.3%","c":"#d8d3ee","typ":"46.5%","lo":"0%","hi":"0%","wh":"none","label":"Oct 25","fw":500,"val":"1,944"},{"h":"70.8%","c":"#d8d3ee","typ":"52.6%","lo":"0%","hi":"0%","wh":"none","label":"Nov 1","fw":500,"val":"1,920"},{"h":"75.1%","c":"#d8d3ee","typ":"52.5%","lo":"0%","hi":"0%","wh":"none","label":"Nov 8","fw":500,"val":"1,962"},{"h":"75.7%","c":"#d8d3ee","typ":"50.7%","lo":"0%","hi":"0%","wh":"none","label":"Nov 15","fw":500,"val":"1,968"},{"h":"77.6%","c":"#5b4aa8","typ":"58.3%","lo":"72.8%","hi":"87.2%","wh":"block","label":"Nov 29","fw":700,"val":"1,986"},{"h":"74.2%","c":"#5b4aa8","typ":"55.4%","lo":"71.8%","hi":"89.3%","wh":"block","label":"Dec 6","fw":700,"val":"1,953"}],"sentence":"About 1,953 ER visits next week (1,930–2,102). That is about the same as the latest week, and 10% above a typical early-December week."},"pch":{"title":"ER visits per week","unit":"ER visits / week (estimated)","bars":[{"h":"70.0%","c":"#d8d3ee","typ":"31.1%","lo":"0%","hi":"0%","wh":"none","label":"Sep 27","fw":500,"val":"979"},{"h":"72.2%","c":"#d8d3ee","typ":"41.3%","lo":"0%","hi":"0%","wh":"none","label":"Oct 4","fw":500,"val":"990"},{"h":"68.6%","c":"#d8d3ee","typ":"31.9%","lo":"0%","hi":"0%","wh":"none","label":"Oct 11","fw":500,"val":"972"},{"h":"67.0%","c":"#d8d3ee","typ":"53.0%","lo":"0%","hi":"0%","wh":"none","label":"Oct 18","fw":500,"val":"964"},{"h":"73.3%","c":"#d8d3ee","typ":"46.5%","lo":"0%","hi":"0%","wh":"none","label":"Oct 25","fw":500,"val":"995"},{"h":"70.8%","c":"#d8d3ee","typ":"52.6%","lo":"0%","hi":"0%","wh":"none","label":"Nov 1","fw":500,"val":"983"},{"h":"75.1%","c":"#d8d3ee","typ":"52.5%","lo":"0%","hi":"0%","wh":"none","label":"Nov 8","fw":500,"val":"1,005"},{"h":"75.7%","c":"#d8d3ee","typ":"50.7%","lo":"0%","hi":"0%","wh":"none","label":"Nov 15","fw":500,"val":"1,007"},{"h":"77.6%","c":"#5b4aa8","typ":"58.3%","lo":"72.8%","hi":"87.2%","wh":"block","label":"Nov 29","fw":700,"val":"1,017"},{"h":"74.2%","c":"#5b4aa8","typ":"55.4%","lo":"71.8%","hi":"89.3%","wh":"block","label":"Dec 6","fw":700,"val":"1,000"}],"sentence":"About 1,000 ER visits next week (988–1,076). That is about the same as the latest week, and 10% above a typical early-December week."},"ut":{"title":"Beds in use, all Utah hospitals","unit":"Inpatient beds in use (weekly average)","bars":[{"h":"70.0%","c":"#d8d3ee","typ":"31.1%","lo":"0%","hi":"0%","wh":"none","label":"Sep 27","fw":500,"val":"4,090"},{"h":"72.2%","c":"#d8d3ee","typ":"41.3%","lo":"0%","hi":"0%","wh":"none","label":"Oct 4","fw":500,"val":"4,136"},{"h":"68.6%","c":"#d8d3ee","typ":"31.9%","lo":"0%","hi":"0%","wh":"none","label":"Oct 11","fw":500,"val":"4,060"},{"h":"67.0%","c":"#d8d3ee","typ":"53.0%","lo":"0%","hi":"0%","wh":"none","label":"Oct 18","fw":500,"val":"4,027"},{"h":"73.3%","c":"#d8d3ee","typ":"46.5%","lo":"0%","hi":"0%","wh":"none","label":"Oct 25","fw":500,"val":"4,160"},{"h":"70.8%","c":"#d8d3ee","typ":"52.6%","lo":"0%","hi":"0%","wh":"none","label":"Nov 1","fw":500,"val":"4,108"},{"h":"75.1%","c":"#d8d3ee","typ":"52.5%","lo":"0%","hi":"0%","wh":"none","label":"Nov 8","fw":500,"val":"4,198"},{"h":"75.7%","c":"#d8d3ee","typ":"50.7%","lo":"0%","hi":"0%","wh":"none","label":"Nov 15","fw":500,"val":"4,210"},{"h":"77.6%","c":"#5b4aa8","typ":"58.3%","lo":"72.8%","hi":"87.2%","wh":"block","label":"Nov 29","fw":700,"val":"4,250"},{"h":"74.2%","c":"#5b4aa8","typ":"55.4%","lo":"71.8%","hi":"89.3%","wh":"block","label":"Dec 6","fw":700,"val":"4,178"}],"sentence":"About 4,178 beds in use next week (4,128–4,497). That is about the same as the latest week, and 10% above a typical early-December week."}},"drivers":{"flu":{"label":"Flu admissions","from":"133","to":"216","sentence":"Utah flu admissions: 133 last reported week → about 216 next week.","rows":[{"name":"Recent trend","eff":"−70%","dir":"down","w":"50.0%","left":"0.0%","c":"#c0503a","why":"where the last 3 weeks point; fast climbs usually level off"},{"name":"Seasonal pattern","eff":"+150%","dir":"up","w":"38.4%","left":"50%","c":"#5b4aa8","why":"what usually happens in these weeks of the year"},{"name":"Searches","eff":"+108%","dir":"up","w":"30.7%","left":"50%","c":"#5b4aa8","why":"\"tamiflu\", \"urgent care\", \"instacare\" and other searches near you"},{"name":"Holidays","eff":"+2%","dir":"up","w":"1.0%","left":"50%","c":"#5b4aa8","why":"Thanksgiving and Christmas weeks"}]},"covid":{"label":"COVID admissions","from":"28","to":"25","sentence":"Utah COVID admissions: 28 last reported week → about 25 next week.","rows":[{"name":"ER visits + wastewater","eff":"−13%","dir":"down","w":"50.0%","left":"0.0%","c":"#c0503a","why":"flu/COVID share of ER visits and sewage virus levels"},{"name":"Recent trend","eff":"+5%","dir":"up","w":"16.0%","left":"50%","c":"#5b4aa8","why":"where the last 3 weeks point; fast climbs usually level off"},{"name":"Holidays","eff":"+1%","dir":"up","w":"4.0%","left":"50%","c":"#5b4aa8","why":"Thanksgiving and Christmas weeks"},{"name":"Crashes + snow","eff":"−1%","dir":"flat","w":"3.2%","left":"46.8%","c":"#c0503a","why":"injury crashes and Wasatch snow"},{"name":"Searches","eff":"−0%","dir":"flat","w":"0.4%","left":"49.6%","c":"#c0503a","why":"\"tamiflu\", \"urgent care\", \"instacare\" and other searches near you"}]},"beds":{"label":"Beds in use","from":"4,210","to":"4,178","sentence":"Utah beds in use: 4,210 last reported week → about 4,178 next week.","rows":[{"name":"Recent trend","eff":"−3%","dir":"down","w":"50.0%","left":"0.0%","c":"#c0503a","why":"where the last 3 weeks point; fast climbs usually level off"},{"name":"Seasonal pattern","eff":"+2%","dir":"up","w":"36.5%","left":"50%","c":"#5b4aa8","why":"what usually happens in these weeks of the year"},{"name":"Holidays","eff":"−0%","dir":"flat","w":"0.3%","left":"49.7%","c":"#c0503a","why":"Thanksgiving and Christmas weeks"}]}},"accuracy":[{"name":"Utah flu admissions","better":"18%","w":"92%","miss":"±18/wk"},{"name":"Intermountain COVID admissions","better":"9%","w":"47%","miss":"±4/wk"},{"name":"Utah COVID admissions","better":"8%","w":"40%","miss":"±7/wk"},{"name":"Utah beds in use","better":"7%","w":"34%","miss":"3%"},{"name":"Intermountain ER visits","better":"6%","w":"32%","miss":"3%"},{"name":"Primary Children's ER visits","better":"1%","w":"10%","miss":"7%"}],"sources":[{"name":"Google searches","what":"25 terms, Salt Lake metro","top":"0px","c":"#7464c4","dash":"0","path":"M118 10 C 190 10, 200 250, 262 250","op":"1"},{"name":"ER visits by illness","what":"Utah DHHS, daily","top":"37px","c":"#2f7d6d","dash":"0","path":"M118 47 C 190 47, 200 250, 262 250","op":"1"},{"name":"Hospital reports","what":"CDC NHSN, weekly","top":"74px","c":"#3d3275","dash":"0","path":"M118 84 C 190 84, 200 250, 262 250","op":"1"},{"name":"Per-hospital history","what":"HHS, 2020–24","top":"111px","c":"#3d3275","dash":"0","path":"M118 121 C 190 121, 200 250, 262 250","op":"1"},{"name":"Wastewater","what":"33 sewersheds","top":"148px","c":"#2f7d6d","dash":"0","path":"M118 158 C 190 158, 200 250, 262 250","op":"1"},{"name":"Holidays + seasons","what":"calendar","top":"185px","c":"#b07a1f","dash":"0","path":"M118 195 C 190 195, 200 250, 262 250","op":"1"},{"name":"Lab tests","what":"Mountain West positivity","top":"222px","c":"#2f7d6d","dash":"0","path":"M118 232 C 190 232, 200 250, 262 250","op":"1"},{"name":"Crashes","what":"UDOT, nightly","top":"258px","c":"#5a7fa8","dash":"0","path":"M118 268 C 190 268, 200 250, 262 250","op":"1"},{"name":"Snowpack","what":"NRCS SNOTEL","top":"295px","c":"#5a7fa8","dash":"0","path":"M118 305 C 190 305, 200 250, 262 250","op":"1"},{"name":"Weather forecast","what":"Open-Meteo","top":"332px","c":"#5a7fa8","dash":"4 4","path":"M118 342 C 190 342, 200 250, 262 250","op":"0.55"},{"name":"Air quality","what":"EPA + forecast","top":"369px","c":"#5a7fa8","dash":"4 4","path":"M118 379 C 190 379, 200 250, 262 250","op":"0.55"},{"name":"Wildfire smoke","what":"NOAA satellite","top":"406px","c":"#5a7fa8","dash":"4 4","path":"M118 416 C 190 416, 200 250, 262 250","op":"0.55"},{"name":"ER wait times","what":"CMS, per hospital","top":"443px","c":"#3d3275","dash":"4 4","path":"M118 453 C 190 453, 200 250, 262 250","op":"0.55"},{"name":"Rising searches","what":"Google Trends","top":"480px","c":"#7464c4","dash":"4 4","path":"M118 490 C 190 490, 200 250, 262 250","op":"0.55"}],"legend":[{"name":"Behavior","c":"#7464c4"},{"name":"Clinical","c":"#2f7d6d"},{"name":"Hospital","c":"#3d3275"},{"name":"Calendar","c":"#b07a1f"},{"name":"Environment","c":"#5a7fa8"}]};
+  static V4 = {"heroes":{"imc":{"t1":"A busier","t2":"week ahead.","stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"279","l":"ER visits / day","c":"#2b2550"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"bars":[{"h":"59.6%","c":"#d8d3ee","bd":"0","label":"Oct 11","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"57.3%","c":"#d8d3ee","bd":"0","label":"Oct 18","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"66.7%","c":"#d8d3ee","bd":"0","label":"Oct 25","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"63.0%","c":"#d8d3ee","bd":"0","label":"Nov 1","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"69.4%","c":"#d8d3ee","bd":"0","label":"Nov 8","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"#d8d3ee","bd":"0","label":"Nov 15","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"transparent","bd":"1.5px dashed #c9c2e6","label":"Nov 22","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"73.0%","c":"#a89ddc","bd":"0","label":"Nov 29","fw":500,"fc":"#8a85a3","tag":"Forecast","tagD":"block","tagC":"#a89ddc"},{"h":"68.0%","c":"#5b4aa8","bd":"0","label":"Dec 6","fw":700,"fc":"#2b2550","tag":"Forecast","tagD":"block","tagC":"#5b4aa8"}],"typ":"40.1%","typLabel":"Typical for Dec 6–12: 253 ER visits / day","vsLast":"−1% vs. latest reported week","stack":{"bars":[{"parts":[{"h":"0.06%","c":"#c0503a"},{"h":"0.40%","c":"#2f7d6d"},{"h":"1.07%","c":"#5b4aa8"},{"h":"84.47%","c":"#e6e2f3"}],"bd":"0","h":"86.0%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.47%","c":"#2f7d6d"},{"h":"1.10%","c":"#5b4aa8"},{"h":"83.68%","c":"#e6e2f3"}],"bd":"0","h":"85.3%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.60%","c":"#2f7d6d"},{"h":"1.61%","c":"#5b4aa8"},{"h":"85.87%","c":"#e6e2f3"}],"bd":"0","h":"88.1%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.58%","c":"#2f7d6d"},{"h":"1.91%","c":"#5b4aa8"},{"h":"84.48%","c":"#e6e2f3"}],"bd":"0","h":"87.0%","op":"0.75"},{"parts":[{"h":"0.07%","c":"#c0503a"},{"h":"0.38%","c":"#2f7d6d"},{"h":"2.98%","c":"#5b4aa8"},{"h":"85.48%","c":"#e6e2f3"}],"bd":"0","h":"88.9%","op":"0.75"},{"parts":[{"h":"0.04%","c":"#c0503a"},{"h":"0.62%","c":"#2f7d6d"},{"h":"3.28%","c":"#5b4aa8"},{"h":"85.22%","c":"#e6e2f3"}],"bd":"0","h":"89.2%","op":"0.75"},{"parts":[],"bd":"1.5px dashed #c9c2e6","h":"89.2%","op":"1"},{"parts":[{"h":"0.22%","c":"#c0503a"},{"h":"0.61%","c":"#2f7d6d"},{"h":"7.18%","c":"#5b4aa8"},{"h":"82.00%","c":"#e6e2f3"}],"bd":"0","h":"90.0%","op":"0.75"},{"parts":[{"h":"0.21%","c":"#c0503a"},{"h":"0.59%","c":"#2f7d6d"},{"h":"6.70%","c":"#5b4aa8"},{"h":"80.99%","c":"#e6e2f3"}],"bd":"0","h":"88.5%","op":"1"}],"labels":["Oct 11","Oct 18","Oct 25","Nov 1","Nov 8","Nov 15","Nov 22","Nov 29","Dec 6"],"stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"21","l":"flu ER visits / day","c":"#5b4aa8"},{"v":"8%","l":"of ER visits respiratory","c":"#2b2550"}],"legend":[{"n":"Flu","c":"#5b4aa8"},{"n":"COVID","c":"#2f7d6d"},{"n":"RSV","c":"#c0503a"},{"n":"Everything else","c":"#e6e2f3"}]}},"pch":{"t1":"A busier","t2":"week ahead.","stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"143","l":"ER visits / day","c":"#2b2550"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"bars":[{"h":"59.6%","c":"#d8d3ee","bd":"0","label":"Oct 11","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"57.3%","c":"#d8d3ee","bd":"0","label":"Oct 18","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"66.7%","c":"#d8d3ee","bd":"0","label":"Oct 25","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"63.0%","c":"#d8d3ee","bd":"0","label":"Nov 1","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"69.4%","c":"#d8d3ee","bd":"0","label":"Nov 8","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"#d8d3ee","bd":"0","label":"Nov 15","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"transparent","bd":"1.5px dashed #c9c2e6","label":"Nov 22","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"73.0%","c":"#a89ddc","bd":"0","label":"Nov 29","fw":500,"fc":"#8a85a3","tag":"Forecast","tagD":"block","tagC":"#a89ddc"},{"h":"68.0%","c":"#5b4aa8","bd":"0","label":"Dec 6","fw":700,"fc":"#2b2550","tag":"Forecast","tagD":"block","tagC":"#5b4aa8"}],"typ":"40.1%","typLabel":"Typical for Dec 6–12: 129 ER visits / day","vsLast":"−1% vs. latest reported week","stack":{"bars":[{"parts":[{"h":"0.06%","c":"#c0503a"},{"h":"0.40%","c":"#2f7d6d"},{"h":"1.07%","c":"#5b4aa8"},{"h":"84.47%","c":"#e6e2f3"}],"bd":"0","h":"86.0%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.47%","c":"#2f7d6d"},{"h":"1.10%","c":"#5b4aa8"},{"h":"83.68%","c":"#e6e2f3"}],"bd":"0","h":"85.3%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.60%","c":"#2f7d6d"},{"h":"1.61%","c":"#5b4aa8"},{"h":"85.87%","c":"#e6e2f3"}],"bd":"0","h":"88.1%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.58%","c":"#2f7d6d"},{"h":"1.91%","c":"#5b4aa8"},{"h":"84.48%","c":"#e6e2f3"}],"bd":"0","h":"87.0%","op":"0.75"},{"parts":[{"h":"0.07%","c":"#c0503a"},{"h":"0.38%","c":"#2f7d6d"},{"h":"2.98%","c":"#5b4aa8"},{"h":"85.48%","c":"#e6e2f3"}],"bd":"0","h":"88.9%","op":"0.75"},{"parts":[{"h":"0.04%","c":"#c0503a"},{"h":"0.62%","c":"#2f7d6d"},{"h":"3.28%","c":"#5b4aa8"},{"h":"85.22%","c":"#e6e2f3"}],"bd":"0","h":"89.2%","op":"0.75"},{"parts":[],"bd":"1.5px dashed #c9c2e6","h":"89.2%","op":"1"},{"parts":[{"h":"0.22%","c":"#c0503a"},{"h":"0.61%","c":"#2f7d6d"},{"h":"7.18%","c":"#5b4aa8"},{"h":"82.00%","c":"#e6e2f3"}],"bd":"0","h":"90.0%","op":"0.75"},{"parts":[{"h":"0.21%","c":"#c0503a"},{"h":"0.59%","c":"#2f7d6d"},{"h":"6.70%","c":"#5b4aa8"},{"h":"80.99%","c":"#e6e2f3"}],"bd":"0","h":"88.5%","op":"1"}],"labels":["Oct 11","Oct 18","Oct 25","Nov 1","Nov 8","Nov 15","Nov 22","Nov 29","Dec 6"],"stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"11","l":"flu ER visits / day","c":"#5b4aa8"},{"v":"8%","l":"of ER visits respiratory","c":"#2b2550"}],"legend":[{"n":"Flu","c":"#5b4aa8"},{"n":"COVID","c":"#2f7d6d"},{"n":"RSV","c":"#c0503a"},{"n":"Everything else","c":"#e6e2f3"}]}},"ut":{"t1":"A busier","t2":"week ahead.","stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"4,178","l":"beds in use","c":"#2b2550"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"bars":[{"h":"59.6%","c":"#d8d3ee","bd":"0","label":"Oct 11","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"57.3%","c":"#d8d3ee","bd":"0","label":"Oct 18","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"66.7%","c":"#d8d3ee","bd":"0","label":"Oct 25","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"63.0%","c":"#d8d3ee","bd":"0","label":"Nov 1","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"69.4%","c":"#d8d3ee","bd":"0","label":"Nov 8","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"#d8d3ee","bd":"0","label":"Nov 15","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"transparent","bd":"1.5px dashed #c9c2e6","label":"Nov 22","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"73.0%","c":"#a89ddc","bd":"0","label":"Nov 29","fw":500,"fc":"#8a85a3","tag":"Forecast","tagD":"block","tagC":"#a89ddc"},{"h":"68.0%","c":"#5b4aa8","bd":"0","label":"Dec 6","fw":700,"fc":"#2b2550","tag":"Forecast","tagD":"block","tagC":"#5b4aa8"}],"typ":"40.1%","typLabel":"Typical for Dec 6–12: 3,784 beds in use","vsLast":"−1% vs. latest reported week"}},"resp":{"t1":"Flu is pushing","t2":"load up.","bars":[{"parts":[{"h":"0.00%","c":"#c0503a"},{"h":"4.66%","c":"#2f7d6d"},{"h":"15.04%","c":"#5b4aa8"}],"bd":"0","h":"19.7%","op":"0.75"},{"parts":[{"h":"0.72%","c":"#c0503a"},{"h":"6.09%","c":"#2f7d6d"},{"h":"15.04%","c":"#5b4aa8"}],"bd":"0","h":"21.8%","op":"0.75"},{"parts":[{"h":"0.36%","c":"#c0503a"},{"h":"9.31%","c":"#2f7d6d"},{"h":"18.98%","c":"#5b4aa8"}],"bd":"0","h":"28.7%","op":"0.75"},{"parts":[{"h":"0.72%","c":"#c0503a"},{"h":"7.16%","c":"#2f7d6d"},{"h":"29.73%","c":"#5b4aa8"}],"bd":"0","h":"37.6%","op":"0.75"},{"parts":[{"h":"0.00%","c":"#c0503a"},{"h":"8.24%","c":"#2f7d6d"},{"h":"41.91%","c":"#5b4aa8"}],"bd":"0","h":"50.1%","op":"0.75"},{"parts":[{"h":"0.00%","c":"#c0503a"},{"h":"10.03%","c":"#2f7d6d"},{"h":"47.64%","c":"#5b4aa8"}],"bd":"0","h":"57.7%","op":"0.75"},{"parts":[],"bd":"1.5px dashed #c9c2e6","h":"57.7%","op":"1"},{"parts":[{"h":"2.01%","c":"#c0503a"},{"h":"9.17%","c":"#2f7d6d"},{"h":"81.42%","c":"#5b4aa8"}],"bd":"0","h":"92.6%","op":"0.75"},{"parts":[{"h":"2.72%","c":"#c0503a"},{"h":"9.10%","c":"#2f7d6d"},{"h":"77.19%","c":"#5b4aa8"}],"bd":"0","h":"89.0%","op":"1"}],"labels":["Oct 11","Oct 18","Oct 25","Nov 1","Nov 8","Nov 15","Nov 22","Nov 29","Dec 6"],"stats":[{"v":"216","l":"flu admissions","c":"#5b4aa8"},{"v":"3.6×","l":"typical for flu","c":"#c0503a"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"legend":[{"n":"Flu","c":"#5b4aa8"},{"n":"COVID","c":"#2f7d6d"},{"n":"RSV","c":"#c0503a"}],"note":"Utah hospital admissions per week for flu, COVID and RSV: 161 in the latest reported week → about 248 forecast for Dec 6–12."}};
+  static V5 = {"acc2":[{"name":"Utah flu admissions","miss":"±18/wk","ly":"66%","lyW":"66%","lw":"18%","lwW":"18%","lyMiss":"±54","lwMiss":"±22"},{"name":"Utah COVID admissions","miss":"±7/wk","ly":"79%","lyW":"79%","lw":"8%","lwW":"8%","lyMiss":"±34","lwMiss":"±8"},{"name":"Utah beds in use","miss":"±131 beds","ly":"44%","lyW":"44%","lw":"7%","lwW":"7%","lyMiss":"±233","lwMiss":"±141"},{"name":"Intermountain ER visits","miss":"±51 visits/wk","ly":"26%","lyW":"26%","lw":"6%","lwW":"6%","lyMiss":"±69","lwMiss":"±55"},{"name":"Intermountain COVID admissions","miss":"±4/wk","ly":"73%","lyW":"73%","lw":"10%","lwW":"10%","lyMiss":"±13","lwMiss":"±4"},{"name":"Primary Children's ER visits","miss":"±57 visits/wk","ly":"57%","lyW":"57%","lw":"1%","lwW":"2%","lyMiss":"±134","lwMiss":"±57"}],"example":"Example: for Intermountain's weekly ER visits, “same week last year” missed by 69 visits on average, “same as last week” by 55, and our forecast by 51."};
   static SIGNALS = [
     { id: 'search', name: 'Search trends', headline: '“flu symptoms” searches up 210% this week', short: 'Flu symptom searches up 210%',
       pct: { 3: 6, 7: 5, 14: 4 }, lagA: 2, lagB: 4, lag: '2–4 days', when: 'Dec 5–7',
@@ -1192,6 +2078,21 @@ class Component extends DCLogic {
       openInfo: () => go({ scr: 'info' }), back: () => go({ scr: 'ov' }) };
   }
 
+  v4vals(px, mode) {
+    const base = this.v3vals(px), V4 = Component.V4, st = this.state, hid = st[px + 'h'] || 'imc';
+    const h = V4.heroes[hid], weeks = h.bars;
+    const tag = (b, i, n) => ({ tagD: i >= n - 2 ? 'block' : 'none', tagC: i === n - 1 ? '#5b4aa8' : '#a89ddc' });
+    const mk = (src, lab) => ({ ...src, bars: src.bars.map((b, i) => ({ ...b, ...tag(b, i, src.bars.length),
+      parts: (b.parts || []).map(p => ({ c: p.c, hh: (parseFloat(p.h) / (parseFloat(b.h) || 1) * 100).toFixed(2) + '%' })) })) });
+    let hero = h, stk = null, kicker = hid === 'ut' ? 'Beds in use, all of Utah' : 'Expected ER load';
+    if (mode === 'er') {
+      if (hid === 'ut') { stk = mk(V4.resp); hero = { ...V4.resp, bars: weeks }; kicker = 'Utah admissions by illness'; }
+      else { stk = mk(h.stack); hero = { ...h, stats: h.stack.stats }; kicker = 'ER visits by illness'; }
+    }
+    if (mode === 'resp') { stk = mk(V4.resp); hero = { ...V4.resp, bars: weeks }; kicker = 'Utah admissions by illness'; }
+    return { ...base, hero, stk, kicker };
+  }
+
   renderVals() {
     const C = Component, hMap = { '3 days': 3, '7 days': 7, '14 days': 14 };
     const H = this.state.h ?? hMap[this.props.defaultHorizon] ?? 7;
@@ -1258,6 +2159,10 @@ class Component extends DCLogic {
       ...this.v2vals(),
       p3a: this.v3vals('a3'),
       p3b: this.v3vals('b3'),
+      p4a: this.v4vals('a4', 'simple'),
+      p4b: this.v4vals('b4', 'er'),
+      p4c: this.v4vals('c4', 'resp'),
+      p5a: { ...this.v4vals('a5', 'simple'), ...Component.V5 },
       detailRef: this.detailRef, ref0: this.ref0,
       sel: selV, chart, prev: step(-1), next: step(1),
       isOv0: this.state.screen0 === 'overview', isDet0: this.state.screen0 === 'detail',

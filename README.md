@@ -9,7 +9,9 @@ An app that shows a hospital the health trends near it and forecasts its patient
 
 | Folder | What's in it |
 |---|---|
-| `design/` | App design (Claude Design export): phone mockups for "Wasatch General", a fictional Salt Lake City hospital. Uses **sample data**. See `design/README.md`. |
+| `design/` | App design (Claude Design export). Sections 1 (sample-data mockups) and 2–5 (real Utah data: live forecast, Info screen, load bars, forecast drivers, accuracy vs. last year). `design/build/` has the scripts that generate sections 2–5. |
+| `model/` | The forecasting model (`model_hospital.py`), live forecast export (`app_export.py` → `app_view.py`), baseline comparison (`baselines.py`), search-term test. |
+| `app_data/` | JSON the app reads: forecasts, signal cards, drivers, replay, accuracy. Data through 2026-11-28. |
 | `data/utah/` | Cleaned Utah data, ready to model. `MANIFEST.md` documents every file: source, dataset ID, date range, caveats. Files over 10 MB are gzipped. |
 | `pipeline/utah/` | Scripts that downloaded and cleaned `data/utah/`. |
 | `results/utah/` | Utah model results so far. |
@@ -39,6 +41,22 @@ Features: Google Trends (Utah + Salt Lake City metro, 25 terms, 2016 to now), wa
 | % ED visits, RSV | "rsv" | −4% |
 
 Caveat: 25 terms × 2 geos were tested against each target, so some winners will be chance (e.g., "air quality" → RSV). Keep only terms that also make sense and hold in other periods or states. "Tamiflu" for flu also held across all 51 states in the earlier analysis.
+
+## Model and accuracy
+
+Ridge regression per measure, retrained weekly, predicting next week's change from the latest reported week. Inputs: last 3 weeks, same weeks in past years, holidays, and the signal groups that helped each measure on an earlier test period (searches for flu; searches + ER-visit/wastewater surveillance for COVID). Ranges = 10th–90th percentile of past errors. Hospital forecasts today = Utah forecast × hospital's historical share (public per-hospital data ended April 2024).
+
+Held-out accuracy (`results/utah/baseline_comparison.csv`), % smaller typical miss than each planning rule:
+
+| Measure | Our typical miss | vs. same week last year | vs. same as last week |
+|---|---|---|---|
+| Utah flu admissions | ±18/wk | 66% | 18% |
+| Utah COVID admissions | ±7/wk | 79% | 8% |
+| Utah beds in use | ±131 beds | 44% | 7% |
+| Intermountain ER visits | ±51/wk (3%) | 26% | 6% |
+| Primary Children's ER visits | ±57/wk (7%) | 57% | 1% |
+
+Live forecast (made Dec 4, 2026, data through Nov 28): Utah flu admissions ~216 for Dec 6–12 (likely 71–424), 3.6× typical, driven by the seasonal pattern and rising "tamiflu"/"urgent care" searches.
 
 ## Earlier findings that shaped this (details in `analyses/`)
 
