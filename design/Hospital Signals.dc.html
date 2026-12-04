@@ -393,10 +393,199 @@
 </div>
 <p class="dv-next">Try next: “go with <a class="dv-oid" href="#1d">1d</a> but use the briefing sentence from <a class="dv-oid" href="#1b">1b</a>” · “add the day strip from <a class="dv-oid" href="#1c">1c</a> to <a class="dv-oid" href="#1a">1a</a>” · “refine <a class="dv-oid" href="#1c">1c</a> into the full prototype”</p>
 </section>
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Live Utah data · built on 1d</span></div>
+<p class="dv-sub">Same flow as <a class="dv-oid" href="#1d">1d</a>, now reading real data through Nov 28, 2026. Pick a hospital, see next week's forecast with its likely range, the Utah illness mix, and the signals behind it, each marked as driving the forecast or context only. Replay shows what the model would have forecast each week of winter 2023–24 against what actually happened.</p>
+<div class="dv-opts">
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Live: next week's load, real Utah data</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div ref="{{ v2ref }}" style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased">
+<sc-if value="{{ v2isOv }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+        <div style="font-size:17px;font-weight:700;letter-spacing:-0.01em">{{ v2hosp.name }}</div>
+        <div style="font-size:13px;color:#77718f">{{ v2hosp.place }}</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <sc-for list="{{ v2hosps }}" as="h" hint-placeholder-count="3"><button onClick="{{ h.pick }}" style="border:1px solid {{ h.bd }};border-radius:999px;padding:6px 11px;font:600 12px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }}">{{ h.short }}</button></sc-for>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+    <sc-for list="{{ v2modes }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="border:0;border-radius:7px;padding:8px 0;font:600 13px 'Manrope',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }};box-shadow:{{ m.shadow }}">{{ m.label }}</button></sc-for>
+  </div>
+
+  <sc-if value="{{ v2isLive }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div style="position:relative;padding:22px 14px 18px;display:flex;flex-direction:column;gap:18px">
+      <div style="position:absolute;top:0;left:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+      <div style="position:absolute;top:0;right:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+      <div style="position:absolute;bottom:0;left:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+      <div style="position:absolute;bottom:0;right:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#77718f"><span>Expected load</span><span style="width:3px;height:3px;background:#b6aee0"></span><span>Week of {{ v2week }}</span></div>
+        <div style="font-size:40px;line-height:1.04;font-weight:500;letter-spacing:-0.035em;text-wrap:balance">Flu is arriving <span style="background:linear-gradient(90deg,#3d3275,#7464c4);-webkit-background-clip:text;background-clip:text;color:transparent">early.</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        <sc-for list="{{ v2hosp.stats }}" as="st" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ st.value }}</div><div style="font-size:12px;color:#77718f;line-height:1.3">{{ st.label }}</div><div style="font-size:11px;color:#8a85a3">likely {{ st.range }}</div></div>
+        </sc-for>
+      </div>
+      <div style="font-size:11.5px;line-height:1.5;color:#77718f;background:#f7f6fc;border-radius:8px;padding:9px 11px;text-wrap:pretty">{{ v2hosp.note }}</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Utah illness mix, next week</div><div style="font-size:12px;color:#8a85a3">admissions</div></div>
+      <sc-for list="{{ v2illness }}" as="il" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:14px;font-weight:600;width:56px">{{ il.name }}</div><div style="font-size:18px;font-weight:600;letter-spacing:-0.02em">{{ il.pred }}</div><div style="font-size:12px;color:#8a85a3;flex:1">likely {{ il.range }}</div><div style="font-size:12px;font-weight:700;color:{{ il.vsColor }}">{{ il.vs }}</div></div>
+          <div style="position:relative;height:10px;border-radius:3px;background:#f1eff7">
+            <div style="position:absolute;top:0;bottom:0;left:{{ il.lowL }};width:{{ il.rangeW }};background:#ddd8ef;border-radius:3px"></div>
+            <div style="position:absolute;top:2px;bottom:2px;left:0;width:{{ il.barW }};background:{{ il.barC }};border-radius:2px"></div>
+            <div style="position:absolute;top:-3px;bottom:-3px;left:{{ il.typL }};width:2px;background:#2b2550"></div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#77718f">
+        <div style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:6px;background:#5b4aa8;border-radius:1px"></span>Forecast</div>
+        <div style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:6px;background:#ddd8ef;border-radius:1px"></span>Likely range</div>
+        <div style="display:flex;align-items:center;gap:5px"><span style="width:2px;height:10px;background:#2b2550"></span>Typical for this week</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;margin:4px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em">Signals</div><div style="font-size:12px;color:#8a85a3">Most unusual first</div></div>
+      <sc-for list="{{ v2signals }}" as="s" hint-placeholder-count="6">
+        <button onClick="{{ s.open }}" style="text-align:left;font-family:inherit;color:inherit;border:1px solid #e8e6ef;border-radius:14px;background:#fbfbfc;padding:16px 16px 13px;display:flex;flex-direction:column;gap:12px;cursor:pointer;width:100%">
+          <div style="display:flex;gap:14px;align-items:flex-start;width:100%">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:12px;font-weight:600;color:#77718f">{{ s.name }}</span><span style="font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:{{ s.roleBg }};color:{{ s.roleFg }}">{{ s.role }}</span></div>
+              <div style="font-size:15.5px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;text-wrap:pretty">{{ s.headline }}</div>
+            </div>
+            <svg width="64" height="30" viewBox="0 0 64 30" style="flex:none;margin-top:4px;overflow:visible" aria-hidden="true"><path d="{{ s.spark }}" style="fill:none;stroke:#6656ab;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"></path></svg>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding-top:11px;border-top:1px solid #eeecf3;width:100%">
+            <div style="display:flex;gap:3px"><sc-for list="{{ s.meter }}" as="m" hint-placeholder-count="4"><div style="width:8px;height:8px;border-radius:2px;background:{{ m.c }}"></div></sc-for></div>
+            <span style="font-size:13px;font-weight:700;color:{{ s.lvColor }}">{{ s.lvName }}</span>
+            <span style="font-size:13px;color:#6e6888;flex:1;min-width:0">{{ s.short }}</span>
+            <span style="font-size:18px;color:#b6aee0;line-height:1">›</span>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="font-size:11.5px;line-height:1.5;color:#77718f;text-wrap:pretty">{{ v2asof }}. Model: ridge regression on each target's recent weeks, seasonal history, holidays and the signals marked “Drives forecast”, retrained every week. In back-testing it beat “same as last week” by 28% for statewide flu admissions and missed Intermountain's weekly ER visits by 3% on average.</div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ v2isReplay }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <sc-if value="{{ v2hasReplay }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:12px;font-weight:600;color:#77718f">Replay · Oct 2023 – Mar 2024</div>
+        <div style="font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-0.03em;text-wrap:balance">Forecast one week ahead vs. what happened</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+        <sc-for list="{{ v2metrics }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="border:0;border-radius:7px;padding:7px 0;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }};box-shadow:{{ m.shadow }}">{{ m.label }}</button></sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:#5b4aa8">{{ v2rp.mape }}</div><div style="font-size:12px;color:#77718f">typical miss</div></div>
+        <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ v2rp.peak }}</div><div style="font-size:12px;color:#77718f">actual peak</div></div>
+        <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ v2rp.peakF }}</div><div style="font-size:12px;color:#77718f">forecast that week</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:12px;color:#8a85a3">{{ v2rp.unit }}</div>
+        <svg viewBox="0 0 358 170" width="100%" style="display:block;overflow:visible" role="img" aria-label="Weekly forecast compared with actual load, winter 2023 to 2024">
+          <line x1="0" y1="170" x2="358" y2="170" style="stroke:#e6e3ef;stroke-width:1"></line>
+          <path d="{{ v2rp.actual }}" style="fill:none;stroke:#2b2550;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+          <path d="{{ v2rp.pred }}" style="fill:none;stroke:#7464c4;stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round"></path>
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ v2rp.from }}</span><span>{{ v2rp.lo }} – {{ v2rp.hi }}</span><span>{{ v2rp.to }}</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+          <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #2b2550"></span>Actual</div>
+          <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #7464c4"></span>Forecast made the week before</div>
+        </div>
+      </div>
+      <div style="font-size:12.5px;line-height:1.55;color:#5d5779;text-wrap:pretty">Real weekly hospital reports (HHS), the last winter before public per-hospital reporting ended. Each forecast used only data available the week before.</div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ v2noReplay }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:14px;line-height:1.5;color:#6e6888;padding:20px 0">Replay is per hospital. Pick Intermountain or Primary Children's above.</div>
+    </sc-if>
+  </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ v2isDet }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <button onClick="{{ v2back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Overview</button>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:{{ v2sel.roleBg }};color:{{ v2sel.roleFg }}">{{ v2sel.role }}</span></div>
+    <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">{{ v2sel.name }}</div>
+    <div style="font-size:16px;line-height:1.45;color:#6e6888;text-wrap:pretty">{{ v2sel.headline }}</div>
+  </div>
+  <sc-if value="{{ v2sel.hasChart }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;color:#8a85a3">{{ v2sel.unit }}</div>
+    <svg viewBox="0 0 358 150" width="100%" style="display:block;overflow:visible" role="img" aria-label="This season compared with last season">
+      <line x1="0" y1="150" x2="358" y2="150" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ v2sel.ly }}" style="fill:none;stroke:#b6aee0;stroke-width:1.5;stroke-dasharray:4 4"></path>
+      <path d="{{ v2sel.line }}" style="fill:none;stroke:#5b4aa8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ v2sel.from }}</span><span>{{ v2sel.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #5b4aa8"></span>{{ v2sel.curLabel }}</div>
+      <sc-if value="{{ v2sel.hasLy }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #b6aee0"></span>Same weeks last year</div></sc-if>
+    </div>
+  </div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;padding-bottom:6px">Current readings</div>
+    <sc-for list="{{ v2sel.readings }}" as="rd" hint-placeholder-count="3">
+      <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #eeecf3">
+        <div style="flex:1;min-width:0;font-size:14px;color:#3a3360">{{ rd.label }}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><div style="font-size:14px;font-weight:700">{{ rd.value }}</div><div style="font-size:11.5px;color:#8a85a3;text-align:right">{{ rd.note }}</div></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="position:relative;padding:18px 16px;background:#fbfbfc;border:1px solid #ebe9f2;border-radius:2px;font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">
+    <div style="font-size:12px;font-weight:600;color:#77718f;padding-bottom:6px">Why it matters · how much it helps</div>{{ v2sel.why }}
+  </div>
+  <sc-if value="{{ v2sel.hasDepts }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Departments affected</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ v2sel.depts }}" as="d" hint-placeholder-count="3"><div style="padding:6px 12px;border:1px solid #ddd8ef;border-radius:999px;font-size:13px;font-weight:600;color:#4a3a99;background:#f7f6fc">{{ d }}</div></sc-for></div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ v2sel.hasActions }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Suggested actions</div>
+    <sc-for list="{{ v2sel.actions }}" as="a" hint-placeholder-count="2">
+      <button onClick="{{ a.toggle }}" style="text-align:left;font-family:inherit;display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1px solid #e8e6ef;border-radius:12px;background:#fbfbfc;cursor:pointer;width:100%">
+        <span style="flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid #9d94c9;border-radius:4px;background:{{ a.box }};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{ a.check }}</span>
+        <span style="font-size:14px;line-height:1.45;color:{{ a.fg }};text-decoration:{{ a.deco }};text-wrap:pretty">{{ a.text }}</span>
+      </button>
+    </sc-for>
+  </div>
+  </sc-if>
+  <div style="font:11px/1.5 ui-monospace,Menlo,monospace;color:#8a85a3;padding-top:4px;border-top:1px solid #eeecf3">Source · {{ v2sel.source }}</div>
+</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+</div>
+</section>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;defaultHorizon&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;3 days&quot;,&quot;7 days&quot;,&quot;14 days&quot;],&quot;default&quot;:&quot;7 days&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { h: null, sel: 'search', screen0: 'overview', range: 30, done: {} };
+  state = { h: null, sel: 'search', screen0: 'overview', range: 30, done: {}, v2h: 'imc', v2mode: 'live', v2scr: 'ov', v2sel: 'er', v2m: 'ed' };
+  v2ref = React.createRef();
   detailRef = React.createRef();
   ref0 = React.createRef();
 
@@ -409,6 +598,8 @@ class Component extends DCLogic {
     { n: 3, name: 'High', c: '#46378f' },
     { n: 4, name: 'Severe', c: '#c0503a' },
   ];
+  // Real Utah data, exported by scripts/utah/app_export.py + app_view.py (data through 2026-11-28)
+  static V2 = {"asof":"Data through Nov 28 · forecast made Dec 4, 2026","weekLabel":"Dec 6–12","hospitals":[{"id":"imc","name":"Intermountain Medical Center","place":"Murray, UT · Level I trauma","est":true,"stats":[{"value":"1,953","label":"ED visits next wk","range":"1,777–2,282"},{"value":"522","label":"beds in use (avg)","range":"486–597"},{"value":"137","label":"ICU beds in use","range":"117–169"}],"note":"Estimated: Utah load forecast × this hospital's share of it (Nov–Jan, 2021–24). Public per-hospital reporting ended 2024-04-27; connect your own census to sharpen it."},{"id":"pch","name":"Primary Children's Hospital","place":"Salt Lake City, UT · pediatric","est":true,"stats":[{"value":"1,000","label":"ED visits next wk","range":"725–1,466"},{"value":"264","label":"beds in use (avg)","range":"204–365"},{"value":"92","label":"ICU beds in use","range":"81–110"}],"note":"Estimated: Utah load forecast × this hospital's share of it (Nov–Jan, 2021–24). Public per-hospital reporting ended 2024-04-27; connect your own census to sharpen it."},{"id":"ut","name":"Utah · all hospitals","place":"CDC NHSN weekly reports","est":false,"stats":[{"value":"4,178","label":"beds in use (avg)","range":"4,128–4,497"},{"value":"216","label":"flu admissions","range":"71–424"},{"value":"25","label":"COVID admissions","range":"8–47"}],"note":"Forecast from CDC NHSN data through 2026-11-21 (reported with a one-week delay)."}],"illness":[{"name":"Flu","pred":"216","range":"71–424","vs":"3.6× typical","barW":"50.8%","lowL":"16.8%","rangeW":"83.2%","typL":"14.0%","hot":true},{"name":"COVID","pred":"25","range":"8–47","vs":"below typical","barW":"6.0%","lowL":"1.9%","rangeW":"9.1%","typL":"27.1%","hot":false},{"name":"RSV","pred":"8","range":"4–43","vs":"about typical","barW":"1.8%","lowL":"0.8%","rangeW":"9.3%","typL":"2.0%","hot":false}],"signals":[{"id":"er","name":"ER visits · Salt Lake County","role":"Drives flu forecast","drives":true,"headline":"Flu is 4.7% of ER visits, 3.1× usual for late November","short":"Flu ER share +209% vs. typical","pctv":209,"unit":"% of ER visits for flu (7-day average)","series":[0.09,0.03,0.07,0.11,0.08,0.09,0.07,0.08,0.2,0.46,0.42,0.52,0.93,1.24,1.29,1.83,2.19,3.35,3.68,4.67],"ly":[0.07,0.13,0.05,0.1,0.04,0.1,0.08,0.04,0.12,0.15,0.11,0.12,0.19,0.16,0.15,0.12,0.59,0.9,1.23,2.04],"readings":[["Flu","4.7%","+209% vs. typical"],["COVID","0.7%","-43% vs. typical"],["RSV","0.06%","-55% vs. typical"]],"why":"ER visits for flu turn into admissions within days. Adding this surveillance group cut the statewide COVID forecast error by 33% in testing.","depts":["Emergency","Inpatient medicine","Pediatrics"],"actions":["Open the respiratory fast-track for the coming week","Confirm flu swab and antiviral stock"],"source":"Utah DHHS syndromic surveillance · through 2026-11-28","lv":4},{"id":"search","name":"Searches near you","role":"Drives flu + COVID forecast","drives":true,"headline":"\"Tamiflu\" searches rising 4 weeks straight; \"urgent care\" +25% vs. typical","short":"\"Tamiflu\" climbing; \"urgent care\" up","pctv":65,"unit":"Google searches for \"tamiflu\", Salt Lake City metro (index)","series":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,2.0,2.0,3.0,3.0,4.0],"ly":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"readings":[["\"tamiflu\"","+60%","vs. prior 4 weeks"],["\"urgent care\"","+22%","vs. prior 4 weeks"],["\"instacare\"","+20%","vs. prior 4 weeks"],["\"fever\"","+8%","vs. prior 4 weeks"],["\"covid test\"","+33%","vs. prior 4 weeks"]],"why":"People search for antivirals and urgent care once they are sick and treated. Adding searches cut the statewide flu forecast error 15% and COVID 18% in testing; symptom searches did not help.","depts":["Emergency","Urgent care"],"actions":["Staff InstaCare and ED triage for a heavier week"],"source":"Google Trends, Salt Lake City DMA · week of 2026-11-28","lv":3},{"id":"ww","name":"Wastewater","role":"Drives COVID forecast","drives":true,"headline":"COVID +111% vs. typical; flu A near typical","short":"COVID +111% vs. typical","pctv":111,"unit":"COVID viral activity level, Utah (CDC WVAL)","series":[1.67,1.36,1.9,3.35,3.07,2.91,3.38,4.54,7.15,6.82,7.54,6.97,7.27,7.58,8.86,9.47,10.23,15.29,16.71,null],"ly":[7.17,7.3,10.32,13.63,15.86,18.68,16.34,20.38,15.37,13.58,9.64,6.65,5.23,4.42,3.23,4.27,3.09,5.08,4.24,3.39],"readings":[["COVID","16.7","+111% vs. typical"],["Influenza A","3.8","+7% vs. typical"],["RSV","1.0","-43% vs. typical"]],"why":"Sewage shows infection before people seek care. Wastewater is part of the surveillance group that improved the COVID forecast; on its own it is a weak predictor.","depts":["Inpatient medicine"],"actions":["Plan isolation rooms if COVID keeps rising"],"source":"CDC NWSS, Utah sewersheds · week of 2026-11-21","lv":3},{"id":"weather","name":"Weather + air","role":"Context","drives":false,"headline":"Lows 29–37°F, about 0.2 in of snow; AQI peaks at 63","short":"Lows near 29°F, clean air","pctv":0,"unit":"Overnight low next 7 days (°F)","series":[37,32,30,30,29,30,33],"ly":[],"readings":[["Coldest night","29°F","next 7 days"],["Snow","0.2 in","Salt Lake City, next 7 days"],["Worst AQI","63","no inversion in forecast"]],"why":"Weather moves same-day ER arrivals (ice, heat) but did not improve weekly hospital-load forecasts in Utah. Shown for context; watch for winter inversions.","depts":["Emergency","Orthopedics"],"actions":[],"source":"Open-Meteo forecast for Salt Lake City · issued Dec 3","lv":1},{"id":"injury","name":"Crashes + ski snow","role":"Context","drives":false,"headline":"Wasatch snow depth 14 in (+44% vs. typical); injury crashes near normal","short":"Snowpack +44% vs. typical","pctv":14,"unit":"Snow depth, Wasatch SNOTEL average (in)","series":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.88,0.02,0.0,1.65,1.84,11.69,14.47],"ly":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.27,0.47,0.49,0.0,0.41,0.29,0.25,1.94,1.98],"readings":[["Injury crashes, Salt Lake/Utah/Davis","317","week ending Nov 21"],["Snow depth","14 in","+44% vs. typical"]],"why":"An early snowpack means an earlier ski-injury season for trauma and orthopedics. Crashes and snow did not improve weekly load forecasts; shown for context.","depts":["Emergency","Orthopedics","Trauma"],"actions":["Check orthopedic on-call coverage for weekends"],"source":"UDOT crash data; NRCS SNOTEL","lv":1},{"id":"rising","name":"Rising searches","role":"Context","drives":false,"headline":"New this season: \"instacare near me\", \"urgent care near me\", \"flu vaccine side effects\"","short":"6 breakout searches in Salt Lake","pctv":0,"unit":"","series":[],"ly":[],"readings":[["\"instacare near me\"","Breakout","Sep–Dec 2026"],["\"urgent care near me\"","Breakout","Sep–Dec 2026"],["\"flu vaccine side effects\"","Breakout","Sep–Dec 2026"],["\"stomach flu symptoms 2026\"","Breakout","Sep–Dec 2026"],["\"pneumonia symptoms\"","Breakout","Sep–Dec 2026"],["\"walmart flu shot\"","Breakout","Sep–Dec 2026"]],"why":"Searches that jumped from near zero in the Salt Lake City metro over the past 3 months. Shown for context.","depts":[],"actions":[],"source":"Google Trends related queries, Salt Lake City DMA","lv":1}],"replay":{"imc":{"ed":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[1671.5,1661.8,1585.6,1605.4,1621.4,1592.0,1613.3,1649.9,1614.0,1687.6,1710.8,1734.8,1744.4,1782.8,1775.5,1764.0,1715.3,1668.9,1658.5,1685.2,1660.5,1698.0,1694.4,1663.1,1643.0,1672.3,1672.6],"actual":[1691.0,1526.0,1610.0,1661.0,1567.0,1620.0,1706.0,1596.0,1752.0,1787.0,1777.0,1788.0,1863.0,1823.0,1790.0,1714.0,1653.0,1667.0,1731.0,1662.0,1737.0,1727.0,1649.0,1633.0,1715.0,1698.0,1662.0],"mape":3.3},"beds":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[395.1,362.6,420.6,320.9,360.3,448.0,452.1,454.6,451.3,455.7,475.8,464.1,449.1,429.2,441.2,466.2,469.3,477.9,479.2,469.6,463.2,452.6,469.4,472.1,472.7,474.7,467.7],"actual":[356.0,423.4,285.0,469.4,452.3,455.1,458.4,452.1,460.9,488.9,461.0,446.7,422.6,449.3,479.3,472.6,486.9,484.1,470.0,465.0,451.1,481.7,475.7,477.4,480.0,468.4,470.9],"mape":6.9}},"pch":{"ed":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[822.8,775.9,729.8,746.3,791.9,731.8,771.5,824.5,830.5,837.8,892.2,943.2,1011.6,1060.9,1040.3,847.2,838.1,844.7,876.3,894.0,928.0,1047.6,1066.9,1091.2,1073.4,1157.7,1077.0],"actual":[770.0,708.0,744.0,807.0,714.0,774.0,849.0,840.0,843.0,919.0,979.0,1056.0,1106.0,1064.0,814.0,829.0,856.0,894.0,911.0,951.0,1106.0,1110.0,1127.0,1101.0,1212.0,1096.0,1018.0],"mape":7.0},"beds":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[161.7,165.8,228.5,173.0,239.0,230.6,245.0,247.3,234.7,251.2,275.6,271.5,273.0,249.1,283.6,294.7,269.8,270.6,260.0,277.5,282.3,292.6,316.8,309.9,316.1,327.3,334.2],"actual":[164.9,226.9,172.3,238.4,230.3,245.3,247.7,235.1,251.7,276.4,272.6,274.3,250.1,284.7,296.1,271.3,271.9,261.0,278.6,283.6,294.1,318.7,312.0,318.3,329.6,336.7,309.0],"mape":7.5}}}};
   static SIGNALS = [
     { id: 'search', name: 'Search trends', headline: '“flu symptoms” searches up 210% this week', short: 'Flu symptom searches up 210%',
       pct: { 3: 6, 7: 5, 14: 4 }, lagA: 2, lagB: 4, lag: '2–4 days', when: 'Dec 5–7',
@@ -476,6 +667,60 @@ class Component extends DCLogic {
   }
   fmt(d, o) { return d.toLocaleDateString('en-US', o); }
 
+  v2path(vals, W, H, mn, mx) {
+    let d = '', pen = false;
+    vals.forEach((v, i) => {
+      if (v === null || v === undefined) { pen = false; return; }
+      const x = (vals.length > 1 ? i / (vals.length - 1) * W : 0).toFixed(1), y = (H - (v - mn) / ((mx - mn) || 1) * H).toFixed(1);
+      d += (pen ? 'L' : 'M') + x + ' ' + y + ' '; pen = true;
+    });
+    return d.trim();
+  }
+  v2fmtDate(s) { const d = new Date(s + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+  v2vals() {
+    const V = Component.V2, st = this.state, LV = Component.LV;
+    const seg = on => ({ bg: on ? '#ffffff' : 'transparent', fg: on ? '#2b2550' : '#8a85a3', shadow: on ? '0 1px 2px rgba(43,37,80,.12), 0 0 0 1px rgba(43,37,80,.05)' : 'none' });
+    const shorts = { imc: 'Intermountain', pch: "Primary Children's", ut: 'All of Utah' };
+    const hosp = V.hospitals.find(h => h.id === st.v2h) || V.hospitals[0];
+    const v2hosps = V.hospitals.map(h => ({ short: shorts[h.id], bg: h.id === st.v2h ? '#2b2550' : '#ffffff', fg: h.id === st.v2h ? '#ffffff' : '#4a4466', bd: h.id === st.v2h ? '#2b2550' : '#e0dcec',
+      pick: () => this.setState({ v2h: h.id }) }));
+    const v2modes = [['live', 'Next week'], ['replay', 'Replay winter 23–24']].map(([k, l]) => ({ label: l, pick: () => this.setState({ v2mode: k }), ...seg(st.v2mode === k) }));
+    const v2illness = V.illness.map(i => ({ ...i, barC: i.hot ? '#5b4aa8' : '#9d94c9', vsColor: i.hot ? '#c0503a' : '#77718f' }));
+    const role = s => ({ roleBg: s.drives ? '#ece9f8' : '#f1f0f4', roleFg: s.drives ? '#4a3a99' : '#77718f' });
+    const sigs = V.signals.map((s, i) => {
+      const l = LV[s.lv - 1], ser = (s.series || []).filter(v => v !== null);
+      const mn = ser.length ? Math.min(...ser) : 0, mx = ser.length ? Math.max(...ser) : 1;
+      return { ...s, i, ...role(s), lvName: s.drives ? l.name : 'Context', lvColor: s.drives ? l.c : '#8a85a3', meter: this.meter(s.drives ? l : { n: 0, c: '#e9e6f3' }),
+        spark: ser.length ? this.v2path(s.series, 64, 30, mn, mx === mn ? mn + 1 : mx) : '',
+        open: () => this.setState({ v2sel: s.id, v2scr: 'det' }, () => this.toTop(this.v2ref)) };
+    }).sort((a, b) => (b.drives - a.drives) || (b.lv - a.lv) || (a.i - b.i));
+    const s = sigs.find(x => x.id === st.v2sel) || sigs[0];
+    const cur = s.series || [], ly = s.ly || [], all = cur.concat(ly).filter(v => v !== null);
+    let mn = all.length ? Math.min(...all) : 0, mx = all.length ? Math.max(...all) : 1; const pad = (mx - mn) * 0.12 || 1; mn -= pad; mx += pad;
+    const done = st.done;
+    const v2sel = { ...s, line: this.v2path(cur, 358, 150, mn, mx), ly: ly.length ? this.v2path(ly, 358, 150, mn, mx) : '',
+      hasChart: cur.length > 0, hasLy: ly.length > 0, hasDepts: (s.depts || []).length > 0, hasActions: (s.actions || []).length > 0,
+      from: s.id === 'weather' ? 'Dec 4' : '20 weeks ago', to: s.id === 'weather' ? 'Dec 10' : 'This week', curLabel: s.id === 'weather' ? 'Forecast' : 'This season',
+      readings: s.readings.map(r => ({ label: r[0], value: r[1], note: r[2] })),
+      actions: (s.actions || []).map((t, k) => { const key = 'v2' + s.id + k, on = !!done[key];
+        return { text: t, check: on ? '✓' : '', box: on ? '#5b4aa8' : 'transparent', fg: on ? '#9a95b0' : '#2b2550', deco: on ? 'line-through' : 'none',
+          toggle: () => this.setState(z => ({ done: { ...z.done, [key]: !z.done[key] } })) }; }) };
+    const R = V.replay[st.v2h];
+    let v2rp = { mape: '', peak: '', peakF: '', unit: '', actual: '', pred: '', from: '', to: '', lo: '', hi: '' };
+    if (R) {
+      const r = R[st.v2m], vals = r.actual.concat(r.pred); let a = Math.min(...vals), b = Math.max(...vals); const p = (b - a) * 0.1; a -= p; b += p;
+      const pk = r.actual.indexOf(Math.max(...r.actual)), f = n => Math.round(n).toLocaleString('en-US');
+      v2rp = { mape: r.mape + '%', peak: f(r.actual[pk]), peakF: f(r.pred[pk]), unit: st.v2m === 'ed' ? 'ER visits per week' : 'Inpatient beds in use (weekly average)',
+        actual: this.v2path(r.actual, 358, 170, a, b), pred: this.v2path(r.pred, 358, 170, a, b),
+        from: this.v2fmtDate(r.weeks[0]), to: this.v2fmtDate(r.weeks[r.weeks.length - 1]), lo: f(a + p), hi: f(b - p) };
+    }
+    const v2metrics = [['ed', 'ER visits'], ['beds', 'Beds in use']].map(([k, l]) => ({ label: l, pick: () => this.setState({ v2m: k }), ...seg(st.v2m === k) }));
+    return { v2ref: this.v2ref, v2hosp: hosp, v2hosps, v2modes, v2illness, v2signals: sigs, v2sel, v2rp, v2metrics,
+      v2isOv: st.v2scr === 'ov', v2isDet: st.v2scr === 'det', v2isLive: st.v2mode === 'live', v2isReplay: st.v2mode === 'replay',
+      v2hasReplay: !!R, v2noReplay: !R, v2week: V.weekLabel, v2asof: V.asof,
+      v2back: () => this.setState({ v2scr: 'ov' }, () => this.toTop(this.v2ref)) };
+  }
+
   renderVals() {
     const C = Component, hMap = { '3 days': 3, '7 days': 7, '14 days': 14 };
     const H = this.state.h ?? hMap[this.props.defaultHorizon] ?? 7;
@@ -539,6 +784,7 @@ class Component extends DCLogic {
     const top2 = sorted.slice(0, 2).map(s => s.name.toLowerCase());
     const pd = day(peakI);
     return {
+      ...this.v2vals(),
       detailRef: this.detailRef, ref0: this.ref0,
       sel: selV, chart, prev: step(-1), next: step(1),
       isOv0: this.state.screen0 === 'overview', isDet0: this.state.screen0 === 'detail',

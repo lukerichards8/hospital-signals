@@ -1,0 +1,103 @@
+geo,seed_term,period_start,period_end,section,rank,query,value
+US-UT-770,emergency room,2026-09-04,2026-12-04,top,1,emergency room near me,100
+US-UT-770,emergency room,2026-09-04,2026-12-04,top,2,urgent care,71
+US-UT-770,emergency room,2026-09-04,2026-12-04,top,3,urgent care near me,37
+US-UT-770,emergency room,2026-09-04,2026-12-04,top,4,university of utah emergency room,28
+US-UT-770,emergency room,2026-09-04,2026-12-04,top,5,instacare,17
+US-UT-770,emergency room,2026-09-04,2026-12-04,top,6,urgent care vs emergency room,8
+US-UT-770,emergency room,2026-09-04,2026-12-04,top,7,instacare near me,1
+US-UT-770,emergency room,2026-09-04,2026-12-04,rising,1,instacare near me,Breakout
+US-UT-770,emergency room,2026-09-04,2026-12-04,rising,2,urgent care near me,+130%
+US-UT-770,flu,2026-09-04,2026-12-04,top,1,the flu,100
+US-UT-770,flu,2026-09-04,2026-12-04,top,2,flu shot,92
+US-UT-770,flu,2026-09-04,2026-12-04,top,3,flu symptoms,29
+US-UT-770,flu,2026-09-04,2026-12-04,top,4,flu vaccine,29
+US-UT-770,flu,2026-09-04,2026-12-04,top,5,flu shots,21
+US-UT-770,flu,2026-09-04,2026-12-04,top,6,flu utah,18
+US-UT-770,flu,2026-09-04,2026-12-04,top,7,what is the flu,14
+US-UT-770,flu,2026-09-04,2026-12-04,top,8,stomach flu,11
+US-UT-770,flu,2026-09-04,2026-12-04,top,9,what is flu a,10
+US-UT-770,flu,2026-09-04,2026-12-04,top,10,symptoms of flu,8
+US-UT-770,flu,2026-09-04,2026-12-04,top,11,flu a symptoms,7
+US-UT-770,flu,2026-09-04,2026-12-04,top,12,flu in utah,7
+US-UT-770,flu,2026-09-04,2026-12-04,top,13,flu test,6
+US-UT-770,flu,2026-09-04,2026-12-04,top,14,flu medicine,6
+US-UT-770,flu,2026-09-04,2026-12-04,top,15,tylenol,5
+US-UT-770,flu,2026-09-04,2026-12-04,top,16,cvs,5
+US-UT-770,flu,2026-09-04,2026-12-04,top,17,how long does flu last,5
+US-UT-770,flu,2026-09-04,2026-12-04,top,18,influenza,5
+US-UT-770,flu,2026-09-04,2026-12-04,top,19,flu shot 2026,5
+US-UT-770,flu,2026-09-04,2026-12-04,top,20,spanish flu,5
+US-UT-770,flu,2026-09-04,2026-12-04,top,21,symptoms of the flu,5
+US-UT-770,flu,2026-09-04,2026-12-04,top,22,flu season,4
+US-UT-770,flu,2026-09-04,2026-12-04,top,23,smiths flu shot,4
+US-UT-770,flu,2026-09-04,2026-12-04,top,24,flu shot side effects,4
+US-UT-770,flu,2026-09-04,2026-12-04,top,25,flu virus,4
+US-UT-770,flu,2026-09-04,2026-12-04,rising,1,flu vaccine side effects,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,2,stomach flu symptoms 2026,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,3,pneumonia symptoms,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,4,walmart flu shot,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,5,alka seltzer cold and flu,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,6,flu test at home,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,7,where can i get a flu shot,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,8,tdap vaccine,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,9,costco flu shots,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,10,harmons flu shot,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,11,flu tests,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,12,flu vs cold symptoms,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,13,h1n1,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,14,symptoms of flu b,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,15,smiths flu shots,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,16,can flu shot make you sick,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,17,walmart flu shots,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,18,flu shot side effects 2026,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,19,how contagious is flu a,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,20,how long is flu a contagious,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,21,influenza a symptoms,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,22,free flu shots near me,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,23,cdc flu map,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,24,flu a vs b,Breakout
+US-UT-770,flu,2026-09-04,2026-12-04,rising,25,flu shot side effects,+350%
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,1,urgent care near me,100
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,2,urgent care clinic,42
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,3,intermountain urgent care,19
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,4,u of u urgent care,15
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,5,instacare,14
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,6,urgent care hours,14
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,7,care now urgent care,13
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,8,university of utah urgent care,11
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,9,ihc urgent care,10
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,10,urgent care layton,10
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,11,revere health,9
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,12,sterling urgent care,9
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,13,ogden clinic,9
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,14,tanner clinic,9
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,15,vet urgent care,9
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,16,urgent care vet,9
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,17,revere health urgent care,9
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,18,medallus urgent care,8
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,19,granger urgent care,8
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,20,urgent care open near me,8
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,21,urgent care salt lake city,8
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,22,urgent care west valley,7
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,23,instacare near me,7
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,24,clinic near me,7
+US-UT-770,urgent care,2026-09-04,2026-12-04,top,25,pet urgent care orem,3
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,1,pet urgent care orem,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,2,how much is urgent care without insurance,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,3,springville urgent care,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,4,urgent care open on thanksgiving near me,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,5,urgent care open thanksgiving,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,6,ortho urgent care near me,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,7,walmart pharmacy,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,8,strep throat symptoms,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,9,urgent care open on thanksgiving,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,10,urgent care newr me,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,11,best time to visit maldives,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,12,midtown urgent care,Breakout
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,13,ogden clinic urgent care hours,"+4,350%"
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,14,urgent care open thanksgiving day,"+3,550%"
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,15,pneumonia symptoms,"+3,550%"
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,16,urgent care for dogs,"+2,900%"
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,17,instacare near me,+60%
+US-UT-770,urgent care,2026-09-04,2026-12-04,rising,18,ihc urgent care,+40%

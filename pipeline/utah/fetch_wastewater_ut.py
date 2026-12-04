@@ -75,8 +75,9 @@ m["week_end"] = to_saturday(m["date_end"])
 m["value"] = pd.to_numeric(m["percentile"], errors="coerce")
 m = m.dropna(subset=["value"])
 m["population_served"] = pd.to_numeric(m["population_served"], errors="coerce")
-m = (m.groupby(["week_end", "wwtp_id", "county_names", "county_fips"]).agg(
-        value=("value", "mean"), population_served=("population_served", "max")).reset_index())
+m = (m.sort_values("date_end").groupby(["week_end", "wwtp_id"]).agg(
+        value=("value", "mean"), population_served=("population_served", "max"),
+        county_names=("county_names", "last"), county_fips=("county_fips", "last")).reset_index())
 m_rows = m.assign(geo="UT", signal="ww_percentile_covid", ww_source="NWSS metric")\
           .rename(columns={"wwtp_id": "site_id", "county_names": "county"})[
     ["week_end", "geo", "signal", "value", "site_id", "county", "county_fips", "population_served", "ww_source"]]

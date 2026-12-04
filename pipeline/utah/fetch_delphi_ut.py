@@ -29,7 +29,7 @@ def call(endpoint, **params):
     if os.path.exists(cp):
         j = json.load(open(cp))
         return pd.DataFrame(j.get("epidata") or [])
-    for attempt in range(5):
+    for attempt in range(3):
         r = requests.get(f"{API}/{endpoint}/", params=params, headers=UA, timeout=300)
         if r.status_code in (401, 429):  # anonymous rate limit
             print("  rate limited, backing off", attempt); time.sleep(90 * (attempt + 1)); continue
@@ -114,8 +114,17 @@ REQ = [
     ("beta_nssp:pct_ed_visits_covid,pct_ed_visits_influenza,pct_ed_visits_rsv,pct_ed_visits_combined", "week", "county", "week"),
 ]
 
-out, ranges = [], []
+# anonymous access rejects (HTTP 401) requests with many signal x geo combos: split county requests per signal
+REQ2 = []
 for spec, tt, gt, rule in REQ:
+    if gt == "county":
+        src, sigs = spec.split(":")
+        REQ2 += [(f"{src}:{sg}", tt, gt, rule) for sg in sigs.split(",")]
+    else:
+        REQ2.append((spec, tt, gt, rule))
+
+out, ranges = [], []
+for spec, tt, gt, rule in REQ2:
     tv = "20170101-20261231" if tt == "day" else "201701-202653"
     gv = "ut" if gt == "state" else UT_COUNTIES
     # chunk county daily pulls by period to stay under row caps
@@ -124,7 +133,7 @@ for spec, tt, gt, rule in REQ:
     parts = [call("covidcast", signal=spec.replace(":", ":", 1), time_type=tt, geo_type=gt,
                   geo_values=gv, time_values=p) for p in periods]
     d = pd.concat([p for p in parts if not p.empty], ignore_index=True) if any(not p.empty for p in parts) else pd.DataFrame()
-    tag = spec.split(":")[0]
+    tag = spec.split(":")[0] if gt == "state" else spec.replace(":", "_")
     print(f"{tag} {gt} {tt}: {len(d)} rows")
     if d.empty:
         continue

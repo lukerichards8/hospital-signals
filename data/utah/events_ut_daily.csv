@@ -1,0 +1,545 @@
+date,event
+2016-01-01,federal_holiday: New Year's Day
+2016-01-01,travel_window: Christmas/New Year
+2016-01-02,travel_window: Christmas/New Year
+2016-01-18,federal_holiday: Martin Luther King Jr. Day
+2016-01-21,event: Sundance Film Festival (Park City/SLC)
+2016-01-22,event: Sundance Film Festival (Park City/SLC)
+2016-01-23,event: Sundance Film Festival (Park City/SLC)
+2016-01-24,event: Sundance Film Festival (Park City/SLC)
+2016-01-25,event: Sundance Film Festival (Park City/SLC)
+2016-01-26,event: Sundance Film Festival (Park City/SLC)
+2016-01-27,event: Sundance Film Festival (Park City/SLC)
+2016-01-28,event: Sundance Film Festival (Park City/SLC)
+2016-01-29,event: Sundance Film Festival (Park City/SLC)
+2016-01-30,event: Sundance Film Festival (Park City/SLC)
+2016-01-31,event: Sundance Film Festival (Park City/SLC)
+2016-02-15,federal_holiday: Presidents Day
+2016-04-02,event: LDS General Conference
+2016-04-03,event: LDS General Conference
+2016-05-30,federal_holiday: Memorial Day
+2016-07-04,federal_holiday: Independence Day
+2016-07-24,utah_holiday: Pioneer Day
+2016-07-25,utah_holiday: Pioneer Day (observed)
+2016-09-05,federal_holiday: Labor Day
+2016-10-01,event: LDS General Conference
+2016-10-02,event: LDS General Conference
+2016-10-10,federal_holiday: Columbus Day
+2016-10-31,observance: Halloween
+2016-11-11,federal_holiday: Veterans Day
+2016-11-22,travel_window: Thanksgiving
+2016-11-23,travel_window: Thanksgiving
+2016-11-24,federal_holiday: Thanksgiving Day
+2016-11-24,travel_window: Thanksgiving
+2016-11-25,travel_window: Thanksgiving
+2016-11-26,travel_window: Thanksgiving
+2016-11-27,travel_window: Thanksgiving
+2016-12-20,travel_window: Christmas/New Year
+2016-12-21,travel_window: Christmas/New Year
+2016-12-22,travel_window: Christmas/New Year
+2016-12-23,travel_window: Christmas/New Year
+2016-12-24,observance: Christmas Eve
+2016-12-24,travel_window: Christmas/New Year
+2016-12-25,travel_window: Christmas/New Year
+2016-12-26,federal_holiday: Christmas Day (observed)
+2016-12-26,travel_window: Christmas/New Year
+2016-12-27,travel_window: Christmas/New Year
+2016-12-28,travel_window: Christmas/New Year
+2016-12-29,travel_window: Christmas/New Year
+2016-12-30,travel_window: Christmas/New Year
+2016-12-31,observance: New Year's Eve
+2016-12-31,travel_window: Christmas/New Year
+2017-01-01,travel_window: Christmas/New Year
+2017-01-02,federal_holiday: New Year's Day (observed)
+2017-01-02,travel_window: Christmas/New Year
+2017-01-16,federal_holiday: Martin Luther King Jr. Day
+2017-01-19,event: Sundance Film Festival (Park City/SLC)
+2017-01-20,event: Sundance Film Festival (Park City/SLC)
+2017-01-21,event: Sundance Film Festival (Park City/SLC)
+2017-01-22,event: Sundance Film Festival (Park City/SLC)
+2017-01-23,event: Sundance Film Festival (Park City/SLC)
+2017-01-24,event: Sundance Film Festival (Park City/SLC)
+2017-01-25,event: Sundance Film Festival (Park City/SLC)
+2017-01-26,event: Sundance Film Festival (Park City/SLC)
+2017-01-27,event: Sundance Film Festival (Park City/SLC)
+2017-01-28,event: Sundance Film Festival (Park City/SLC)
+2017-01-29,event: Sundance Film Festival (Park City/SLC)
+2017-02-20,federal_holiday: Presidents Day
+2017-04-01,event: LDS General Conference
+2017-04-02,event: LDS General Conference
+2017-05-29,federal_holiday: Memorial Day
+2017-07-04,federal_holiday: Independence Day
+2017-07-24,utah_holiday: Pioneer Day
+2017-09-04,federal_holiday: Labor Day
+2017-09-30,event: LDS General Conference
+2017-10-01,event: LDS General Conference
+2017-10-09,federal_holiday: Columbus Day
+2017-10-31,observance: Halloween
+2017-11-10,federal_holiday: Veterans Day (observed)
+2017-11-21,travel_window: Thanksgiving
+2017-11-22,travel_window: Thanksgiving
+2017-11-23,federal_holiday: Thanksgiving Day
+2017-11-23,travel_window: Thanksgiving
+2017-11-24,travel_window: Thanksgiving
+2017-11-25,travel_window: Thanksgiving
+2017-11-26,travel_window: Thanksgiving
+2017-12-20,travel_window: Christmas/New Year
+2017-12-21,travel_window: Christmas/New Year
+2017-12-22,travel_window: Christmas/New Year
+2017-12-23,travel_window: Christmas/New Year
+2017-12-24,observance: Christmas Eve
+2017-12-24,travel_window: Christmas/New Year
+2017-12-25,federal_holiday: Christmas Day
+2017-12-25,travel_window: Christmas/New Year
+2017-12-26,travel_window: Christmas/New Year
+2017-12-27,travel_window: Christmas/New Year
+2017-12-28,travel_window: Christmas/New Year
+2017-12-29,travel_window: Christmas/New Year
+2017-12-30,travel_window: Christmas/New Year
+2017-12-31,observance: New Year's Eve
+2017-12-31,travel_window: Christmas/New Year
+2018-01-01,federal_holiday: New Year's Day
+2018-01-01,travel_window: Christmas/New Year
+2018-01-02,travel_window: Christmas/New Year
+2018-01-15,federal_holiday: Martin Luther King Jr. Day
+2018-01-18,event: Sundance Film Festival (Park City/SLC)
+2018-01-19,event: Sundance Film Festival (Park City/SLC)
+2018-01-20,event: Sundance Film Festival (Park City/SLC)
+2018-01-21,event: Sundance Film Festival (Park City/SLC)
+2018-01-22,event: Sundance Film Festival (Park City/SLC)
+2018-01-23,event: Sundance Film Festival (Park City/SLC)
+2018-01-24,event: Sundance Film Festival (Park City/SLC)
+2018-01-25,event: Sundance Film Festival (Park City/SLC)
+2018-01-26,event: Sundance Film Festival (Park City/SLC)
+2018-01-27,event: Sundance Film Festival (Park City/SLC)
+2018-01-28,event: Sundance Film Festival (Park City/SLC)
+2018-02-19,federal_holiday: Presidents Day
+2018-03-31,event: LDS General Conference
+2018-04-01,event: LDS General Conference
+2018-05-28,federal_holiday: Memorial Day
+2018-07-04,federal_holiday: Independence Day
+2018-07-24,utah_holiday: Pioneer Day
+2018-09-03,federal_holiday: Labor Day
+2018-10-06,event: LDS General Conference
+2018-10-07,event: LDS General Conference
+2018-10-08,federal_holiday: Columbus Day
+2018-10-31,observance: Halloween
+2018-11-12,federal_holiday: Veterans Day (observed)
+2018-11-20,travel_window: Thanksgiving
+2018-11-21,travel_window: Thanksgiving
+2018-11-22,federal_holiday: Thanksgiving Day
+2018-11-22,travel_window: Thanksgiving
+2018-11-23,travel_window: Thanksgiving
+2018-11-24,travel_window: Thanksgiving
+2018-11-25,travel_window: Thanksgiving
+2018-12-20,travel_window: Christmas/New Year
+2018-12-21,travel_window: Christmas/New Year
+2018-12-22,travel_window: Christmas/New Year
+2018-12-23,travel_window: Christmas/New Year
+2018-12-24,observance: Christmas Eve
+2018-12-24,travel_window: Christmas/New Year
+2018-12-25,federal_holiday: Christmas Day
+2018-12-25,travel_window: Christmas/New Year
+2018-12-26,travel_window: Christmas/New Year
+2018-12-27,travel_window: Christmas/New Year
+2018-12-28,travel_window: Christmas/New Year
+2018-12-29,travel_window: Christmas/New Year
+2018-12-30,travel_window: Christmas/New Year
+2018-12-31,observance: New Year's Eve
+2018-12-31,travel_window: Christmas/New Year
+2019-01-01,federal_holiday: New Year's Day
+2019-01-01,travel_window: Christmas/New Year
+2019-01-02,travel_window: Christmas/New Year
+2019-01-21,federal_holiday: Martin Luther King Jr. Day
+2019-01-24,event: Sundance Film Festival (Park City/SLC)
+2019-01-25,event: Sundance Film Festival (Park City/SLC)
+2019-01-26,event: Sundance Film Festival (Park City/SLC)
+2019-01-27,event: Sundance Film Festival (Park City/SLC)
+2019-01-28,event: Sundance Film Festival (Park City/SLC)
+2019-01-29,event: Sundance Film Festival (Park City/SLC)
+2019-01-30,event: Sundance Film Festival (Park City/SLC)
+2019-01-31,event: Sundance Film Festival (Park City/SLC)
+2019-02-01,event: Sundance Film Festival (Park City/SLC)
+2019-02-02,event: Sundance Film Festival (Park City/SLC)
+2019-02-03,event: Sundance Film Festival (Park City/SLC)
+2019-02-18,federal_holiday: Presidents Day
+2019-04-06,event: LDS General Conference
+2019-04-07,event: LDS General Conference
+2019-05-27,federal_holiday: Memorial Day
+2019-07-04,federal_holiday: Independence Day
+2019-07-24,utah_holiday: Pioneer Day
+2019-09-02,federal_holiday: Labor Day
+2019-10-05,event: LDS General Conference
+2019-10-06,event: LDS General Conference
+2019-10-14,federal_holiday: Columbus Day
+2019-10-31,observance: Halloween
+2019-11-11,federal_holiday: Veterans Day
+2019-11-26,travel_window: Thanksgiving
+2019-11-27,travel_window: Thanksgiving
+2019-11-28,federal_holiday: Thanksgiving Day
+2019-11-28,travel_window: Thanksgiving
+2019-11-29,travel_window: Thanksgiving
+2019-11-30,travel_window: Thanksgiving
+2019-12-01,travel_window: Thanksgiving
+2019-12-20,travel_window: Christmas/New Year
+2019-12-21,travel_window: Christmas/New Year
+2019-12-22,travel_window: Christmas/New Year
+2019-12-23,travel_window: Christmas/New Year
+2019-12-24,observance: Christmas Eve
+2019-12-24,travel_window: Christmas/New Year
+2019-12-25,federal_holiday: Christmas Day
+2019-12-25,travel_window: Christmas/New Year
+2019-12-26,travel_window: Christmas/New Year
+2019-12-27,travel_window: Christmas/New Year
+2019-12-28,travel_window: Christmas/New Year
+2019-12-29,travel_window: Christmas/New Year
+2019-12-30,travel_window: Christmas/New Year
+2019-12-31,observance: New Year's Eve
+2019-12-31,travel_window: Christmas/New Year
+2020-01-01,federal_holiday: New Year's Day
+2020-01-01,travel_window: Christmas/New Year
+2020-01-02,travel_window: Christmas/New Year
+2020-01-20,federal_holiday: Martin Luther King Jr. Day
+2020-01-23,event: Sundance Film Festival (Park City/SLC)
+2020-01-24,event: Sundance Film Festival (Park City/SLC)
+2020-01-25,event: Sundance Film Festival (Park City/SLC)
+2020-01-26,event: Sundance Film Festival (Park City/SLC)
+2020-01-27,event: Sundance Film Festival (Park City/SLC)
+2020-01-28,event: Sundance Film Festival (Park City/SLC)
+2020-01-29,event: Sundance Film Festival (Park City/SLC)
+2020-01-30,event: Sundance Film Festival (Park City/SLC)
+2020-01-31,event: Sundance Film Festival (Park City/SLC)
+2020-02-01,event: Sundance Film Festival (Park City/SLC)
+2020-02-02,event: Sundance Film Festival (Park City/SLC)
+2020-02-17,federal_holiday: Presidents Day
+2020-04-04,"event: LDS General Conference (virtual, no in-person attendance)"
+2020-04-05,"event: LDS General Conference (virtual, no in-person attendance)"
+2020-05-25,federal_holiday: Memorial Day
+2020-07-03,federal_holiday: Independence Day (observed)
+2020-07-24,utah_holiday: Pioneer Day
+2020-09-07,federal_holiday: Labor Day
+2020-10-03,"event: LDS General Conference (virtual, no in-person attendance)"
+2020-10-04,"event: LDS General Conference (virtual, no in-person attendance)"
+2020-10-12,federal_holiday: Columbus Day
+2020-10-31,observance: Halloween
+2020-11-11,federal_holiday: Veterans Day
+2020-11-24,travel_window: Thanksgiving
+2020-11-25,travel_window: Thanksgiving
+2020-11-26,federal_holiday: Thanksgiving Day
+2020-11-26,travel_window: Thanksgiving
+2020-11-27,travel_window: Thanksgiving
+2020-11-28,travel_window: Thanksgiving
+2020-11-29,travel_window: Thanksgiving
+2020-12-20,travel_window: Christmas/New Year
+2020-12-21,travel_window: Christmas/New Year
+2020-12-22,travel_window: Christmas/New Year
+2020-12-23,travel_window: Christmas/New Year
+2020-12-24,observance: Christmas Eve
+2020-12-24,travel_window: Christmas/New Year
+2020-12-25,federal_holiday: Christmas Day
+2020-12-25,travel_window: Christmas/New Year
+2020-12-26,travel_window: Christmas/New Year
+2020-12-27,travel_window: Christmas/New Year
+2020-12-28,travel_window: Christmas/New Year
+2020-12-29,travel_window: Christmas/New Year
+2020-12-30,travel_window: Christmas/New Year
+2020-12-31,observance: New Year's Eve
+2020-12-31,travel_window: Christmas/New Year
+2021-01-01,federal_holiday: New Year's Day
+2021-01-01,travel_window: Christmas/New Year
+2021-01-02,travel_window: Christmas/New Year
+2021-01-18,federal_holiday: Martin Luther King Jr. Day
+2021-01-28,event: Sundance Film Festival (Park City/SLC) (online only)
+2021-01-29,event: Sundance Film Festival (Park City/SLC) (online only)
+2021-01-30,event: Sundance Film Festival (Park City/SLC) (online only)
+2021-01-31,event: Sundance Film Festival (Park City/SLC) (online only)
+2021-02-01,event: Sundance Film Festival (Park City/SLC) (online only)
+2021-02-02,event: Sundance Film Festival (Park City/SLC) (online only)
+2021-02-03,event: Sundance Film Festival (Park City/SLC) (online only)
+2021-02-15,federal_holiday: Presidents Day
+2021-04-03,"event: LDS General Conference (virtual, no in-person attendance)"
+2021-04-04,"event: LDS General Conference (virtual, no in-person attendance)"
+2021-05-31,federal_holiday: Memorial Day
+2021-06-18,federal_holiday: Juneteenth (observed)
+2021-07-05,federal_holiday: Independence Day (observed)
+2021-07-23,utah_holiday: Pioneer Day (observed)
+2021-07-24,utah_holiday: Pioneer Day
+2021-09-06,federal_holiday: Labor Day
+2021-10-02,"event: LDS General Conference (virtual, no in-person attendance)"
+2021-10-03,"event: LDS General Conference (virtual, no in-person attendance)"
+2021-10-11,federal_holiday: Columbus Day
+2021-10-31,observance: Halloween
+2021-11-11,federal_holiday: Veterans Day
+2021-11-23,travel_window: Thanksgiving
+2021-11-24,travel_window: Thanksgiving
+2021-11-25,federal_holiday: Thanksgiving Day
+2021-11-25,travel_window: Thanksgiving
+2021-11-26,travel_window: Thanksgiving
+2021-11-27,travel_window: Thanksgiving
+2021-11-28,travel_window: Thanksgiving
+2021-12-20,travel_window: Christmas/New Year
+2021-12-21,travel_window: Christmas/New Year
+2021-12-22,travel_window: Christmas/New Year
+2021-12-23,travel_window: Christmas/New Year
+2021-12-24,federal_holiday: Christmas Day (observed)
+2021-12-24,observance: Christmas Eve
+2021-12-24,travel_window: Christmas/New Year
+2021-12-25,travel_window: Christmas/New Year
+2021-12-26,travel_window: Christmas/New Year
+2021-12-27,travel_window: Christmas/New Year
+2021-12-28,travel_window: Christmas/New Year
+2021-12-29,travel_window: Christmas/New Year
+2021-12-30,travel_window: Christmas/New Year
+2021-12-31,federal_holiday: New Year's Day (observed)
+2021-12-31,observance: New Year's Eve
+2021-12-31,travel_window: Christmas/New Year
+2022-01-01,travel_window: Christmas/New Year
+2022-01-02,travel_window: Christmas/New Year
+2022-01-17,federal_holiday: Martin Luther King Jr. Day
+2022-01-20,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-21,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-22,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-23,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-24,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-25,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-26,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-27,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-28,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-29,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-01-30,event: Sundance Film Festival (Park City/SLC) (online only)
+2022-02-21,federal_holiday: Presidents Day
+2022-04-02,event: LDS General Conference (limited in-person)
+2022-04-03,event: LDS General Conference (limited in-person)
+2022-05-30,federal_holiday: Memorial Day
+2022-06-20,federal_holiday: Juneteenth (observed)
+2022-07-04,federal_holiday: Independence Day
+2022-07-24,utah_holiday: Pioneer Day
+2022-07-25,utah_holiday: Pioneer Day (observed)
+2022-09-05,federal_holiday: Labor Day
+2022-10-01,event: LDS General Conference
+2022-10-02,event: LDS General Conference
+2022-10-10,federal_holiday: Columbus Day
+2022-10-31,observance: Halloween
+2022-11-11,federal_holiday: Veterans Day
+2022-11-22,travel_window: Thanksgiving
+2022-11-23,travel_window: Thanksgiving
+2022-11-24,federal_holiday: Thanksgiving Day
+2022-11-24,travel_window: Thanksgiving
+2022-11-25,travel_window: Thanksgiving
+2022-11-26,travel_window: Thanksgiving
+2022-11-27,travel_window: Thanksgiving
+2022-12-20,travel_window: Christmas/New Year
+2022-12-21,travel_window: Christmas/New Year
+2022-12-22,travel_window: Christmas/New Year
+2022-12-23,travel_window: Christmas/New Year
+2022-12-24,observance: Christmas Eve
+2022-12-24,travel_window: Christmas/New Year
+2022-12-25,travel_window: Christmas/New Year
+2022-12-26,federal_holiday: Christmas Day (observed)
+2022-12-26,travel_window: Christmas/New Year
+2022-12-27,travel_window: Christmas/New Year
+2022-12-28,travel_window: Christmas/New Year
+2022-12-29,travel_window: Christmas/New Year
+2022-12-30,travel_window: Christmas/New Year
+2022-12-31,observance: New Year's Eve
+2022-12-31,travel_window: Christmas/New Year
+2023-01-01,travel_window: Christmas/New Year
+2023-01-02,federal_holiday: New Year's Day (observed)
+2023-01-02,travel_window: Christmas/New Year
+2023-01-16,federal_holiday: Martin Luther King Jr. Day
+2023-01-19,event: Sundance Film Festival (Park City/SLC)
+2023-01-20,event: Sundance Film Festival (Park City/SLC)
+2023-01-21,event: Sundance Film Festival (Park City/SLC)
+2023-01-22,event: Sundance Film Festival (Park City/SLC)
+2023-01-23,event: Sundance Film Festival (Park City/SLC)
+2023-01-24,event: Sundance Film Festival (Park City/SLC)
+2023-01-25,event: Sundance Film Festival (Park City/SLC)
+2023-01-26,event: Sundance Film Festival (Park City/SLC)
+2023-01-27,event: Sundance Film Festival (Park City/SLC)
+2023-01-28,event: Sundance Film Festival (Park City/SLC)
+2023-01-29,event: Sundance Film Festival (Park City/SLC)
+2023-02-20,federal_holiday: Presidents Day
+2023-04-01,event: LDS General Conference
+2023-04-02,event: LDS General Conference
+2023-05-29,federal_holiday: Memorial Day
+2023-06-19,federal_holiday: Juneteenth
+2023-07-04,federal_holiday: Independence Day
+2023-07-24,utah_holiday: Pioneer Day
+2023-09-04,federal_holiday: Labor Day
+2023-09-30,event: LDS General Conference
+2023-10-01,event: LDS General Conference
+2023-10-09,federal_holiday: Columbus Day
+2023-10-31,observance: Halloween
+2023-11-10,federal_holiday: Veterans Day (observed)
+2023-11-21,travel_window: Thanksgiving
+2023-11-22,travel_window: Thanksgiving
+2023-11-23,federal_holiday: Thanksgiving Day
+2023-11-23,travel_window: Thanksgiving
+2023-11-24,travel_window: Thanksgiving
+2023-11-25,travel_window: Thanksgiving
+2023-11-26,travel_window: Thanksgiving
+2023-12-20,travel_window: Christmas/New Year
+2023-12-21,travel_window: Christmas/New Year
+2023-12-22,travel_window: Christmas/New Year
+2023-12-23,travel_window: Christmas/New Year
+2023-12-24,observance: Christmas Eve
+2023-12-24,travel_window: Christmas/New Year
+2023-12-25,federal_holiday: Christmas Day
+2023-12-25,travel_window: Christmas/New Year
+2023-12-26,travel_window: Christmas/New Year
+2023-12-27,travel_window: Christmas/New Year
+2023-12-28,travel_window: Christmas/New Year
+2023-12-29,travel_window: Christmas/New Year
+2023-12-30,travel_window: Christmas/New Year
+2023-12-31,observance: New Year's Eve
+2023-12-31,travel_window: Christmas/New Year
+2024-01-01,federal_holiday: New Year's Day
+2024-01-01,travel_window: Christmas/New Year
+2024-01-02,travel_window: Christmas/New Year
+2024-01-15,federal_holiday: Martin Luther King Jr. Day
+2024-01-18,event: Sundance Film Festival (Park City/SLC)
+2024-01-19,event: Sundance Film Festival (Park City/SLC)
+2024-01-20,event: Sundance Film Festival (Park City/SLC)
+2024-01-21,event: Sundance Film Festival (Park City/SLC)
+2024-01-22,event: Sundance Film Festival (Park City/SLC)
+2024-01-23,event: Sundance Film Festival (Park City/SLC)
+2024-01-24,event: Sundance Film Festival (Park City/SLC)
+2024-01-25,event: Sundance Film Festival (Park City/SLC)
+2024-01-26,event: Sundance Film Festival (Park City/SLC)
+2024-01-27,event: Sundance Film Festival (Park City/SLC)
+2024-01-28,event: Sundance Film Festival (Park City/SLC)
+2024-02-19,federal_holiday: Presidents Day
+2024-04-06,event: LDS General Conference
+2024-04-07,event: LDS General Conference
+2024-05-27,federal_holiday: Memorial Day
+2024-06-19,federal_holiday: Juneteenth
+2024-07-04,federal_holiday: Independence Day
+2024-07-24,utah_holiday: Pioneer Day
+2024-09-02,federal_holiday: Labor Day
+2024-10-05,event: LDS General Conference
+2024-10-06,event: LDS General Conference
+2024-10-14,federal_holiday: Columbus Day
+2024-10-31,observance: Halloween
+2024-11-11,federal_holiday: Veterans Day
+2024-11-26,travel_window: Thanksgiving
+2024-11-27,travel_window: Thanksgiving
+2024-11-28,federal_holiday: Thanksgiving Day
+2024-11-28,travel_window: Thanksgiving
+2024-11-29,travel_window: Thanksgiving
+2024-11-30,travel_window: Thanksgiving
+2024-12-01,travel_window: Thanksgiving
+2024-12-20,travel_window: Christmas/New Year
+2024-12-21,travel_window: Christmas/New Year
+2024-12-22,travel_window: Christmas/New Year
+2024-12-23,travel_window: Christmas/New Year
+2024-12-24,observance: Christmas Eve
+2024-12-24,travel_window: Christmas/New Year
+2024-12-25,federal_holiday: Christmas Day
+2024-12-25,travel_window: Christmas/New Year
+2024-12-26,travel_window: Christmas/New Year
+2024-12-27,travel_window: Christmas/New Year
+2024-12-28,travel_window: Christmas/New Year
+2024-12-29,travel_window: Christmas/New Year
+2024-12-30,travel_window: Christmas/New Year
+2024-12-31,observance: New Year's Eve
+2024-12-31,travel_window: Christmas/New Year
+2025-01-01,federal_holiday: New Year's Day
+2025-01-01,travel_window: Christmas/New Year
+2025-01-02,travel_window: Christmas/New Year
+2025-01-20,federal_holiday: Martin Luther King Jr. Day
+2025-01-23,event: Sundance Film Festival (Park City/SLC)
+2025-01-24,event: Sundance Film Festival (Park City/SLC)
+2025-01-25,event: Sundance Film Festival (Park City/SLC)
+2025-01-26,event: Sundance Film Festival (Park City/SLC)
+2025-01-27,event: Sundance Film Festival (Park City/SLC)
+2025-01-28,event: Sundance Film Festival (Park City/SLC)
+2025-01-29,event: Sundance Film Festival (Park City/SLC)
+2025-01-30,event: Sundance Film Festival (Park City/SLC)
+2025-01-31,event: Sundance Film Festival (Park City/SLC)
+2025-02-01,event: Sundance Film Festival (Park City/SLC)
+2025-02-02,event: Sundance Film Festival (Park City/SLC)
+2025-02-17,federal_holiday: Presidents Day
+2025-04-05,event: LDS General Conference
+2025-04-06,event: LDS General Conference
+2025-05-26,federal_holiday: Memorial Day
+2025-06-19,federal_holiday: Juneteenth
+2025-07-04,federal_holiday: Independence Day
+2025-07-24,utah_holiday: Pioneer Day
+2025-09-01,federal_holiday: Labor Day
+2025-10-04,event: LDS General Conference
+2025-10-05,event: LDS General Conference
+2025-10-13,federal_holiday: Columbus Day
+2025-10-31,observance: Halloween
+2025-11-11,federal_holiday: Veterans Day
+2025-11-25,travel_window: Thanksgiving
+2025-11-26,travel_window: Thanksgiving
+2025-11-27,federal_holiday: Thanksgiving Day
+2025-11-27,travel_window: Thanksgiving
+2025-11-28,travel_window: Thanksgiving
+2025-11-29,travel_window: Thanksgiving
+2025-11-30,travel_window: Thanksgiving
+2025-12-20,travel_window: Christmas/New Year
+2025-12-21,travel_window: Christmas/New Year
+2025-12-22,travel_window: Christmas/New Year
+2025-12-23,travel_window: Christmas/New Year
+2025-12-24,observance: Christmas Eve
+2025-12-24,travel_window: Christmas/New Year
+2025-12-25,federal_holiday: Christmas Day
+2025-12-25,travel_window: Christmas/New Year
+2025-12-26,travel_window: Christmas/New Year
+2025-12-27,travel_window: Christmas/New Year
+2025-12-28,travel_window: Christmas/New Year
+2025-12-29,travel_window: Christmas/New Year
+2025-12-30,travel_window: Christmas/New Year
+2025-12-31,observance: New Year's Eve
+2025-12-31,travel_window: Christmas/New Year
+2026-01-01,federal_holiday: New Year's Day
+2026-01-01,travel_window: Christmas/New Year
+2026-01-02,travel_window: Christmas/New Year
+2026-01-19,federal_holiday: Martin Luther King Jr. Day
+2026-01-22,event: Sundance Film Festival (Park City/SLC)
+2026-01-23,event: Sundance Film Festival (Park City/SLC)
+2026-01-24,event: Sundance Film Festival (Park City/SLC)
+2026-01-25,event: Sundance Film Festival (Park City/SLC)
+2026-01-26,event: Sundance Film Festival (Park City/SLC)
+2026-01-27,event: Sundance Film Festival (Park City/SLC)
+2026-01-28,event: Sundance Film Festival (Park City/SLC)
+2026-01-29,event: Sundance Film Festival (Park City/SLC)
+2026-01-30,event: Sundance Film Festival (Park City/SLC)
+2026-01-31,event: Sundance Film Festival (Park City/SLC)
+2026-02-01,event: Sundance Film Festival (Park City/SLC)
+2026-02-16,federal_holiday: Presidents Day
+2026-04-04,event: LDS General Conference
+2026-04-05,event: LDS General Conference
+2026-05-25,federal_holiday: Memorial Day
+2026-06-19,federal_holiday: Juneteenth
+2026-07-03,federal_holiday: Independence Day (observed)
+2026-07-24,utah_holiday: Pioneer Day
+2026-09-07,federal_holiday: Labor Day
+2026-10-03,event: LDS General Conference
+2026-10-04,event: LDS General Conference
+2026-10-12,federal_holiday: Columbus Day
+2026-10-31,observance: Halloween
+2026-11-11,federal_holiday: Veterans Day
+2026-11-24,travel_window: Thanksgiving
+2026-11-25,travel_window: Thanksgiving
+2026-11-26,federal_holiday: Thanksgiving Day
+2026-11-26,travel_window: Thanksgiving
+2026-11-27,travel_window: Thanksgiving
+2026-11-28,travel_window: Thanksgiving
+2026-11-29,travel_window: Thanksgiving
+2026-12-20,travel_window: Christmas/New Year
+2026-12-21,travel_window: Christmas/New Year
+2026-12-22,travel_window: Christmas/New Year
+2026-12-23,travel_window: Christmas/New Year
+2026-12-24,observance: Christmas Eve
+2026-12-24,travel_window: Christmas/New Year
+2026-12-25,federal_holiday: Christmas Day
+2026-12-25,travel_window: Christmas/New Year
+2026-12-26,travel_window: Christmas/New Year
+2026-12-27,travel_window: Christmas/New Year
+2026-12-28,travel_window: Christmas/New Year
+2026-12-29,travel_window: Christmas/New Year
+2026-12-30,travel_window: Christmas/New Year
+2026-12-31,observance: New Year's Eve
+2026-12-31,travel_window: Christmas/New Year
