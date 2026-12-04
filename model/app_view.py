@@ -106,3 +106,91 @@ for key, name in [("imc", "Intermountain Medical Center"), ("pch", "Primary Chil
 view = {"asof": "Data through Nov 28 · forecast made Dec 4, 2026", "weekLabel": "Dec 6–12", "hospitals": hospitals, "illness": illness, "signals": signals, "replay": rp}
 json.dump(view, open("out/utah/app_view.json", "w"), separators=(",", ":"))
 print(len(json.dumps(view)), "bytes"); print(json.dumps(illness, indent=0)); print([ (s["name"], s["headline"], s["lv"]) for s in signals])
+
+# ---------- additions for 2b / 2c: weekly bars, forecast drivers, signal effects, sources, accuracy ----------
+import pandas as pd
+C, BR = D["contrib"], D["bars"]
+def pct(c): return (math.exp(c) - 1) * 100
+def fmtd(s): d = pd.Timestamp(s); return f"{d.strftime('%b')} {d.day}"
+def barview(rows, unit):
+    vals = [r["value"] for r in rows if r["value"] is not None] + [r.get("high") or 0 for r in rows] + [r["typical"] for r in rows]
+    top = max(vals) * 1.05; lo = min(v for v in vals if v) * 0.8
+    h = lambda v: f"{max(0, (v - lo) / (top - lo) * 100):.1f}%"
+    out = []
+    for r in rows:
+        f = r["kind"] == "forecast"
+        out.append({"h": h(r["value"]) if r["value"] else "0%", "c": "#5b4aa8" if f else "#d8d3ee", "typ": h(r["typical"]),
+                    "lo": h(r["low"]) if f else "0%", "hi": h(r["high"]) if f else "0%", "wh": "block" if f else "none",
+                    "label": fmtd(pd.Timestamp(r["week_end"]) - pd.Timedelta(days=6)), "fw": 700 if f else 500, "val": f'{round(r["value"]):,}' if r["value"] else "—"})
+    return out
+tw_, nw_ = BR["ut_beds"][-2], BR["ut_beds"][-1]
+def sentence(rows, noun):
+    last = [r for r in rows if r["kind"] == "past" and r["value"]][-1]; nx = rows[-1]
+    ch = (nx["value"] / last["value"] - 1) * 100; vt = (nx["value"] / nx["typical"] - 1) * 100
+    return (f'About {round(nx["value"]):,} {noun} next week ({round(nx["low"]):,}–{round(nx["high"]):,}). '
+            f'That is {"about the same as" if abs(ch) < 2 else ("%d%% %s than" % (abs(round(ch)), "more" if ch > 0 else "fewer"))} the latest week, '
+            f'and {abs(round(vt))}% {"above" if vt > 0 else "below"} a typical early-December week.')
+loads = {"imc": {"title": "ER visits per week", "unit": "ER visits / week (estimated)", "bars": barview(BR["Intermountain Medical Center"], ""), "sentence": sentence(BR["Intermountain Medical Center"], "ER visits")},
+         "pch": {"title": "ER visits per week", "unit": "ER visits / week (estimated)", "bars": barview(BR["Primary Children's"], ""), "sentence": sentence(BR["Primary Children's"], "ER visits")},
+         "ut": {"title": "Beds in use, all Utah hospitals", "unit": "Inpatient beds in use (weekly average)", "bars": barview(BR["ut_beds"], ""), "sentence": sentence(BR["ut_beds"], "beds in use")}}
+
+drivers = {}
+for key, lab, noun in [("flu", "Flu admissions / wk", "flu admissions"), ("covid", "COVID admissions / wk", "COVID admissions"), ("beds", "Beds in use", "beds in use")]:
+    c = C[lab]; g = dict(c["groups"]); g["Recent trend"] = g.get("Recent trend", 0) + c["drift"]
+    mx = max(abs(v) for v in g.values()) or 1
+    why = {"Recent trend": "where the last 3 weeks point; fast climbs usually level off", "Seasonal pattern": "what usually happens in these weeks of the year",
+           "Holidays": "Thanksgiving and Christmas weeks", "Searches": '"tamiflu", "urgent care", "instacare" and other searches near you',
+           "ER visits + wastewater": "flu/COVID share of ER visits and sewage virus levels", "Crashes + snow": "injury crashes and Wasatch snow", "Lab tests": "lab positivity and hospitalization rates"}
+    rows = [{"name": n, "eff": f'{"+" if v >= 0 else "−"}{abs(pct(v)):.0f}%', "dir": "up" if v > 0.01 else "down" if v < -0.01 else "flat",
+             "w": f"{abs(v) / mx * 50:.1f}%", "left": "50%" if v >= 0 else f"{50 - abs(v) / mx * 50:.1f}%", "c": "#5b4aa8" if v >= 0 else "#c0503a", "why": why[n]}
+            for n, v in sorted(g.items(), key=lambda kv: -abs(kv[1]))]
+    drivers[key] = {"label": {"flu": "Flu admissions", "covid": "COVID admissions", "beds": "Beds in use"}[key], "from": f'{round(c["base"]):,}', "to": f'{round(c["pred"]):,}',
+                    "sentence": f'Utah {noun}: {round(c["base"]):,} last reported week → about {round(c["pred"]):,} next week.', "rows": rows}
+
+eff = {k: {n: pct(v) for n, v in C[lab]["groups"].items()} for k, lab in [("flu", "Flu admissions / wk"), ("covid", "COVID admissions / wk")]}
+def efftxt(parts):
+    return [{"t": t, "v": f'{"+" if v >= 0 else "−"}{abs(v):.0f}%', "c": "#5b4aa8" if v >= 0 else "#c0503a", "w": f"{min(100, abs(v) / 150 * 100):.0f}%"} for t, v in parts]
+effects = {"er": efftxt([("COVID forecast", eff["covid"]["ER visits + wastewater"])]), "ww": efftxt([("COVID forecast", eff["covid"]["ER visits + wastewater"])]),
+           "search": efftxt([("Flu forecast", eff["flu"]["Searches"]), ("COVID forecast", eff["covid"]["Searches"])]),
+           "injury": efftxt([("COVID forecast", eff["covid"]["Crashes + snow"])]), "weather": [], "rising": []}
+notes = {"er": "Used for COVID (shared with wastewater). Not used for flu: it didn't improve the flu forecast in testing.",
+         "ww": "Used for COVID together with ER visits.", "search": "The biggest outside driver of the flu forecast.",
+         "injury": "In the COVID model with almost no effect; shown mainly for context.", "weather": "Not used: weather didn't improve weekly forecasts in testing.",
+         "rising": "Not used: shown so you can see what people near you are searching."}
+for s in signals:
+    s["effects"] = effects.get(s["id"], []); s["effNote"] = notes.get(s["id"], ""); s["hasEff"] = len(s["effects"]) > 0
+signals.insert(1, {"id": "season", "name": "Past seasons", "role": "Drives flu forecast", "drives": True, "lv": 4,
+    "headline": "In past years flu admissions climbed steeply through December", "short": "Seasonal climb ahead", "pctv": 150,
+    "unit": "Utah flu admissions per week: this season vs. last", "series": clean(S["Flu admissions / wk"]["series"]), "ly": clean(S["Flu admissions / wk"]["series_ly"]),
+    "readings": [["Last reported week", f'{S["Flu admissions / wk"]["last_actual"]:.0f}', "admissions, week ending Nov 21"],
+                 ["Typical next week", f'{S["Flu admissions / wk"]["forecast"]["next_week"]["typical"]:.0f}', "average of the past 3 years"]],
+    "why": "The model learns how each week of the year usually moves from the past seasons. Adding seasonal history cut the flu forecast error 7% in testing.",
+    "depts": ["Inpatient medicine", "Emergency"], "actions": ["Plan December staffing for a flu peak"], "source": "CDC NHSN, Utah, 2020–2026",
+    "effects": efftxt([("Flu forecast", eff["flu"]["Seasonal pattern"])]), "effNote": "The biggest single driver of the flu forecast this week.", "hasEff": True})
+
+R = pd.read_csv("out/utah/model_hospital_results.csv"); sel = R[R.model == "selected groups"]
+acc = []
+for (w, t, nm) in [("Utah statewide", "Flu admissions / wk", "Utah flu admissions"), ("Intermountain Medical Center", "COVID admissions / wk", "Intermountain COVID admissions"),
+                   ("Utah statewide", "COVID admissions / wk", "Utah COVID admissions"), ("Utah statewide", "Beds in use", "Utah beds in use"),
+                   ("Intermountain Medical Center", "ED visits / wk", "Intermountain ER visits"), ("Primary Children's", "ED visits / wk", "Primary Children's ER visits")]:
+    r = sel[(sel["where"] == w) & (sel.target == t)].iloc[0]
+    acc.append({"name": nm, "better": f'{-r.vs_naive:.0f}%', "w": f'{max(2, -r.vs_naive) / 20 * 100:.0f}%', "miss": f'{r.MAPE:.0f}%' if r.MAPE < 20 else f'±{r.MAE:.0f}/wk'})
+
+sources = [  # name, what, feeds forecast?, color group
+    ("Google searches", "25 terms, Salt Lake metro", True, "behavior"), ("ER visits by illness", "Utah DHHS, daily", True, "clinical"),
+    ("Hospital reports", "CDC NHSN, weekly", True, "hospital"), ("Per-hospital history", "HHS, 2020–24", True, "hospital"),
+    ("Wastewater", "33 sewersheds", True, "clinical"), ("Holidays + seasons", "calendar", True, "calendar"),
+    ("Lab tests", "Mountain West positivity", True, "clinical"), ("Crashes", "UDOT, nightly", True, "environment"),
+    ("Snowpack", "NRCS SNOTEL", True, "environment"), ("Weather forecast", "Open-Meteo", False, "environment"),
+    ("Air quality", "EPA + forecast", False, "environment"), ("Wildfire smoke", "NOAA satellite", False, "environment"),
+    ("ER wait times", "CMS, per hospital", False, "hospital"), ("Rising searches", "Google Trends", False, "behavior")]
+COL = {"behavior": "#7464c4", "clinical": "#2f7d6d", "hospital": "#3d3275", "calendar": "#b07a1f", "environment": "#5a7fa8"}
+n = len(sources); srcv = []
+for i, (nm, what, feeds, grp) in enumerate(sources):
+    y = 10 + i * (480 / (n - 1))
+    srcv.append({"name": nm, "what": what, "top": f"{y - 10:.0f}px", "c": COL[grp], "dash": "0" if feeds else "4 4",
+                 "path": f"M118 {y:.0f} C 190 {y:.0f}, 200 250, 262 250", "op": "1" if feeds else "0.55"})
+view.update({"loads": loads, "drivers": drivers, "accuracy": acc, "sources": srcv,
+             "legend": [{"name": k.capitalize(), "c": v} for k, v in COL.items()]})
+json.dump(view, open("out/utah/app_view.json", "w"), separators=(",", ":"))
+print(len(json.dumps(view)), "bytes"); print(loads["imc"]["sentence"]); print(loads["ut"]["sentence"]); print(drivers["flu"]["rows"]); print(acc)

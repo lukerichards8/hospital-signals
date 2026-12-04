@@ -65,6 +65,12 @@ snow = pd.DataFrame({"snow_depth": sn.snow_depth_in.resample("W-SAT").mean(), "n
 sm = pd.read_csv(P + "smoke_hms_ut_daily.csv", parse_dates=["date"]); sm = sm[sm.county == "Salt Lake"].set_index("date")
 smoke = sm.density.map({"none": 0, "light": 1, "medium": 2, "heavy": 3}).resample("W-SAT").sum().reindex(W).rename("smoke")
 
+# lab + hospitalization surveillance: Salt Lake County RESP-NET rates, Region 8 lab % positive (both ~1 week reporting lag)
+rn = wk(pd.read_csv(P + "respnet_ut.csv")).pivot_table(index="week_end", columns="signal", values="value").reindex(W)
+nr = wk(pd.read_csv(P + "nrevss_ut.csv")).pivot_table(index="week_end", columns="signal", values="value").reindex(W)
+LAB = pd.concat([rn[[c for c in ["hosp_rate_combined_Overall", "hosp_rate_covidnet_Overall", "hosp_rate_flusurvnet_Overall", "hosp_rate_rsvnet_Overall"] if c in rn]],
+                 nr[["nrevss_pctpos_rsv", "nrevss_pctpos_sars_cov_2", "nrevss_pctpos_hmpv"]]], axis=1).shift(1)
+
 def holiday_flags(idx):
     f = pd.DataFrame(index=idx)
     def has(md_list):
@@ -94,6 +100,7 @@ def groups(y, own_lag):
     G["surveillance"] = sv
     G["weather + air"] = pd.concat([wx[["tmax_mean_c", "tmin_min_c", "snow_total_cm", "cold_days_tmin_lt_m10", "hot_days_feels_gt35"]],
                                     air[["pm25_mean", "pm25_gt35_days", "slco_inversion_days"]]], axis=1)
+    G["lab + hospitalization surveillance"] = pd.concat([LAB, (LAB - LAB.shift(1)).add_prefix("d_")], axis=1)
     G["injury drivers"] = pd.concat([np.log1p(crash).rename("crashes"), snow, smoke], axis=1)
     return G
 
@@ -116,7 +123,7 @@ def walk(y, X, test_start, test_end, own_lag):
         out.append((t, np.expm1(pr + cur[t]), np.expm1(Y[t] + cur[t])))
     return pd.DataFrame(out, columns=["t", "pred", "actual"]).set_index("t")
 
-ORDER = ["history", "past years + season", "holidays", "searches", "surveillance", "weather + air", "injury drivers"]
+ORDER = ["history", "past years + season", "holidays", "searches", "surveillance", "weather + air", "injury drivers", "lab + hospitalization surveillance"]
 def score(p):
     e = (p.pred - p.actual).abs(); return e.mean(), (e / p.actual.replace(0, np.nan)).mean() * 100
 rows, preds = [], {}

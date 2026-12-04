@@ -109,3 +109,41 @@ print({k: (v["latest"], v["vs_typical_pct"], v["as_of"]) for k, v in sig["er_vis
 print({k: (v["latest"], v["vs_typical_pct"]) for k, v in sig["wastewater_ut"].items()})
 print("crash", sig["crashes_injury_wasatch_front"]["latest"], sig["crashes_injury_wasatch_front"]["vs_typical_pct"], "snow", sig["snow_wasatch_depth_in"]["latest"], sig["snow_wasatch_depth_in"]["vs_typical_pct"])
 print({n: {k: v["mape"] for k, v in r.items()} for n, r in replay.items()})
+
+# ---------- what the model predicts from each signal: group contributions to next week's forecast ----------
+NAMES = {"history": "Recent trend", "past years + season": "Seasonal pattern", "holidays": "Holidays", "searches": "Searches",
+         "surveillance": "ER visits + wastewater", "injury drivers": "Crashes + snow", "lab + hospitalization surveillance": "Lab tests"}
+def contributions(y, keep, t, own_lag=1, h=2):
+    Gs = groups(y, own_lag); parts = [Gs["history"]] + [Gs[g] for g in keep]
+    X = pd.concat(parts, axis=1); cur = np.log1p(y.shift(own_lag)).ffill(); Y = np.log1p(y.shift(-h)) - cur
+    X = X.loc[:, X[y.notna().values].notna().mean() > 0.6].ffill()
+    tr = (W <= t - pd.Timedelta(weeks=h + own_lag)) & Y.notna() & X.notna().all(axis=1)
+    m = make_pipeline(StandardScaler(), RidgeCV(alphas=[1, 3, 10, 30, 100, 300, 1000])).fit(X[tr], Y[tr])
+    z = m[0].transform(X.loc[[t]])[0]; coef = m[1].coef_; col = list(X.columns)
+    out = {"base": float(np.expm1(cur[t])), "drift": float(m[1].intercept_), "groups": {}}
+    for g, df in zip(["history"] + keep, parts):
+        idx = [col.index(c) for c in df.columns if c in col]
+        out["groups"][NAMES[g]] = float(sum(coef[i] * z[i] for i in idx))
+    out["pred"] = float(np.expm1(cur[t] + out["drift"] + sum(out["groups"].values())))
+    return out
+contrib = {lab: contributions(TARGETS[("Utah statewide", lab)], keep, ORIGIN) for lab, keep in KEEP.items() if lab != "RSV admissions / wk"}
+for k, v in contrib.items(): print(k, round(v["base"]), "->", round(v["pred"]), {g: round((np.exp(c) - 1) * 100, 1) for g, c in v["groups"].items()}, "drift", round(v["drift"], 3))
+
+# weekly bars: last 8 reported weeks + this week + next week, with typical (mean of same week 1-3 years earlier)
+def bars(y, fc, scale=1.0):
+    rows = []
+    for t in W[(W > ORIGIN - pd.Timedelta(weeks=9)) & (W <= ORIGIN - pd.Timedelta(weeks=1))]:
+        rows.append({"week_end": str(t.date()), "value": None if pd.isna(y[t]) else float(y[t]) * scale, "kind": "past"})
+    for k in ["this_week", "next_week"]:
+        f = fc[k]; rows.append({"week_end": f["week_end"], "value": f["pred"] * scale, "low": f["low"] * scale, "high": f["high"] * scale, "kind": "forecast"})
+    for r in rows:
+        t = pd.Timestamp(r["week_end"]); r["typical"] = float(np.nanmean([y.get(t - pd.Timedelta(weeks=52 * k), np.nan) for k in (1, 2, 3)])) * scale
+    return rows
+BARS = {"ut_beds": bars(TARGETS[("Utah statewide", "Beds in use")], state["Beds in use"]["forecast"]),
+        "ut_flu": bars(TARGETS[("Utah statewide", "Flu admissions / wk")], state["Flu admissions / wk"]["forecast"]),
+        "ut_covid": bars(TARGETS[("Utah statewide", "COVID admissions / wk")], state["COVID admissions / wk"]["forecast"])}
+for name in HOSP.values():
+    BARS[name] = bars(TARGETS[("Utah statewide", "Beds in use")], state["Beds in use"]["forecast"], hosp[name]["ed"]["ratio_to_state_beds"])
+out["contrib"] = contrib; out["bars"] = BARS
+json.dump(out, open("out/utah/app_data.json", "w"), default=lambda o: None if (isinstance(o, float) and np.isnan(o)) else (o.item() if hasattr(o, "item") else str(o)))
+print({k: [(r["week_end"][5:], round(r["value"] or 0), round(r["typical"])) for r in v[-4:]] for k, v in BARS.items()})
