@@ -1,0 +1,50 @@
+{
+ "Beds in use": {
+  "pred": 4178.348452163541,
+  "typical_forecast": 3768.129710620952,
+  "gap": 410.21874154258876,
+  "by_group": {
+   "Recent level": 393.8519813930139,
+   "Seasonal pattern": 16.366760149574816,
+   "Holidays": 0.0
+  },
+  "years_used": [
+   "2025-11-29",
+   "2024-11-30",
+   "2023-12-02"
+  ]
+ },
+ "Flu admissions / wk": {
+  "pred": 215.54521547435175,
+  "typical_forecast": 31.223142889348587,
+  "gap": 184.32207258500316,
+  "by_group": {
+   "Recent level": 118.48122825853284,
+   "Seasonal pattern": -4.138207064546036,
+   "Holidays": 0.0,
+   "Searches": 69.97905139101637
+  },
+  "years_used": [
+   "2025-11-29",
+   "2024-11-30",
+   "2023-12-02"
+  ]
+ },
+ "COVID admissions / wk": {
+  "pred": 25.36712713396464,
+  "typical_forecast": 63.67900979903064,
+  "gap": -38.311882665065994,
+  "by_group": {
+   "Recent level": -25.315454334153056,
+   "Holidays": 0.0,
+   "Searches": -1.1267064752942821,
+   "ER visits + wastewater": -10.183536844681479,
+   "Crashes + snow": -1.686185010937175
+  },
+  "years_used": [
+   "2025-11-29",
+   "2024-11-30",
+   "2023-12-02"
+  ]
+ }
+}
