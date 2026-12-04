@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#f1f0f5;font-family:'Manrope',system-ui,sans-serif}a{color:#6656ab}a:hover{color:#2b2550}.dv-turn{padding:40px 44px 36px;border-bottom:1px solid rgba(43,37,80,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#2b2550;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 14px/1.2 'Manrope',sans-serif;color:#2b2550}.dv-sub{font:13px/1.55 'Manrope',sans-serif;color:#6e6888;max-width:820px;margin:0 0 28px;text-wrap:pretty}.dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(43,37,80,.08);color:#2b2550;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:500 12px/1.3 'Manrope',sans-serif;color:#6e6888}.dv-opt:target .dv-oid{background:#5b4aa8;color:#fff}.dv-next{margin:28px 0 0;font:12px/1.5 'Manrope',sans-serif;color:#8a85a3}</style></helmet>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Overview directions for a CMO · Salt Lake City</span></div>
+<p class="dv-sub">Assumptions: one hospital (fictional “Wasatch General”), ED load as the headline metric, sample data for early December including a valley inversion. Each signal carries a Low / Moderate / High / Severe load label. Tap a signal in <a class="dv-oid" href="#1a">1a</a>, <a class="dv-oid" href="#1b">1b</a> or <a class="dv-oid" href="#1c">1c</a> to open it in the shared detail screen. <a class="dv-oid" href="#1d">1d</a> is the first design as a self-contained prototype: tap a signal to navigate in place. The 3 / 7 / 14 day control is shared across all phones.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Feed: forecast hero, then signal cards</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <div style="font-size:17px;font-weight:700;letter-spacing:-0.01em">Wasatch General</div>
+      <div style="font-size:13px;color:#77718f">Salt Lake City, UT</div>
+    </div>
+    <div style="font-size:11px;color:#8a85a3;padding-bottom:2px">Updated 6:40 AM</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+    <sc-for list="{{ horizons }}" as="h" hint-placeholder-count="3">
+      <button onClick="{{ h.pick }}" style="border:0;border-radius:7px;padding:8px 0;font:600 13px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }};box-shadow:{{ h.shadow }}">{{ h.label }}</button>
+    </sc-for>
+  </div>
+  <div style="position:relative;padding:22px 14px 18px;display:flex;flex-direction:column;gap:18px">
+    <div style="position:absolute;top:0;left:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+    <div style="position:absolute;top:0;right:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+    <div style="position:absolute;bottom:0;left:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+    <div style="position:absolute;bottom:0;right:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#77718f"><span>Expected ED load</span><span style="width:3px;height:3px;background:#b6aee0"></span><span>{{ horizonText }}</span></div>
+      <div style="font-size:40px;line-height:1.04;font-weight:500;letter-spacing:-0.035em;text-wrap:balance">{{ headA }} <span style="background:linear-gradient(90deg,#3d3275,#7464c4);-webkit-background-clip:text;background-clip:text;color:transparent">{{ headB }}</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:{{ overall.c }}">{{ overall.name }}</div><div style="font-size:12px;color:#77718f">{{ totalText }} vs. typical</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ avgVisits }}</div><div style="font-size:12px;color:#77718f">ED visits / day</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ peakDay }}</div><div style="font-size:12px;color:#77718f">{{ peakDate }} peak</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="position:relative;height:92px;display:flex;align-items:flex-end;gap:{{ barGap }}">
+        <div style="position:absolute;left:0;right:0;bottom:{{ basePct }};border-top:1px dashed #a9a2cf;z-index:1"></div>
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7"><div style="flex:1;height:{{ b.h }};background:{{ b.c }};border-radius:3px 3px 0 0"></div></sc-for>
+      </div>
+      <div style="display:flex;gap:{{ barGap }}">
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7"><div style="flex:1;text-align:center;font-size:10.5px;color:#8a85a3;font-weight:{{ b.fw }}">{{ b.label }}</div></sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#8a85a3"><span style="width:14px;border-top:1px dashed #a9a2cf"></span><span>Typical: 360 ED visits / day</span></div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;margin:4px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em">Signals</div><div style="font-size:12px;color:#8a85a3">Sorted by impact</div></div>
+    <sc-for list="{{ signals }}" as="s" hint-placeholder-count="5">
+      <div onClick="{{ s.open }}" style="border:1px solid {{ s.bd }};border-radius:14px;background:#fbfbfc;padding:16px 16px 13px;display:flex;flex-direction:column;gap:13px;cursor:pointer;transition:border-color .15s,background .15s" style-hover="background:#ffffff">
+        <div style="display:flex;gap:14px;align-items:flex-start">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:12px;font-weight:600;color:#77718f">{{ s.name }}</div>
+            <div style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;text-wrap:pretty">{{ s.headline }}</div>
+          </div>
+          <svg width="64" height="30" viewBox="0 0 64 30" style="flex:none;margin-top:4px;overflow:visible"><path d="{{ s.spark }}" style="fill:none;stroke:#6656ab;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding-top:11px;border-top:1px solid #eeecf3">
+          <div style="display:flex;gap:3px"><sc-for list="{{ s.meter }}" as="m" hint-placeholder-count="4"><div style="width:8px;height:8px;border-radius:2px;background:{{ m.c }}"></div></sc-for></div>
+          <span style="font-size:13px;font-weight:700;color:{{ s.lvColor }}">{{ s.lvName }}</span>
+          <span style="font-size:13px;color:#8a85a3;flex:1;min-width:0">{{ s.extra }}</span>
+          <span style="font-size:18px;color:#b6aee0;line-height:1">›</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-import>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Briefing: one sentence, one scale, one table</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;gap:26px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <div style="font-size:13px;font-weight:600;color:#77718f">Wasatch General · {{ todayText }}</div>
+    <div style="display:flex;gap:2px;padding:2px;border:1px solid #e6e3ef;border-radius:8px;background:#faf9fc">
+      <sc-for list="{{ horizons }}" as="h" hint-placeholder-count="3"><button onClick="{{ h.pick }}" style="border:0;border-radius:6px;padding:5px 9px;font:600 12px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }};box-shadow:{{ h.shadow }}">{{ h.short }}</button></sc-for>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:31px;line-height:1.15;font-weight:500;letter-spacing:-0.03em;text-wrap:pretty">Expect <span style="color:{{ overall.c }};font-weight:600">{{ overall.lower }}</span> ED load through {{ endDay }}.</div>
+    <div style="font-size:15px;line-height:1.5;color:#6e6888;text-wrap:pretty">{{ driversText }}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px">
+    <sc-for list="{{ scale }}" as="k" hint-placeholder-count="4">
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div style="height:10px;display:flex;justify-content:center"><div style="width:8px;height:8px;border:1px solid #5b4aa8;background:#ffffff;opacity:{{ k.mark }}"></div></div>
+        <div style="height:30px;border-radius:3px;background:{{ k.bg }}"></div>
+        <div style="font-size:11.5px;text-align:center;font-weight:{{ k.fw }};color:{{ k.fg }}">{{ k.name }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#8a85a3;letter-spacing:0.04em;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid #2b2550"><span>Signal</span><span>Load effect</span></div>
+    <sc-for list="{{ signals }}" as="s" hint-placeholder-count="5">
+      <div onClick="{{ s.open }}" style="display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid #eeecf3;cursor:pointer;background:{{ s.rowBg }}" style-hover="background:#f8f7fc">
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+          <div style="font-size:15px;font-weight:600">{{ s.name }}</div>
+          <div style="font-size:12.5px;line-height:1.35;color:#77718f;text-wrap:pretty">{{ s.short }}</div>
+        </div>
+        <div style="flex:none;width:92px;display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <div style="display:flex;gap:3px"><sc-for list="{{ s.meter }}" as="m" hint-placeholder-count="4"><div style="width:18px;height:6px;border-radius:1px;background:{{ m.c }}"></div></sc-for></div>
+          <div style="font-size:12.5px;font-weight:700;color:{{ s.lvColor }}">{{ s.lvName }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size:11.5px;line-height:1.5;color:#8a85a3">Updated 6:40 AM · 5 sources · typical load 360 ED visits / day</div>
+</div>
+</x-import>
+</div>
+
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Timeline: when each signal reaches the ED</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;flex-direction:column;gap:2px">
+    <div style="font-size:13px;color:#77718f">Wasatch General · Salt Lake City</div>
+    <div style="font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-0.03em">Load outlook</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+    <sc-for list="{{ horizons }}" as="h" hint-placeholder-count="3"><button onClick="{{ h.pick }}" style="border:0;border-radius:7px;padding:8px 0;font:600 13px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }};box-shadow:{{ h.shadow }}">{{ h.label }}</button></sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:600;color:#77718f">ED load by day</div><div style="font-size:13px;font-weight:700;color:{{ overall.c }}">{{ overall.name }} overall</div></div>
+    <div style="display:flex;gap:{{ barGap }}">
+      <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <div style="height:34px;border-radius:3px;background:{{ d.c }}"></div>
+          <div style="font-size:10px;text-align:center;color:#8a85a3;font-weight:{{ d.fw }}">{{ d.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#77718f">
+      <sc-for list="{{ legend }}" as="k" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:2px;background:{{ k.c }}"></span>{{ k.name }}</div></sc-for>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="font-size:20px;font-weight:500;letter-spacing:-0.02em">When signals hit</div>
+    <div style="font-size:12.5px;color:#77718f;line-height:1.45">Bars show each signal’s expected window of impact, from today.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <sc-for list="{{ signals }}" as="s" hint-placeholder-count="5">
+      <div onClick="{{ s.open }}" style="display:flex;flex-direction:column;gap:8px;padding:12px 10px;margin:0 -10px;border-radius:10px;cursor:pointer;background:{{ s.rowBg }}" style-hover="background:#f8f7fc">
+        <div style="display:flex;align-items:baseline;gap:8px">
+          <div style="font-size:14.5px;font-weight:600;flex:1;min-width:0">{{ s.name }}</div>
+          <div style="font-size:12.5px;font-weight:700;color:{{ s.lvColor }}">{{ s.lvName }}</div>
+        </div>
+        <div style="position:relative;height:12px;border-radius:2px;background-color:#f4f3f8;background-image:{{ gridBg }}">
+          <div style="position:absolute;top:0;bottom:0;left:{{ s.tl }};width:{{ s.tw }};border-radius:2px;background:{{ s.lvColor }}"></div>
+        </div>
+        <div style="font-size:11.5px;color:#8a85a3">{{ s.windowText }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#8a85a3;margin-top:-14px"><span>Today</span><span>{{ endShort }}</span></div>
+</div>
+</x-import>
+</div>
+
+<div class="dv-opt">
+<div class="dv-olabel"><span class="dv-oid">detail</span>Shared signal detail for <a class="dv-oid" href="#1a">1a</a>–<a class="dv-oid" href="#1c">1c</a></div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div ref="{{ detailRef }}" style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font-size:13px;font-weight:600;color:#5b4aa8">‹ Overview</div>
+    <div style="display:flex;gap:6px">
+      <button onClick="{{ prev }}" style="width:34px;height:34px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;font:600 16px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹</button>
+      <button onClick="{{ next }}" style="width:34px;height:34px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;font:600 16px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">›</button>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:12px;font-weight:600;color:#77718f">{{ horizonText }}</div>
+    <div style="font-size:36px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">{{ sel.name }}</div>
+    <div style="font-size:16px;line-height:1.45;color:#6e6888;text-wrap:pretty">{{ sel.headline }}</div>
+  </div>
+  <div style="position:relative;padding:20px 16px;display:flex;flex-direction:column;gap:16px;background:#fbfbfc;border:1px solid #ebe9f2;border-radius:2px">
+    <div style="position:absolute;top:-4px;left:-4px;width:7px;height:7px;border:1px solid #b6aee0;background:#fff"></div>
+    <div style="position:absolute;top:-4px;right:-4px;width:7px;height:7px;border:1px solid #b6aee0;background:#fff"></div>
+    <div style="position:absolute;bottom:-4px;left:-4px;width:7px;height:7px;border:1px solid #b6aee0;background:#fff"></div>
+    <div style="position:absolute;bottom:-4px;right:-4px;width:7px;height:7px;border:1px solid #b6aee0;background:#fff"></div>
+    <div style="font-size:12px;font-weight:600;color:#77718f">Expected effect on hospital load</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;gap:4px"><sc-for list="{{ sel.meter }}" as="m" hint-placeholder-count="4"><div style="width:12px;height:12px;border-radius:3px;background:{{ m.c }}"></div></sc-for></div>
+      <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:{{ sel.lvColor }}">{{ sel.lvName }}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ sel.lag }}</div><div style="font-size:12px;color:#77718f">lead time to impact</div></div>
+      <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ sel.when }}</div><div style="font-size:12px;color:#77718f">expected impact window</div></div>
+    </div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">{{ sel.why }}</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Trend</div>
+      <div style="display:flex;padding:2px;border:1px solid #e6e3ef;border-radius:8px;background:#faf9fc">
+        <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="2"><button onClick="{{ r.pick }}" style="border:0;border-radius:6px;padding:5px 11px;font:600 12px 'Manrope',sans-serif;cursor:pointer;background:{{ r.bg }};color:{{ r.fg }};box-shadow:{{ r.shadow }}">{{ r.label }}</button></sc-for>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#8a85a3">{{ sel.unit }}</div>
+    <svg viewBox="0 0 358 150" width="100%" style="display:block;overflow:visible">
+      <line x1="0" y1="150" x2="358" y2="150" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ chart.area }}" style="fill:#6656ab;fill-opacity:0.07;stroke:none"></path>
+      <path d="{{ chart.ly }}" style="fill:none;stroke:#b6aee0;stroke-width:1.5;stroke-dasharray:4 4"></path>
+      <path d="{{ chart.line }}" style="fill:none;stroke:#5b4aa8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+      <circle cx="358" cy="{{ chart.endY }}" r="4" style="fill:#ffffff;stroke:#5b4aa8;stroke-width:2"></circle>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ chart.from }}</span><span>Today</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #5b4aa8"></span>This season</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #b6aee0"></span>{{ sel.yoy }}</div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;padding-bottom:6px">Current readings</div>
+    <sc-for list="{{ sel.readings }}" as="rd" hint-placeholder-count="4">
+      <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #eeecf3">
+        <div style="flex:1;min-width:0;font-size:14px;color:#3a3360">{{ rd.label }}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><div style="font-size:14px;font-weight:700">{{ rd.value }}</div><div style="font-size:11.5px;color:#8a85a3;text-align:right">{{ rd.note }}</div></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Departments affected</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ sel.depts }}" as="d" hint-placeholder-count="3"><div style="padding:6px 12px;border:1px solid #ddd8ef;border-radius:999px;font-size:13px;font-weight:600;color:#4a3a99;background:#f7f6fc">{{ d }}</div></sc-for></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Suggested actions</div>
+    <sc-for list="{{ sel.actions }}" as="a" hint-placeholder-count="2">
+      <div onClick="{{ a.toggle }}" style="display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1px solid #e8e6ef;border-radius:12px;background:#fbfbfc;cursor:pointer" style-hover="border-color:#cbc4e8">
+        <div style="flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid #9d94c9;border-radius:4px;background:{{ a.box }};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{ a.check }}</div>
+        <div style="font-size:14px;line-height:1.45;color:{{ a.fg }};text-decoration:{{ a.deco }};text-wrap:pretty">{{ a.text }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font:11px/1.5 ui-monospace,Menlo,monospace;color:#8a85a3;padding-top:4px;border-top:1px solid #eeecf3">Source · {{ sel.source }}</div>
+</div>
+</x-import>
+</div>
+
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>First design: interactive, tap a signal to open it</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div ref="{{ ref0 }}" style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased">
+<sc-if value="{{ isOv0 }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <div style="font-size:17px;font-weight:700;letter-spacing:-0.01em">Wasatch General</div>
+      <div style="font-size:13px;color:#77718f">Salt Lake City, UT · Emergency Dept.</div>
+    </div>
+    <div style="font-size:11px;color:#8a85a3;padding-bottom:2px">Updated 6:40 AM</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+    <sc-for list="{{ horizons }}" as="h" hint-placeholder-count="3"><button onClick="{{ h.pick }}" style="border:0;border-radius:7px;padding:8px 0;font:600 13px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }};box-shadow:{{ h.shadow }}">{{ h.label }}</button></sc-for>
+  </div>
+  <div style="position:relative;padding:22px 14px 18px;display:flex;flex-direction:column;gap:18px">
+    <div style="position:absolute;top:0;left:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+    <div style="position:absolute;top:0;right:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+    <div style="position:absolute;bottom:0;left:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+    <div style="position:absolute;bottom:0;right:0;width:7px;height:7px;border:1px solid #b6aee0"></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#77718f"><span>Expected ED load</span><span style="width:3px;height:3px;background:#b6aee0"></span><span>{{ horizonText }}</span></div>
+      <div style="font-size:40px;line-height:1.04;font-weight:500;letter-spacing:-0.035em;text-wrap:balance">{{ headA }} <span style="background:linear-gradient(90deg,#3d3275,#7464c4);-webkit-background-clip:text;background-clip:text;color:transparent">{{ headB }}</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:#5b4aa8">{{ totalText }}</div><div style="font-size:12px;color:#77718f">vs. typical</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ avgVisits }}</div><div style="font-size:12px;color:#77718f">visits / day</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ peakDay }}</div><div style="font-size:12px;color:#77718f">{{ peakDate }} peak</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="position:relative;height:92px;display:flex;align-items:flex-end;gap:{{ barGap }}">
+        <div style="position:absolute;left:0;right:0;bottom:{{ basePct }};border-top:1px dashed #a9a2cf;z-index:1"></div>
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7"><div style="flex:1;height:{{ b.h }};background:{{ b.c }};border-radius:3px 3px 0 0"></div></sc-for>
+      </div>
+      <div style="display:flex;gap:{{ barGap }}">
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7"><div style="flex:1;text-align:center;font-size:10.5px;color:#8a85a3;font-weight:{{ b.fw }}">{{ b.label }}</div></sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#8a85a3"><span style="width:14px;border-top:1px dashed #a9a2cf"></span><span>Typical: 360 visits / day</span></div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;margin:4px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em">Signals</div><div style="font-size:12px;color:#8a85a3">Sorted by impact</div></div>
+    <sc-for list="{{ signals }}" as="s" hint-placeholder-count="5">
+      <div onClick="{{ s.open0 }}" style="border:1px solid #e8e6ef;border-radius:14px;background:#fbfbfc;padding:16px 16px 13px;display:flex;flex-direction:column;gap:13px;cursor:pointer;transition:border-color .15s,background .15s" style-hover="border-color:#cbc4e8;background:#ffffff">
+        <div style="display:flex;gap:14px;align-items:flex-start">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:12px;font-weight:600;color:#77718f">{{ s.name }}</div>
+            <div style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;text-wrap:pretty">{{ s.headline }}</div>
+          </div>
+          <svg width="64" height="30" viewBox="0 0 64 30" style="flex:none;margin-top:4px;overflow:visible"><path d="{{ s.spark }}" style="fill:none;stroke:#6656ab;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding-top:11px;border-top:1px solid #eeecf3">
+          <div style="display:flex;gap:3px"><sc-for list="{{ s.meter }}" as="m" hint-placeholder-count="4"><div style="width:8px;height:8px;border-radius:2px;background:{{ m.c }}"></div></sc-for></div>
+          <span style="font-size:13px;font-weight:700;color:{{ s.lvColor }}">{{ s.lvName }}</span>
+          <span style="font-size:13px;color:#6e6888;flex:1;min-width:0">{{ s.impactText }}</span>
+          <span style="font-size:18px;color:#b6aee0;line-height:1">›</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size:11.5px;line-height:1.5;color:#8a85a3;text-wrap:pretty">Load forecast combines all five signals against a 3‑year baseline for this ED. Each label shows the expected change in ED visits within the selected window.</div>
+</div>
+</sc-if>
+<sc-if value="{{ isDet0 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <button onClick="{{ back0 }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer" style-hover="background:#f1eff8">‹ Overview</button>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:12px;font-weight:600;color:#77718f">{{ horizonText }}</div>
+    <div style="font-size:36px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">{{ sel.name }}</div>
+    <div style="font-size:16px;line-height:1.45;color:#6e6888;text-wrap:pretty">{{ sel.headline }}</div>
+  </div>
+  <div style="position:relative;padding:20px 16px;display:flex;flex-direction:column;gap:16px;background:#fbfbfc;border:1px solid #ebe9f2;border-radius:2px">
+    <div style="position:absolute;top:-4px;left:-4px;width:7px;height:7px;border:1px solid #b6aee0;background:#fff"></div>
+    <div style="position:absolute;top:-4px;right:-4px;width:7px;height:7px;border:1px solid #b6aee0;background:#fff"></div>
+    <div style="position:absolute;bottom:-4px;left:-4px;width:7px;height:7px;border:1px solid #b6aee0;background:#fff"></div>
+    <div style="position:absolute;bottom:-4px;right:-4px;width:7px;height:7px;border:1px solid #b6aee0;background:#fff"></div>
+    <div style="font-size:12px;font-weight:600;color:#77718f">Expected effect on hospital load</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;gap:4px"><sc-for list="{{ sel.meter }}" as="m" hint-placeholder-count="4"><div style="width:12px;height:12px;border-radius:3px;background:{{ m.c }}"></div></sc-for></div>
+      <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:{{ sel.lvColor }}">{{ sel.lvName }}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ sel.pctText }}</div><div style="font-size:12px;color:#77718f">ED visits in window</div></div>
+      <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ sel.lag }}</div><div style="font-size:12px;color:#77718f">lead time to impact</div></div>
+    </div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">{{ sel.why }}</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Trend</div>
+      <div style="display:flex;padding:2px;border:1px solid #e6e3ef;border-radius:8px;background:#faf9fc">
+        <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="2"><button onClick="{{ r.pick }}" style="border:0;border-radius:6px;padding:5px 11px;font:600 12px 'Manrope',sans-serif;cursor:pointer;background:{{ r.bg }};color:{{ r.fg }};box-shadow:{{ r.shadow }}">{{ r.label }}</button></sc-for>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#8a85a3">{{ sel.unit }}</div>
+    <svg viewBox="0 0 358 150" width="100%" style="display:block;overflow:visible">
+      <line x1="0" y1="150" x2="358" y2="150" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ chart.area }}" style="fill:#6656ab;fill-opacity:0.07;stroke:none"></path>
+      <path d="{{ chart.ly }}" style="fill:none;stroke:#b6aee0;stroke-width:1.5;stroke-dasharray:4 4"></path>
+      <path d="{{ chart.line }}" style="fill:none;stroke:#5b4aa8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+      <circle cx="358" cy="{{ chart.endY }}" r="4" style="fill:#ffffff;stroke:#5b4aa8;stroke-width:2"></circle>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ chart.from }}</span><span>Today</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #5b4aa8"></span>This season</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #b6aee0"></span>{{ sel.yoy }}</div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;padding-bottom:6px">Current readings</div>
+    <sc-for list="{{ sel.readings }}" as="rd" hint-placeholder-count="4">
+      <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #eeecf3">
+        <div style="flex:1;min-width:0;font-size:14px;color:#3a3360">{{ rd.label }}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><div style="font-size:14px;font-weight:700">{{ rd.value }}</div><div style="font-size:11.5px;color:#8a85a3;text-align:right">{{ rd.note }}</div></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Departments affected</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ sel.depts }}" as="d" hint-placeholder-count="3"><div style="padding:6px 12px;border:1px solid #ddd8ef;border-radius:999px;font-size:13px;font-weight:600;color:#4a3a99;background:#f7f6fc">{{ d }}</div></sc-for></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Suggested actions</div>
+    <sc-for list="{{ sel.actions }}" as="a" hint-placeholder-count="2">
+      <div onClick="{{ a.toggle }}" style="display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1px solid #e8e6ef;border-radius:12px;background:#fbfbfc;cursor:pointer" style-hover="border-color:#cbc4e8">
+        <div style="flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid #9d94c9;border-radius:4px;background:{{ a.box }};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{ a.check }}</div>
+        <div style="font-size:14px;line-height:1.45;color:{{ a.fg }};text-decoration:{{ a.deco }};text-wrap:pretty">{{ a.text }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font:11px/1.5 ui-monospace,Menlo,monospace;color:#8a85a3;padding-top:4px;border-top:1px solid #eeecf3">Source · {{ sel.source }}</div>
+</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+
+</div>
+<p class="dv-next">Try next: “go with <a class="dv-oid" href="#1d">1d</a> but use the briefing sentence from <a class="dv-oid" href="#1b">1b</a>” · “add the day strip from <a class="dv-oid" href="#1c">1c</a> to <a class="dv-oid" href="#1a">1a</a>” · “refine <a class="dv-oid" href="#1c">1c</a> into the full prototype”</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultHorizon&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;3 days&quot;,&quot;7 days&quot;,&quot;14 days&quot;],&quot;default&quot;:&quot;7 days&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { h: null, sel: 'search', screen0: 'overview', range: 30, done: {} };
+  detailRef = React.createRef();
+  ref0 = React.createRef();
+
+  static CURVE = [1.10,1.13,1.19,1.18,1.15,1.17,1.21,1.20,1.16,1.14,1.12,1.11,1.10,1.08];
+  static DAYS = ['Thu','Fri','Sat','Sun','Mon','Tue','Wed'];
+  static HEAD = { 3: ['A heavier', 'weekend ahead.'], 7: ['A busier', 'week ahead.'], 14: ['Elevated load', 'into mid‑December.'] };
+  static LV = [
+    { n: 1, name: 'Low', c: '#9d94c9' },
+    { n: 2, name: 'Moderate', c: '#7465bd' },
+    { n: 3, name: 'High', c: '#46378f' },
+    { n: 4, name: 'Severe', c: '#c0503a' },
+  ];
+  static SIGNALS = [
+    { id: 'search', name: 'Search trends', headline: '“flu symptoms” searches up 210% this week', short: 'Flu symptom searches up 210%',
+      pct: { 3: 6, 7: 5, 14: 4 }, lagA: 2, lagB: 4, lag: '2–4 days', when: 'Dec 5–7',
+      unit: 'Flu‑related search index (100 = 4‑week average)', yoy: 'Last year: peaked at 150',
+      why: 'Symptom searches in Salt Lake County typically lead respiratory ED visits by 2–4 days. This is the sharpest weekly rise in three seasons.',
+      readings: [['“flu symptoms”','+210%','vs. 4‑wk avg'],['“fever won’t go down”','+120%','vs. 4‑wk avg'],['“urgent care near me”','+64%','vs. 4‑wk avg'],['“ER wait time”','+38%','vs. 4‑wk avg'],['“stomach bug”','+9%','vs. 4‑wk avg']],
+      depts: ['Emergency','Urgent care','Pediatrics'], actions: ['Open fast‑track respiratory bay from Saturday','Confirm flu swab and antiviral stock'],
+      source: 'Google Trends, Salt Lake County · updated 3 hrs ago',
+      gen: { base: 100, end: 310, start: 72, pow: 2, nz: 7, lyBase: 100, lyEnd: 150, lyStart: 60 } },
+    { id: 'sewage', name: 'Wastewater', headline: 'Influenza A at 2.8× baseline and rising', short: 'Influenza A 2.8× baseline, RSV rising',
+      pct: { 3: 2, 7: 6, 14: 7 }, lagA: 5, lagB: 10, lag: '5–10 days', when: 'Dec 8–13',
+      unit: 'Influenza A concentration (× seasonal baseline)', yoy: 'Last year: 1.5× at this date',
+      why: 'Viral levels in wastewater rise before people seek care. Influenza A has doubled in 10 days across Salt Lake Valley sewersheds; RSV is also climbing.',
+      readings: [['Influenza A','2.8×','↑ rising'],['RSV','1.7×','↑ rising'],['SARS‑CoV‑2','1.0×','→ flat'],['Norovirus','0.9×','↓ falling']],
+      depts: ['Emergency','Inpatient medicine','ICU'], actions: ['Review med‑surg bed capacity for Dec 9–13','Plan isolation room availability'],
+      source: 'Utah DHHS wastewater surveillance · 6 sewersheds · sampled Dec 1',
+      gen: { base: 1.0, end: 2.8, start: 65, pow: 1.8, nz: 0.08, lyBase: 0.9, lyEnd: 1.5, lyStart: 55 } },
+    { id: 'air', name: 'Air quality', headline: 'Inversion forecast: AQI near 128 by Sunday', short: 'Inversion Dec 5–10, AQI to ~128',
+      pct: { 3: 3, 7: 5, 14: 4 }, lagA: 1, lagB: 6, lag: '1–3 days', when: 'Dec 6–10',
+      unit: 'Air Quality Index (PM2.5)', yoy: 'Last year: AQI averaged 61',
+      why: 'Winter inversions trap particulates in the Salt Lake Valley. Past multi‑day inversions raised asthma, COPD and cardiac ED visits within 1–3 days.',
+      readings: [['AQI today','58','Moderate'],['Forecast AQI, Sunday','128','Unhealthy for sensitive groups'],['PM2.5 today','17 µg/m³','rising'],['Inversion duration','5–6 days','Dec 5–10']],
+      depts: ['Emergency','Pulmonology','Cardiology'], actions: ['Add respiratory therapy coverage Dec 6–10','Message COPD and asthma patients ahead of the inversion'],
+      source: 'Utah DAQ & EPA AirNow · 5 monitors · updated 40 min ago',
+      gen: { base: 32, end: 58, start: 68, pow: 1.5, nz: 7, lyBase: 42, lyEnd: 61, lyStart: 60 } },
+    { id: 'weather', name: 'Weather', headline: 'Cold and stagnant: lows near 18°F, snow Monday', short: 'Lows near 18°F, snow Monday',
+      pct: { 3: 3, 7: 3, 14: 1 }, lagA: 0, lagB: 5, lag: '0–2 days', when: 'Dec 4–8',
+      unit: 'Overnight low (°F)', yoy: 'Last year: lows near 24°F',
+      why: 'Icy sidewalks raise fall and fracture visits within 24 hours. Cold, still air also holds the inversion in place.',
+      readings: [['Low temp, Saturday','18°F','9° below normal'],['Snow, Monday','2–4 in','valley floor'],['Wind','3 mph','stagnant'],['Ice on roads, Sat AM','Likely','advisory possible']],
+      depts: ['Emergency','Orthopedics'], actions: ['Add orthopedic on‑call coverage Saturday and Monday'],
+      source: 'NWS Salt Lake City forecast · updated 1 hr ago',
+      gen: { base: 44, end: 18, start: 0, pow: 1.3, nz: 4, lyBase: 43, lyEnd: 24, lyStart: 0 } },
+    { id: 'school', name: 'School attendance', headline: 'Absenteeism at 8.7%, typical is 5.0%', short: 'Absences 8.7% vs. 5.0% typical',
+      pct: { 3: 2, 7: 2, 14: 1 }, lagA: 3, lagB: 5, lag: '3–5 days', when: 'Dec 6–8',
+      unit: 'Students absent (%)', yoy: 'Last year: 5.8% at this date',
+      why: 'Illness‑related absences among young children come before pediatric visits, then spread to households.',
+      readings: [['Elementary schools','10.6%','typical 5.3%'],['Middle schools','8.1%','typical 4.9%'],['High schools','7.2%','typical 4.7%'],['Schools above 10%','17 of 61','up from 4 last week']],
+      depts: ['Pediatrics','Pediatric ED','Urgent care'], actions: ['Extend pediatric urgent care hours','Check pediatric bed and RSV supply'],
+      source: 'Salt Lake City & Granite school districts · 61 schools · yesterday',
+      gen: { base: 5.0, end: 8.7, start: 74, pow: 1.6, nz: 0.35, lyBase: 5.0, lyEnd: 5.8, lyStart: 70 } },
+  ];
+
+  rng(seed) { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  series(g, seed, ly) {
+    const r = this.rng(seed), b = ly ? g.lyBase : g.base, e = ly ? g.lyEnd : g.end, st = ly ? g.lyStart : g.start, out = [];
+    for (let i = 0; i < 90; i++) {
+      let v = b; if (i > st) v = b + (e - b) * Math.pow((i - st) / (89 - st), g.pow);
+      out.push(i === 89 && !ly ? e : v + (r() - 0.5) * 2 * g.nz);
+    }
+    return out;
+  }
+  getSeries(s, i) {
+    this._cache = this._cache || {};
+    if (!this._cache[s.id]) this._cache[s.id] = { cur: this.series(s.gen, 11 + i * 7, false), ly: this.series(s.gen, 97 + i * 13, true) };
+    return this._cache[s.id];
+  }
+  path(vals, W, H, min, max) { return vals.map((v, i) => (i ? 'L' : 'M') + (i / (vals.length - 1) * W).toFixed(1) + ' ' + (H - (v - min) / (max - min) * H).toFixed(1)).join(' '); }
+  lv(p) { const L = Component.LV; return p <= 1 ? L[0] : p <= 4 ? L[1] : p <= 7 ? L[2] : L[3]; }
+  lvLoad(p) { const L = Component.LV; return p < 5 ? L[0] : p < 10 ? L[1] : p < 16 ? L[2] : L[3]; }
+  meter(l) { return [1, 2, 3, 4].map(k => ({ c: k <= l.n ? l.c : '#e9e6f3' })); }
+  toTop(ref) {
+    let el = ref.current;
+    while (el && el.parentElement) { el = el.parentElement; const o = getComputedStyle(el).overflowY; if (o === 'auto' || o === 'scroll') { el.scrollTop = 0; break; } }
+  }
+  fmt(d, o) { return d.toLocaleDateString('en-US', o); }
+
+  renderVals() {
+    const C = Component, hMap = { '3 days': 3, '7 days': 7, '14 days': 14 };
+    const H = this.state.h ?? hMap[this.props.defaultHorizon] ?? 7;
+    const W = 358, CH = 150, day = k => new Date(2026, 11, 3 + k);
+    const colW = 100 / H;
+
+    const sigs = C.SIGNALS.map((s, i) => {
+      const p = s.pct[H], l = this.lv(p), ser = this.getSeries(s, i);
+      const last = ser.cur.slice(-30), mn = Math.min(...last), mx = Math.max(...last);
+      const on = s.id === this.state.sel;
+      const a = Math.min(s.lagA, H), b = Math.min(s.lagB + 1, H);
+      const pctText = p > 0 ? '+' + p + '%' : 'No change';
+      return { ...s, i, p, pctText, lvName: l.name, lvColor: l.c, meter: this.meter(l),
+        extra: 'in ' + s.lag, impactText: p > 0 ? pctText + ' ED · in ' + s.lag : 'No change expected',
+        bd: on ? '#b6aee0' : '#e8e6ef', rowBg: on ? '#f6f5fb' : 'transparent',
+        tl: (a * colW).toFixed(2) + '%', tw: (Math.max(0, b - a) * colW).toFixed(2) + '%',
+        windowText: s.lagA >= H ? 'Impact after this window · ' + s.when : 'Impact ' + s.when + ' · lead time ' + s.lag,
+        spark: this.path(last, 64, 30, mn, mx === mn ? mn + 1 : mx),
+        open: () => this.setState({ sel: s.id }, () => this.toTop(this.detailRef)),
+        open0: () => this.setState({ sel: s.id, screen0: 'detail' }, () => this.toTop(this.ref0)) };
+    });
+    const sorted = [...sigs].sort((a, b) => b.p - a.p || a.i - b.i);
+
+    const vals = C.CURVE.slice(0, H).map(m => Math.round(360 * m));
+    const maxV = Math.max(...vals), lo = 300, top = maxV + 12, peakI = vals.indexOf(maxV);
+    const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+    const totalPct = Math.round((avg / 360 - 1) * 100);
+    const ov = this.lvLoad(totalPct);
+    const bars = vals.map((v, i) => {
+      const d = C.DAYS[i % 7];
+      return { h: ((v - lo) / (top - lo) * 100).toFixed(1) + '%', c: i === peakI ? '#5b4aa8' : '#d8d3ee',
+        label: H === 14 ? (i % 2 ? '' : d.slice(0, 2)) : (i === 0 ? 'Today' : d), fw: i === peakI ? 700 : 500 };
+    });
+    const days = C.CURVE.slice(0, H).map((m, i) => {
+      const d = C.DAYS[i % 7];
+      return { c: this.lvLoad(Math.round((m - 1) * 100)).c, label: H === 14 ? d.slice(0, 1) : (i === 0 ? 'Today' : d), fw: i === 0 ? 700 : 500 };
+    });
+
+    const sel = sigs.find(s => s.id === this.state.sel) || sigs[0];
+    const ser = this.getSeries(sel, sel.i), n = this.state.range;
+    const cur = ser.cur.slice(-n), ly = ser.ly.slice(-n);
+    let mn = Math.min(...cur, ...ly), mx = Math.max(...cur, ...ly); const pad = (mx - mn) * 0.12; mn -= pad; mx += pad;
+    const line = this.path(cur, W, CH, mn, mx);
+    const chart = { line, ly: this.path(ly, W, CH, mn, mx), area: line + ` L${W} ${CH} L0 ${CH} Z`,
+      endY: (CH - (cur[cur.length - 1] - mn) / (mx - mn) * CH).toFixed(1),
+      from: this.fmt(day(-(n - 1)), { month: 'short', day: 'numeric' }) };
+    const done = this.state.done;
+    const selV = { ...sel,
+      readings: sel.readings.map(r => ({ label: r[0], value: r[1], note: r[2] })),
+      actions: sel.actions.map((t, k) => {
+        const key = sel.id + k, on = !!done[key];
+        return { text: t, check: on ? '✓' : '', box: on ? '#5b4aa8' : 'transparent', fg: on ? '#9a95b0' : '#2b2550', deco: on ? 'line-through' : 'none',
+          toggle: () => this.setState(st => ({ done: { ...st.done, [key]: !st.done[key] } })) };
+      }) };
+    const step = d => () => {
+      const ids = C.SIGNALS.map(s => s.id), j = ids.indexOf(sel.id);
+      this.setState({ sel: ids[(j + d + ids.length) % ids.length] }, () => this.toTop(this.detailRef));
+    };
+
+    const seg = on => ({ bg: on ? '#ffffff' : 'transparent', fg: on ? '#2b2550' : '#8a85a3', shadow: on ? '0 1px 2px rgba(43,37,80,.12), 0 0 0 1px rgba(43,37,80,.05)' : 'none' });
+    const top2 = sorted.slice(0, 2).map(s => s.name.toLowerCase());
+    const pd = day(peakI);
+    return {
+      detailRef: this.detailRef, ref0: this.ref0,
+      sel: selV, chart, prev: step(-1), next: step(1),
+      isOv0: this.state.screen0 === 'overview', isDet0: this.state.screen0 === 'detail',
+      back0: () => this.setState({ screen0: 'overview' }, () => this.toTop(this.ref0)),
+      horizons: [3, 7, 14].map(h => ({ label: h + ' days', short: h + 'd', pick: () => this.setState({ h }), ...seg(h === H) })),
+      ranges: [30, 90].map(r => ({ label: r + 'd', pick: () => this.setState({ range: r }), ...seg(r === this.state.range) })),
+      horizonText: 'Next ' + H + ' days',
+      headA: C.HEAD[H][0], headB: C.HEAD[H][1],
+      overall: { ...ov, lower: ov.name.toLowerCase() },
+      totalText: '+' + totalPct + '%', avgVisits: avg,
+      peakDay: C.DAYS[peakI % 7], peakDate: this.fmt(pd, { month: 'short', day: 'numeric' }),
+      todayText: this.fmt(day(0), { weekday: 'short', month: 'short', day: 'numeric' }),
+      endDay: this.fmt(day(H - 1), { weekday: 'short', month: 'short', day: 'numeric' }),
+      endShort: this.fmt(day(H), { month: 'short', day: 'numeric' }),
+      driversText: top2[0][0].toUpperCase() + top2[0].slice(1) + ' and ' + top2[1] + ' are the main drivers. Busiest day is ' + this.fmt(pd, { weekday: 'long', month: 'short', day: 'numeric' }) + ', at about ' + maxV + ' ED visits against a typical 360.',
+      scale: C.LV.map(k => ({ name: k.name, bg: k.n <= ov.n ? k.c : '#eeecf3', mark: k.n === ov.n ? 1 : 0, fw: k.n === ov.n ? 700 : 500, fg: k.n === ov.n ? k.c : '#8a85a3' })),
+      bars, days, barGap: H === 14 ? '3px' : '6px',
+      basePct: ((360 - lo) / (top - lo) * 100).toFixed(1) + '%',
+      legend: C.LV.map(k => ({ name: k.name, c: k.c })),
+      gridBg: `repeating-linear-gradient(90deg, transparent 0, transparent calc(${colW}% - 1px), #ffffff calc(${colW}% - 1px), #ffffff ${colW}%)`,
+      signals: sorted,
+    };
+  }
+}
+</script>
+</body>
+</html>

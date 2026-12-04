@@ -1,0 +1,801 @@
+target,h,term,vs_base_%,n_weeks
+flu_adm,1,ut:air quality,4.9,134
+flu_adm,1,ut:asthma,1.8,134
+flu_adm,1,ut:bronchitis,-2.8,134
+flu_adm,1,ut:children's tylenol,1.4,134
+flu_adm,1,ut:cough,-5.3,134
+flu_adm,1,ut:covid test,-0.9,134
+flu_adm,1,ut:croup,-0.2,134
+flu_adm,1,ut:ear infection,-1.2,134
+flu_adm,1,ut:emergency room,-0.1,134
+flu_adm,1,ut:er wait time,0.1,134
+flu_adm,1,ut:fever,-5.1,134
+flu_adm,1,ut:flu,-3.3,134
+flu_adm,1,ut:flu shot,3.0,134
+flu_adm,1,ut:inhaler,-1.2,134
+flu_adm,1,ut:instacare,-5.9,134
+flu_adm,1,ut:inversion,3.3,134
+flu_adm,1,ut:pedialyte,2.4,134
+flu_adm,1,ut:rsv,0.7,134
+flu_adm,1,ut:sore throat,-2.7,134
+flu_adm,1,ut:stomach bug,6.6,134
+flu_adm,1,ut:strep throat,-0.6,134
+flu_adm,1,ut:tamiflu,-7.1,134
+flu_adm,1,ut:urgent care,-1.4,134
+flu_adm,1,ut:urgent care near me,1.9,134
+flu_adm,1,ut:walk in clinic,0.3,134
+flu_adm,1,slc:air quality,4.5,134
+flu_adm,1,slc:asthma,3.2,134
+flu_adm,1,slc:bronchitis,-0.8,134
+flu_adm,1,slc:children's tylenol,0.1,134
+flu_adm,1,slc:cough,-4.8,134
+flu_adm,1,slc:covid test,-1.5,134
+flu_adm,1,slc:croup,-1.6,134
+flu_adm,1,slc:ear infection,0.3,134
+flu_adm,1,slc:emergency room,-0.4,134
+flu_adm,1,slc:er wait time,0.1,134
+flu_adm,1,slc:fever,-5.7,134
+flu_adm,1,slc:flu,-4.3,134
+flu_adm,1,slc:flu shot,4.9,134
+flu_adm,1,slc:inhaler,0.4,134
+flu_adm,1,slc:instacare,-6.5,134
+flu_adm,1,slc:inversion,6.4,134
+flu_adm,1,slc:pedialyte,-0.2,134
+flu_adm,1,slc:rsv,0.2,134
+flu_adm,1,slc:sore throat,-2.6,134
+flu_adm,1,slc:stomach bug,8.0,134
+flu_adm,1,slc:strep throat,0.1,134
+flu_adm,1,slc:tamiflu,-2.2,134
+flu_adm,1,slc:urgent care,-2.1,134
+flu_adm,1,slc:urgent care near me,-0.6,134
+flu_adm,1,slc:walk in clinic,1.6,134
+flu_adm,2,ut:air quality,4.6,132
+flu_adm,2,ut:asthma,0.9,132
+flu_adm,2,ut:bronchitis,1.1,132
+flu_adm,2,ut:children's tylenol,1.6,132
+flu_adm,2,ut:cough,-3.8,132
+flu_adm,2,ut:covid test,-1.5,132
+flu_adm,2,ut:croup,-0.5,132
+flu_adm,2,ut:ear infection,-3.0,132
+flu_adm,2,ut:emergency room,-0.8,132
+flu_adm,2,ut:er wait time,0.1,132
+flu_adm,2,ut:fever,-4.2,132
+flu_adm,2,ut:flu,-5.5,132
+flu_adm,2,ut:flu shot,2.1,132
+flu_adm,2,ut:inhaler,-1.4,132
+flu_adm,2,ut:instacare,-5.6,132
+flu_adm,2,ut:inversion,4.2,132
+flu_adm,2,ut:pedialyte,2.4,132
+flu_adm,2,ut:rsv,-0.4,132
+flu_adm,2,ut:sore throat,-4.2,132
+flu_adm,2,ut:stomach bug,5.7,132
+flu_adm,2,ut:strep throat,-3.1,132
+flu_adm,2,ut:tamiflu,-6.6,132
+flu_adm,2,ut:urgent care,-3.8,132
+flu_adm,2,ut:urgent care near me,1.4,132
+flu_adm,2,ut:walk in clinic,1.3,132
+flu_adm,2,slc:air quality,4.1,132
+flu_adm,2,slc:asthma,1.3,132
+flu_adm,2,slc:bronchitis,0.2,132
+flu_adm,2,slc:children's tylenol,1.3,132
+flu_adm,2,slc:cough,-3.6,132
+flu_adm,2,slc:covid test,-1.9,132
+flu_adm,2,slc:croup,-2.7,132
+flu_adm,2,slc:ear infection,-1.6,132
+flu_adm,2,slc:emergency room,0.4,132
+flu_adm,2,slc:er wait time,-0.0,132
+flu_adm,2,slc:fever,-4.0,132
+flu_adm,2,slc:flu,-5.0,132
+flu_adm,2,slc:flu shot,1.9,132
+flu_adm,2,slc:inhaler,-1.3,132
+flu_adm,2,slc:instacare,-6.1,132
+flu_adm,2,slc:inversion,9.5,132
+flu_adm,2,slc:pedialyte,0.8,132
+flu_adm,2,slc:rsv,-2.3,132
+flu_adm,2,slc:sore throat,-3.6,132
+flu_adm,2,slc:stomach bug,7.5,132
+flu_adm,2,slc:strep throat,-2.4,132
+flu_adm,2,slc:tamiflu,-6.8,132
+flu_adm,2,slc:urgent care,-2.9,132
+flu_adm,2,slc:urgent care near me,-1.0,132
+flu_adm,2,slc:walk in clinic,-0.5,132
+covid_adm,1,ut:air quality,3.0,134
+covid_adm,1,ut:asthma,1.5,134
+covid_adm,1,ut:bronchitis,1.2,134
+covid_adm,1,ut:children's tylenol,2.2,134
+covid_adm,1,ut:cough,-1.5,134
+covid_adm,1,ut:covid test,-13.3,134
+covid_adm,1,ut:croup,-5.8,134
+covid_adm,1,ut:ear infection,-0.2,134
+covid_adm,1,ut:emergency room,-1.0,134
+covid_adm,1,ut:er wait time,0.2,134
+covid_adm,1,ut:fever,3.9,134
+covid_adm,1,ut:flu,4.6,134
+covid_adm,1,ut:flu shot,0.2,134
+covid_adm,1,ut:inhaler,-0.2,134
+covid_adm,1,ut:instacare,-5.5,134
+covid_adm,1,ut:inversion,1.4,134
+covid_adm,1,ut:pedialyte,3.5,134
+covid_adm,1,ut:rsv,0.4,134
+covid_adm,1,ut:sore throat,-1.8,134
+covid_adm,1,ut:stomach bug,0.7,134
+covid_adm,1,ut:strep throat,-3.1,134
+covid_adm,1,ut:tamiflu,-2.2,134
+covid_adm,1,ut:urgent care,-1.9,134
+covid_adm,1,ut:urgent care near me,-1.5,134
+covid_adm,1,ut:walk in clinic,-1.4,134
+covid_adm,1,slc:air quality,3.5,134
+covid_adm,1,slc:asthma,0.0,134
+covid_adm,1,slc:bronchitis,-1.8,134
+covid_adm,1,slc:children's tylenol,2.0,134
+covid_adm,1,slc:cough,-1.6,134
+covid_adm,1,slc:covid test,-14.3,134
+covid_adm,1,slc:croup,-9.8,134
+covid_adm,1,slc:ear infection,-1.7,134
+covid_adm,1,slc:emergency room,0.5,134
+covid_adm,1,slc:er wait time,-0.0,134
+covid_adm,1,slc:fever,4.4,134
+covid_adm,1,slc:flu,4.1,134
+covid_adm,1,slc:flu shot,-0.9,134
+covid_adm,1,slc:inhaler,1.3,134
+covid_adm,1,slc:instacare,-5.0,134
+covid_adm,1,slc:inversion,3.3,134
+covid_adm,1,slc:pedialyte,-0.2,134
+covid_adm,1,slc:rsv,0.4,134
+covid_adm,1,slc:sore throat,-2.2,134
+covid_adm,1,slc:stomach bug,1.6,134
+covid_adm,1,slc:strep throat,-3.0,134
+covid_adm,1,slc:tamiflu,-1.8,134
+covid_adm,1,slc:urgent care,-1.2,134
+covid_adm,1,slc:urgent care near me,-1.9,134
+covid_adm,1,slc:walk in clinic,-1.7,134
+covid_adm,2,ut:air quality,0.7,132
+covid_adm,2,ut:asthma,4.1,132
+covid_adm,2,ut:bronchitis,2.0,132
+covid_adm,2,ut:children's tylenol,5.1,132
+covid_adm,2,ut:cough,3.6,132
+covid_adm,2,ut:covid test,-14.4,132
+covid_adm,2,ut:croup,-3.9,132
+covid_adm,2,ut:ear infection,-0.4,132
+covid_adm,2,ut:emergency room,-0.7,132
+covid_adm,2,ut:er wait time,0.0,132
+covid_adm,2,ut:fever,10.8,132
+covid_adm,2,ut:flu,7.6,132
+covid_adm,2,ut:flu shot,0.5,132
+covid_adm,2,ut:inhaler,-0.9,132
+covid_adm,2,ut:instacare,-2.8,132
+covid_adm,2,ut:inversion,1.1,132
+covid_adm,2,ut:pedialyte,2.8,132
+covid_adm,2,ut:rsv,1.6,132
+covid_adm,2,ut:sore throat,4.8,132
+covid_adm,2,ut:stomach bug,0.4,132
+covid_adm,2,ut:strep throat,-1.4,132
+covid_adm,2,ut:tamiflu,-3.9,132
+covid_adm,2,ut:urgent care,5.8,132
+covid_adm,2,ut:urgent care near me,2.5,132
+covid_adm,2,ut:walk in clinic,-0.7,132
+covid_adm,2,slc:air quality,0.7,132
+covid_adm,2,slc:asthma,1.0,132
+covid_adm,2,slc:bronchitis,-0.1,132
+covid_adm,2,slc:children's tylenol,3.8,132
+covid_adm,2,slc:cough,2.7,132
+covid_adm,2,slc:covid test,-13.0,132
+covid_adm,2,slc:croup,-9.0,132
+covid_adm,2,slc:ear infection,-0.6,132
+covid_adm,2,slc:emergency room,0.6,132
+covid_adm,2,slc:er wait time,0.1,132
+covid_adm,2,slc:fever,11.2,132
+covid_adm,2,slc:flu,7.1,132
+covid_adm,2,slc:flu shot,-1.1,132
+covid_adm,2,slc:inhaler,1.1,132
+covid_adm,2,slc:instacare,-1.5,132
+covid_adm,2,slc:inversion,2.1,132
+covid_adm,2,slc:pedialyte,1.2,132
+covid_adm,2,slc:rsv,1.2,132
+covid_adm,2,slc:sore throat,4.6,132
+covid_adm,2,slc:stomach bug,1.9,132
+covid_adm,2,slc:strep throat,-1.7,132
+covid_adm,2,slc:tamiflu,-3.8,132
+covid_adm,2,slc:urgent care,4.8,132
+covid_adm,2,slc:urgent care near me,3.5,132
+covid_adm,2,slc:walk in clinic,-1.6,132
+rsv_adm,1,ut:air quality,-11.7,83
+rsv_adm,1,ut:asthma,3.4,83
+rsv_adm,1,ut:bronchitis,7.3,83
+rsv_adm,1,ut:children's tylenol,1.8,83
+rsv_adm,1,ut:cough,6.3,83
+rsv_adm,1,ut:covid test,8.1,83
+rsv_adm,1,ut:croup,0.8,83
+rsv_adm,1,ut:ear infection,6.3,83
+rsv_adm,1,ut:emergency room,1.9,83
+rsv_adm,1,ut:er wait time,-0.9,83
+rsv_adm,1,ut:fever,-0.3,83
+rsv_adm,1,ut:flu,2.9,83
+rsv_adm,1,ut:flu shot,-0.9,83
+rsv_adm,1,ut:inhaler,2.1,83
+rsv_adm,1,ut:instacare,8.7,83
+rsv_adm,1,ut:inversion,-2.0,83
+rsv_adm,1,ut:pedialyte,-9.7,83
+rsv_adm,1,ut:rsv,-0.5,83
+rsv_adm,1,ut:sore throat,4.2,83
+rsv_adm,1,ut:stomach bug,-4.5,83
+rsv_adm,1,ut:strep throat,6.2,83
+rsv_adm,1,ut:tamiflu,-15.6,83
+rsv_adm,1,ut:urgent care,3.5,83
+rsv_adm,1,ut:urgent care near me,8.9,83
+rsv_adm,1,ut:walk in clinic,-5.4,83
+rsv_adm,1,slc:air quality,-12.0,83
+rsv_adm,1,slc:asthma,3.7,83
+rsv_adm,1,slc:bronchitis,10.3,83
+rsv_adm,1,slc:children's tylenol,1.0,83
+rsv_adm,1,slc:cough,6.6,83
+rsv_adm,1,slc:covid test,4.2,83
+rsv_adm,1,slc:croup,0.8,83
+rsv_adm,1,slc:ear infection,6.0,83
+rsv_adm,1,slc:emergency room,2.8,83
+rsv_adm,1,slc:er wait time,0.0,83
+rsv_adm,1,slc:fever,-0.4,83
+rsv_adm,1,slc:flu,3.2,83
+rsv_adm,1,slc:flu shot,1.2,83
+rsv_adm,1,slc:inhaler,-1.5,83
+rsv_adm,1,slc:instacare,8.7,83
+rsv_adm,1,slc:inversion,-4.8,83
+rsv_adm,1,slc:pedialyte,2.8,83
+rsv_adm,1,slc:rsv,-1.1,83
+rsv_adm,1,slc:sore throat,3.5,83
+rsv_adm,1,slc:stomach bug,3.4,83
+rsv_adm,1,slc:strep throat,1.2,83
+rsv_adm,1,slc:tamiflu,-6.5,83
+rsv_adm,1,slc:urgent care,5.1,83
+rsv_adm,1,slc:urgent care near me,9.6,83
+rsv_adm,1,slc:walk in clinic,3.2,83
+rsv_adm,2,ut:air quality,-23.8,80
+rsv_adm,2,ut:asthma,0.9,80
+rsv_adm,2,ut:bronchitis,5.7,80
+rsv_adm,2,ut:children's tylenol,0.5,80
+rsv_adm,2,ut:cough,1.5,80
+rsv_adm,2,ut:covid test,5.4,80
+rsv_adm,2,ut:croup,1.6,80
+rsv_adm,2,ut:ear infection,4.9,80
+rsv_adm,2,ut:emergency room,-1.4,80
+rsv_adm,2,ut:er wait time,-0.2,80
+rsv_adm,2,ut:fever,-8.9,80
+rsv_adm,2,ut:flu,-3.1,80
+rsv_adm,2,ut:flu shot,0.7,80
+rsv_adm,2,ut:inhaler,0.2,80
+rsv_adm,2,ut:instacare,6.3,80
+rsv_adm,2,ut:inversion,-5.0,80
+rsv_adm,2,ut:pedialyte,-0.1,80
+rsv_adm,2,ut:rsv,0.0,80
+rsv_adm,2,ut:sore throat,4.6,80
+rsv_adm,2,ut:stomach bug,1.1,80
+rsv_adm,2,ut:strep throat,4.8,80
+rsv_adm,2,ut:tamiflu,-21.4,80
+rsv_adm,2,ut:urgent care,0.7,80
+rsv_adm,2,ut:urgent care near me,3.7,80
+rsv_adm,2,ut:walk in clinic,-7.1,80
+rsv_adm,2,slc:air quality,-24.4,80
+rsv_adm,2,slc:asthma,1.7,80
+rsv_adm,2,slc:bronchitis,8.4,80
+rsv_adm,2,slc:children's tylenol,1.5,80
+rsv_adm,2,slc:cough,2.4,80
+rsv_adm,2,slc:covid test,4.1,80
+rsv_adm,2,slc:croup,0.8,80
+rsv_adm,2,slc:ear infection,5.7,80
+rsv_adm,2,slc:emergency room,0.1,80
+rsv_adm,2,slc:er wait time,-0.0,80
+rsv_adm,2,slc:fever,-8.7,80
+rsv_adm,2,slc:flu,-2.5,80
+rsv_adm,2,slc:flu shot,5.9,80
+rsv_adm,2,slc:inhaler,-4.1,80
+rsv_adm,2,slc:instacare,6.1,80
+rsv_adm,2,slc:inversion,-7.0,80
+rsv_adm,2,slc:pedialyte,5.6,80
+rsv_adm,2,slc:rsv,-0.1,80
+rsv_adm,2,slc:sore throat,4.2,80
+rsv_adm,2,slc:stomach bug,1.6,80
+rsv_adm,2,slc:strep throat,4.0,80
+rsv_adm,2,slc:tamiflu,-20.3,80
+rsv_adm,2,slc:urgent care,1.8,80
+rsv_adm,2,slc:urgent care near me,4.3,80
+rsv_adm,2,slc:walk in clinic,-0.1,80
+beds_occ,1,ut:air quality,-0.2,134
+beds_occ,1,ut:asthma,-2.4,134
+beds_occ,1,ut:bronchitis,-0.1,134
+beds_occ,1,ut:children's tylenol,0.0,134
+beds_occ,1,ut:cough,0.7,134
+beds_occ,1,ut:covid test,-9.1,134
+beds_occ,1,ut:croup,-0.6,134
+beds_occ,1,ut:ear infection,-2.5,134
+beds_occ,1,ut:emergency room,0.6,134
+beds_occ,1,ut:er wait time,-0.3,134
+beds_occ,1,ut:fever,-5.0,134
+beds_occ,1,ut:flu,-1.9,134
+beds_occ,1,ut:flu shot,-0.4,134
+beds_occ,1,ut:inhaler,-4.3,134
+beds_occ,1,ut:instacare,-12.8,134
+beds_occ,1,ut:inversion,-0.5,134
+beds_occ,1,ut:pedialyte,1.7,134
+beds_occ,1,ut:rsv,-0.2,134
+beds_occ,1,ut:sore throat,-4.3,134
+beds_occ,1,ut:stomach bug,-1.5,134
+beds_occ,1,ut:strep throat,-11.4,134
+beds_occ,1,ut:tamiflu,-0.7,134
+beds_occ,1,ut:urgent care,0.3,134
+beds_occ,1,ut:urgent care near me,-2.0,134
+beds_occ,1,ut:walk in clinic,-0.7,134
+beds_occ,1,slc:air quality,-0.6,134
+beds_occ,1,slc:asthma,-3.2,134
+beds_occ,1,slc:bronchitis,0.1,134
+beds_occ,1,slc:children's tylenol,-0.5,134
+beds_occ,1,slc:cough,0.6,134
+beds_occ,1,slc:covid test,-9.1,134
+beds_occ,1,slc:croup,-0.2,134
+beds_occ,1,slc:ear infection,-4.7,134
+beds_occ,1,slc:emergency room,1.2,134
+beds_occ,1,slc:er wait time,-0.2,134
+beds_occ,1,slc:fever,-5.5,134
+beds_occ,1,slc:flu,-2.0,134
+beds_occ,1,slc:flu shot,0.4,134
+beds_occ,1,slc:inhaler,-6.9,134
+beds_occ,1,slc:instacare,-12.7,134
+beds_occ,1,slc:inversion,-2.1,134
+beds_occ,1,slc:pedialyte,0.7,134
+beds_occ,1,slc:rsv,-0.2,134
+beds_occ,1,slc:sore throat,-3.6,134
+beds_occ,1,slc:stomach bug,-1.0,134
+beds_occ,1,slc:strep throat,-8.6,134
+beds_occ,1,slc:tamiflu,-1.4,134
+beds_occ,1,slc:urgent care,0.4,134
+beds_occ,1,slc:urgent care near me,-1.8,134
+beds_occ,1,slc:walk in clinic,0.6,134
+beds_occ,2,ut:air quality,-0.2,132
+beds_occ,2,ut:asthma,-2.9,132
+beds_occ,2,ut:bronchitis,-1.0,132
+beds_occ,2,ut:children's tylenol,0.1,132
+beds_occ,2,ut:cough,1.0,132
+beds_occ,2,ut:covid test,-10.1,132
+beds_occ,2,ut:croup,-0.5,132
+beds_occ,2,ut:ear infection,-3.3,132
+beds_occ,2,ut:emergency room,1.6,132
+beds_occ,2,ut:er wait time,0.1,132
+beds_occ,2,ut:fever,-6.4,132
+beds_occ,2,ut:flu,-2.6,132
+beds_occ,2,ut:flu shot,0.5,132
+beds_occ,2,ut:inhaler,-3.4,132
+beds_occ,2,ut:instacare,-14.1,132
+beds_occ,2,ut:inversion,0.2,132
+beds_occ,2,ut:pedialyte,1.3,132
+beds_occ,2,ut:rsv,-0.5,132
+beds_occ,2,ut:sore throat,-4.3,132
+beds_occ,2,ut:stomach bug,-3.7,132
+beds_occ,2,ut:strep throat,-10.9,132
+beds_occ,2,ut:tamiflu,-1.1,132
+beds_occ,2,ut:urgent care,0.9,132
+beds_occ,2,ut:urgent care near me,-1.8,132
+beds_occ,2,ut:walk in clinic,-0.4,132
+beds_occ,2,slc:air quality,-0.4,132
+beds_occ,2,slc:asthma,-3.0,132
+beds_occ,2,slc:bronchitis,-0.7,132
+beds_occ,2,slc:children's tylenol,-0.6,132
+beds_occ,2,slc:cough,0.8,132
+beds_occ,2,slc:covid test,-10.8,132
+beds_occ,2,slc:croup,-0.3,132
+beds_occ,2,slc:ear infection,-6.4,132
+beds_occ,2,slc:emergency room,1.2,132
+beds_occ,2,slc:er wait time,-0.3,132
+beds_occ,2,slc:fever,-6.8,132
+beds_occ,2,slc:flu,-2.6,132
+beds_occ,2,slc:flu shot,-0.2,132
+beds_occ,2,slc:inhaler,-7.0,132
+beds_occ,2,slc:instacare,-13.4,132
+beds_occ,2,slc:inversion,-1.0,132
+beds_occ,2,slc:pedialyte,0.3,132
+beds_occ,2,slc:rsv,-0.7,132
+beds_occ,2,slc:sore throat,-4.2,132
+beds_occ,2,slc:stomach bug,-2.1,132
+beds_occ,2,slc:strep throat,-9.2,132
+beds_occ,2,slc:tamiflu,-1.0,132
+beds_occ,2,slc:urgent care,0.8,132
+beds_occ,2,slc:urgent care near me,-1.2,132
+beds_occ,2,slc:walk in clinic,0.1,132
+icu_occ,1,ut:air quality,0.0,134
+icu_occ,1,ut:asthma,-1.0,134
+icu_occ,1,ut:bronchitis,2.0,134
+icu_occ,1,ut:children's tylenol,0.1,134
+icu_occ,1,ut:cough,0.0,134
+icu_occ,1,ut:covid test,-0.7,134
+icu_occ,1,ut:croup,1.8,134
+icu_occ,1,ut:ear infection,-1.7,134
+icu_occ,1,ut:emergency room,0.2,134
+icu_occ,1,ut:er wait time,0.5,134
+icu_occ,1,ut:fever,-4.7,134
+icu_occ,1,ut:flu,-3.9,134
+icu_occ,1,ut:flu shot,-0.3,134
+icu_occ,1,ut:inhaler,-4.9,134
+icu_occ,1,ut:instacare,-1.3,134
+icu_occ,1,ut:inversion,-1.2,134
+icu_occ,1,ut:pedialyte,0.6,134
+icu_occ,1,ut:rsv,1.4,134
+icu_occ,1,ut:sore throat,3.7,134
+icu_occ,1,ut:stomach bug,0.3,134
+icu_occ,1,ut:strep throat,-2.5,134
+icu_occ,1,ut:tamiflu,-0.4,134
+icu_occ,1,ut:urgent care,1.6,134
+icu_occ,1,ut:urgent care near me,2.5,134
+icu_occ,1,ut:walk in clinic,0.3,134
+icu_occ,1,slc:air quality,-0.3,134
+icu_occ,1,slc:asthma,-2.8,134
+icu_occ,1,slc:bronchitis,2.1,134
+icu_occ,1,slc:children's tylenol,-0.1,134
+icu_occ,1,slc:cough,-0.0,134
+icu_occ,1,slc:covid test,-1.6,134
+icu_occ,1,slc:croup,1.0,134
+icu_occ,1,slc:ear infection,-2.3,134
+icu_occ,1,slc:emergency room,-0.1,134
+icu_occ,1,slc:er wait time,-0.4,134
+icu_occ,1,slc:fever,-4.8,134
+icu_occ,1,slc:flu,-3.9,134
+icu_occ,1,slc:flu shot,-1.4,134
+icu_occ,1,slc:inhaler,-7.9,134
+icu_occ,1,slc:instacare,-0.8,134
+icu_occ,1,slc:inversion,-2.0,134
+icu_occ,1,slc:pedialyte,0.1,134
+icu_occ,1,slc:rsv,1.4,134
+icu_occ,1,slc:sore throat,3.9,134
+icu_occ,1,slc:stomach bug,3.0,134
+icu_occ,1,slc:strep throat,-3.9,134
+icu_occ,1,slc:tamiflu,-0.1,134
+icu_occ,1,slc:urgent care,2.2,134
+icu_occ,1,slc:urgent care near me,2.9,134
+icu_occ,1,slc:walk in clinic,-0.6,134
+icu_occ,2,ut:air quality,-0.2,132
+icu_occ,2,ut:asthma,-0.8,132
+icu_occ,2,ut:bronchitis,1.7,132
+icu_occ,2,ut:children's tylenol,-0.0,132
+icu_occ,2,ut:cough,0.4,132
+icu_occ,2,ut:covid test,-2.7,132
+icu_occ,2,ut:croup,1.3,132
+icu_occ,2,ut:ear infection,-1.1,132
+icu_occ,2,ut:emergency room,1.0,132
+icu_occ,2,ut:er wait time,1.0,132
+icu_occ,2,ut:fever,-5.4,132
+icu_occ,2,ut:flu,-4.2,132
+icu_occ,2,ut:flu shot,-0.3,132
+icu_occ,2,ut:inhaler,-2.9,132
+icu_occ,2,ut:instacare,-2.0,132
+icu_occ,2,ut:inversion,-1.0,132
+icu_occ,2,ut:pedialyte,0.9,132
+icu_occ,2,ut:rsv,1.8,132
+icu_occ,2,ut:sore throat,3.5,132
+icu_occ,2,ut:stomach bug,0.0,132
+icu_occ,2,ut:strep throat,-0.9,132
+icu_occ,2,ut:tamiflu,-0.4,132
+icu_occ,2,ut:urgent care,1.6,132
+icu_occ,2,ut:urgent care near me,2.9,132
+icu_occ,2,ut:walk in clinic,0.9,132
+icu_occ,2,slc:air quality,0.0,132
+icu_occ,2,slc:asthma,-1.9,132
+icu_occ,2,slc:bronchitis,1.8,132
+icu_occ,2,slc:children's tylenol,0.0,132
+icu_occ,2,slc:cough,0.5,132
+icu_occ,2,slc:covid test,-2.8,132
+icu_occ,2,slc:croup,0.7,132
+icu_occ,2,slc:ear infection,-1.9,132
+icu_occ,2,slc:emergency room,0.7,132
+icu_occ,2,slc:er wait time,-0.4,132
+icu_occ,2,slc:fever,-5.3,132
+icu_occ,2,slc:flu,-4.6,132
+icu_occ,2,slc:flu shot,-1.3,132
+icu_occ,2,slc:inhaler,-6.4,132
+icu_occ,2,slc:instacare,-1.4,132
+icu_occ,2,slc:inversion,-1.9,132
+icu_occ,2,slc:pedialyte,-0.2,132
+icu_occ,2,slc:rsv,2.3,132
+icu_occ,2,slc:sore throat,3.6,132
+icu_occ,2,slc:stomach bug,1.7,132
+icu_occ,2,slc:strep throat,-1.1,132
+icu_occ,2,slc:tamiflu,-0.4,132
+icu_occ,2,slc:urgent care,2.2,132
+icu_occ,2,slc:urgent care near me,4.1,132
+icu_occ,2,slc:walk in clinic,-1.3,132
+ed_flu_pct,1,ut:air quality,1.0,164
+ed_flu_pct,1,ut:asthma,-0.9,164
+ed_flu_pct,1,ut:bronchitis,0.1,164
+ed_flu_pct,1,ut:children's tylenol,1.1,164
+ed_flu_pct,1,ut:cough,-4.1,164
+ed_flu_pct,1,ut:covid test,-0.5,164
+ed_flu_pct,1,ut:croup,3.3,164
+ed_flu_pct,1,ut:ear infection,-0.7,164
+ed_flu_pct,1,ut:emergency room,1.0,164
+ed_flu_pct,1,ut:er wait time,-0.7,164
+ed_flu_pct,1,ut:fever,-3.9,164
+ed_flu_pct,1,ut:flu,-2.1,164
+ed_flu_pct,1,ut:flu shot,0.9,164
+ed_flu_pct,1,ut:inhaler,0.6,164
+ed_flu_pct,1,ut:instacare,-5.3,164
+ed_flu_pct,1,ut:inversion,0.2,164
+ed_flu_pct,1,ut:pedialyte,1.2,164
+ed_flu_pct,1,ut:rsv,1.5,164
+ed_flu_pct,1,ut:sore throat,-2.8,164
+ed_flu_pct,1,ut:stomach bug,1.5,164
+ed_flu_pct,1,ut:strep throat,-0.7,164
+ed_flu_pct,1,ut:tamiflu,-12.0,164
+ed_flu_pct,1,ut:urgent care,-5.9,164
+ed_flu_pct,1,ut:urgent care near me,-3.6,164
+ed_flu_pct,1,ut:walk in clinic,0.3,164
+ed_flu_pct,1,slc:air quality,1.1,164
+ed_flu_pct,1,slc:asthma,2.2,164
+ed_flu_pct,1,slc:bronchitis,-0.5,164
+ed_flu_pct,1,slc:children's tylenol,2.9,164
+ed_flu_pct,1,slc:cough,-3.6,164
+ed_flu_pct,1,slc:covid test,-1.9,164
+ed_flu_pct,1,slc:croup,-0.7,164
+ed_flu_pct,1,slc:ear infection,-0.0,164
+ed_flu_pct,1,slc:emergency room,1.2,164
+ed_flu_pct,1,slc:er wait time,0.0,164
+ed_flu_pct,1,slc:fever,-3.7,164
+ed_flu_pct,1,slc:flu,-1.6,164
+ed_flu_pct,1,slc:flu shot,1.3,164
+ed_flu_pct,1,slc:inhaler,0.7,164
+ed_flu_pct,1,slc:instacare,-4.8,164
+ed_flu_pct,1,slc:inversion,-0.1,164
+ed_flu_pct,1,slc:pedialyte,0.2,164
+ed_flu_pct,1,slc:rsv,0.1,164
+ed_flu_pct,1,slc:sore throat,-2.7,164
+ed_flu_pct,1,slc:stomach bug,1.8,164
+ed_flu_pct,1,slc:strep throat,-0.2,164
+ed_flu_pct,1,slc:tamiflu,-11.9,164
+ed_flu_pct,1,slc:urgent care,-5.9,164
+ed_flu_pct,1,slc:urgent care near me,-3.7,164
+ed_flu_pct,1,slc:walk in clinic,0.3,164
+ed_flu_pct,2,ut:air quality,1.4,163
+ed_flu_pct,2,ut:asthma,0.5,163
+ed_flu_pct,2,ut:bronchitis,0.4,163
+ed_flu_pct,2,ut:children's tylenol,4.1,163
+ed_flu_pct,2,ut:cough,-2.5,163
+ed_flu_pct,2,ut:covid test,0.5,163
+ed_flu_pct,2,ut:croup,2.7,163
+ed_flu_pct,2,ut:ear infection,-1.0,163
+ed_flu_pct,2,ut:emergency room,1.3,163
+ed_flu_pct,2,ut:er wait time,-0.8,163
+ed_flu_pct,2,ut:fever,-2.2,163
+ed_flu_pct,2,ut:flu,0.8,163
+ed_flu_pct,2,ut:flu shot,1.3,163
+ed_flu_pct,2,ut:inhaler,1.5,163
+ed_flu_pct,2,ut:instacare,-1.4,163
+ed_flu_pct,2,ut:inversion,2.0,163
+ed_flu_pct,2,ut:pedialyte,0.7,163
+ed_flu_pct,2,ut:rsv,1.7,163
+ed_flu_pct,2,ut:sore throat,-0.6,163
+ed_flu_pct,2,ut:stomach bug,1.2,163
+ed_flu_pct,2,ut:strep throat,1.5,163
+ed_flu_pct,2,ut:tamiflu,-3.7,163
+ed_flu_pct,2,ut:urgent care,-3.7,163
+ed_flu_pct,2,ut:urgent care near me,-0.9,163
+ed_flu_pct,2,ut:walk in clinic,0.9,163
+ed_flu_pct,2,slc:air quality,1.5,163
+ed_flu_pct,2,slc:asthma,3.7,163
+ed_flu_pct,2,slc:bronchitis,-0.3,163
+ed_flu_pct,2,slc:children's tylenol,5.2,163
+ed_flu_pct,2,slc:cough,-2.4,163
+ed_flu_pct,2,slc:covid test,0.2,163
+ed_flu_pct,2,slc:croup,-0.7,163
+ed_flu_pct,2,slc:ear infection,-0.9,163
+ed_flu_pct,2,slc:emergency room,1.2,163
+ed_flu_pct,2,slc:er wait time,0.0,163
+ed_flu_pct,2,slc:fever,-2.1,163
+ed_flu_pct,2,slc:flu,1.2,163
+ed_flu_pct,2,slc:flu shot,1.7,163
+ed_flu_pct,2,slc:inhaler,1.9,163
+ed_flu_pct,2,slc:instacare,-1.6,163
+ed_flu_pct,2,slc:inversion,3.0,163
+ed_flu_pct,2,slc:pedialyte,0.8,163
+ed_flu_pct,2,slc:rsv,1.7,163
+ed_flu_pct,2,slc:sore throat,-0.5,163
+ed_flu_pct,2,slc:stomach bug,1.2,163
+ed_flu_pct,2,slc:strep throat,1.3,163
+ed_flu_pct,2,slc:tamiflu,-3.7,163
+ed_flu_pct,2,slc:urgent care,-3.9,163
+ed_flu_pct,2,slc:urgent care near me,-1.4,163
+ed_flu_pct,2,slc:walk in clinic,0.4,163
+ed_covid_pct,1,ut:air quality,0.3,164
+ed_covid_pct,1,ut:asthma,0.4,164
+ed_covid_pct,1,ut:bronchitis,0.8,164
+ed_covid_pct,1,ut:children's tylenol,2.0,164
+ed_covid_pct,1,ut:cough,2.8,164
+ed_covid_pct,1,ut:covid test,0.5,164
+ed_covid_pct,1,ut:croup,-1.4,164
+ed_covid_pct,1,ut:ear infection,-3.7,164
+ed_covid_pct,1,ut:emergency room,1.2,164
+ed_covid_pct,1,ut:er wait time,-1.1,164
+ed_covid_pct,1,ut:fever,20.8,164
+ed_covid_pct,1,ut:flu,7.7,164
+ed_covid_pct,1,ut:flu shot,3.5,164
+ed_covid_pct,1,ut:inhaler,-4.2,164
+ed_covid_pct,1,ut:instacare,-0.9,164
+ed_covid_pct,1,ut:inversion,0.3,164
+ed_covid_pct,1,ut:pedialyte,0.8,164
+ed_covid_pct,1,ut:rsv,-1.4,164
+ed_covid_pct,1,ut:sore throat,16.2,164
+ed_covid_pct,1,ut:stomach bug,2.1,164
+ed_covid_pct,1,ut:strep throat,-10.2,164
+ed_covid_pct,1,ut:tamiflu,1.5,164
+ed_covid_pct,1,ut:urgent care,9.5,164
+ed_covid_pct,1,ut:urgent care near me,15.6,164
+ed_covid_pct,1,ut:walk in clinic,5.0,164
+ed_covid_pct,1,slc:air quality,0.5,164
+ed_covid_pct,1,slc:asthma,-4.5,164
+ed_covid_pct,1,slc:bronchitis,-7.2,164
+ed_covid_pct,1,slc:children's tylenol,4.7,164
+ed_covid_pct,1,slc:cough,1.7,164
+ed_covid_pct,1,slc:covid test,-4.0,164
+ed_covid_pct,1,slc:croup,0.6,164
+ed_covid_pct,1,slc:ear infection,-1.7,164
+ed_covid_pct,1,slc:emergency room,0.7,164
+ed_covid_pct,1,slc:er wait time,-0.5,164
+ed_covid_pct,1,slc:fever,19.1,164
+ed_covid_pct,1,slc:flu,6.8,164
+ed_covid_pct,1,slc:flu shot,0.5,164
+ed_covid_pct,1,slc:inhaler,1.5,164
+ed_covid_pct,1,slc:instacare,0.9,164
+ed_covid_pct,1,slc:inversion,-0.1,164
+ed_covid_pct,1,slc:pedialyte,2.6,164
+ed_covid_pct,1,slc:rsv,-2.0,164
+ed_covid_pct,1,slc:sore throat,17.4,164
+ed_covid_pct,1,slc:stomach bug,2.1,164
+ed_covid_pct,1,slc:strep throat,-11.3,164
+ed_covid_pct,1,slc:tamiflu,0.9,164
+ed_covid_pct,1,slc:urgent care,7.0,164
+ed_covid_pct,1,slc:urgent care near me,24.1,164
+ed_covid_pct,1,slc:walk in clinic,-3.3,164
+ed_covid_pct,2,ut:air quality,1.6,163
+ed_covid_pct,2,ut:asthma,4.5,163
+ed_covid_pct,2,ut:bronchitis,0.6,163
+ed_covid_pct,2,ut:children's tylenol,2.6,163
+ed_covid_pct,2,ut:cough,2.4,163
+ed_covid_pct,2,ut:covid test,-3.0,163
+ed_covid_pct,2,ut:croup,-0.3,163
+ed_covid_pct,2,ut:ear infection,-0.8,163
+ed_covid_pct,2,ut:emergency room,0.4,163
+ed_covid_pct,2,ut:er wait time,-1.7,163
+ed_covid_pct,2,ut:fever,15.3,163
+ed_covid_pct,2,ut:flu,10.4,163
+ed_covid_pct,2,ut:flu shot,2.8,163
+ed_covid_pct,2,ut:inhaler,-7.6,163
+ed_covid_pct,2,ut:instacare,-7.2,163
+ed_covid_pct,2,ut:inversion,-1.0,163
+ed_covid_pct,2,ut:pedialyte,2.5,163
+ed_covid_pct,2,ut:rsv,-2.5,163
+ed_covid_pct,2,ut:sore throat,15.2,163
+ed_covid_pct,2,ut:stomach bug,0.6,163
+ed_covid_pct,2,ut:strep throat,-3.7,163
+ed_covid_pct,2,ut:tamiflu,1.4,163
+ed_covid_pct,2,ut:urgent care,8.2,163
+ed_covid_pct,2,ut:urgent care near me,13.0,163
+ed_covid_pct,2,ut:walk in clinic,8.0,163
+ed_covid_pct,2,slc:air quality,2.1,163
+ed_covid_pct,2,slc:asthma,-1.8,163
+ed_covid_pct,2,slc:bronchitis,-5.6,163
+ed_covid_pct,2,slc:children's tylenol,4.2,163
+ed_covid_pct,2,slc:cough,1.8,163
+ed_covid_pct,2,slc:covid test,-4.9,163
+ed_covid_pct,2,slc:croup,1.6,163
+ed_covid_pct,2,slc:ear infection,1.0,163
+ed_covid_pct,2,slc:emergency room,1.2,163
+ed_covid_pct,2,slc:er wait time,-0.0,163
+ed_covid_pct,2,slc:fever,14.0,163
+ed_covid_pct,2,slc:flu,9.6,163
+ed_covid_pct,2,slc:flu shot,1.1,163
+ed_covid_pct,2,slc:inhaler,1.3,163
+ed_covid_pct,2,slc:instacare,-6.4,163
+ed_covid_pct,2,slc:inversion,-2.4,163
+ed_covid_pct,2,slc:pedialyte,5.9,163
+ed_covid_pct,2,slc:rsv,-3.7,163
+ed_covid_pct,2,slc:sore throat,14.9,163
+ed_covid_pct,2,slc:stomach bug,1.5,163
+ed_covid_pct,2,slc:strep throat,-4.9,163
+ed_covid_pct,2,slc:tamiflu,0.5,163
+ed_covid_pct,2,slc:urgent care,5.5,163
+ed_covid_pct,2,slc:urgent care near me,19.7,163
+ed_covid_pct,2,slc:walk in clinic,0.0,163
+ed_rsv_pct,1,ut:air quality,2.6,164
+ed_rsv_pct,1,ut:asthma,2.9,164
+ed_rsv_pct,1,ut:bronchitis,2.5,164
+ed_rsv_pct,1,ut:children's tylenol,-0.1,164
+ed_rsv_pct,1,ut:cough,1.5,164
+ed_rsv_pct,1,ut:covid test,2.3,164
+ed_rsv_pct,1,ut:croup,17.0,164
+ed_rsv_pct,1,ut:ear infection,-4.0,164
+ed_rsv_pct,1,ut:emergency room,0.7,164
+ed_rsv_pct,1,ut:er wait time,0.5,164
+ed_rsv_pct,1,ut:fever,3.3,164
+ed_rsv_pct,1,ut:flu,1.8,164
+ed_rsv_pct,1,ut:flu shot,7.5,164
+ed_rsv_pct,1,ut:inhaler,0.6,164
+ed_rsv_pct,1,ut:instacare,0.3,164
+ed_rsv_pct,1,ut:inversion,0.2,164
+ed_rsv_pct,1,ut:pedialyte,0.3,164
+ed_rsv_pct,1,ut:rsv,-4.4,164
+ed_rsv_pct,1,ut:sore throat,1.3,164
+ed_rsv_pct,1,ut:stomach bug,1.3,164
+ed_rsv_pct,1,ut:strep throat,0.0,164
+ed_rsv_pct,1,ut:tamiflu,-1.9,164
+ed_rsv_pct,1,ut:urgent care,2.9,164
+ed_rsv_pct,1,ut:urgent care near me,2.7,164
+ed_rsv_pct,1,ut:walk in clinic,1.5,164
+ed_rsv_pct,1,slc:air quality,2.3,164
+ed_rsv_pct,1,slc:asthma,5.6,164
+ed_rsv_pct,1,slc:bronchitis,-0.9,164
+ed_rsv_pct,1,slc:children's tylenol,2.0,164
+ed_rsv_pct,1,slc:cough,1.1,164
+ed_rsv_pct,1,slc:covid test,1.7,164
+ed_rsv_pct,1,slc:croup,14.4,164
+ed_rsv_pct,1,slc:ear infection,-2.7,164
+ed_rsv_pct,1,slc:emergency room,0.9,164
+ed_rsv_pct,1,slc:er wait time,0.8,164
+ed_rsv_pct,1,slc:fever,3.2,164
+ed_rsv_pct,1,slc:flu,2.5,164
+ed_rsv_pct,1,slc:flu shot,4.9,164
+ed_rsv_pct,1,slc:inhaler,3.9,164
+ed_rsv_pct,1,slc:instacare,0.4,164
+ed_rsv_pct,1,slc:inversion,0.3,164
+ed_rsv_pct,1,slc:pedialyte,1.7,164
+ed_rsv_pct,1,slc:rsv,-2.9,164
+ed_rsv_pct,1,slc:sore throat,1.6,164
+ed_rsv_pct,1,slc:stomach bug,4.7,164
+ed_rsv_pct,1,slc:strep throat,1.2,164
+ed_rsv_pct,1,slc:tamiflu,0.6,164
+ed_rsv_pct,1,slc:urgent care,4.0,164
+ed_rsv_pct,1,slc:urgent care near me,1.8,164
+ed_rsv_pct,1,slc:walk in clinic,4.7,164
+ed_rsv_pct,2,ut:air quality,2.5,163
+ed_rsv_pct,2,ut:asthma,3.8,163
+ed_rsv_pct,2,ut:bronchitis,0.9,163
+ed_rsv_pct,2,ut:children's tylenol,1.3,163
+ed_rsv_pct,2,ut:cough,-0.1,163
+ed_rsv_pct,2,ut:covid test,1.2,163
+ed_rsv_pct,2,ut:croup,15.2,163
+ed_rsv_pct,2,ut:ear infection,-3.3,163
+ed_rsv_pct,2,ut:emergency room,1.4,163
+ed_rsv_pct,2,ut:er wait time,0.0,163
+ed_rsv_pct,2,ut:fever,1.8,163
+ed_rsv_pct,2,ut:flu,2.0,163
+ed_rsv_pct,2,ut:flu shot,7.4,163
+ed_rsv_pct,2,ut:inhaler,0.6,163
+ed_rsv_pct,2,ut:instacare,1.6,163
+ed_rsv_pct,2,ut:inversion,-0.2,163
+ed_rsv_pct,2,ut:pedialyte,2.0,163
+ed_rsv_pct,2,ut:rsv,-6.7,163
+ed_rsv_pct,2,ut:sore throat,1.2,163
+ed_rsv_pct,2,ut:stomach bug,1.4,163
+ed_rsv_pct,2,ut:strep throat,0.4,163
+ed_rsv_pct,2,ut:tamiflu,-0.4,163
+ed_rsv_pct,2,ut:urgent care,3.5,163
+ed_rsv_pct,2,ut:urgent care near me,2.6,163
+ed_rsv_pct,2,ut:walk in clinic,0.9,163
+ed_rsv_pct,2,slc:air quality,2.4,163
+ed_rsv_pct,2,slc:asthma,5.5,163
+ed_rsv_pct,2,slc:bronchitis,-0.7,163
+ed_rsv_pct,2,slc:children's tylenol,2.5,163
+ed_rsv_pct,2,slc:cough,-0.8,163
+ed_rsv_pct,2,slc:covid test,1.3,163
+ed_rsv_pct,2,slc:croup,13.4,163
+ed_rsv_pct,2,slc:ear infection,-1.8,163
+ed_rsv_pct,2,slc:emergency room,1.1,163
+ed_rsv_pct,2,slc:er wait time,0.8,163
+ed_rsv_pct,2,slc:fever,1.7,163
+ed_rsv_pct,2,slc:flu,2.3,163
+ed_rsv_pct,2,slc:flu shot,6.0,163
+ed_rsv_pct,2,slc:inhaler,1.6,163
+ed_rsv_pct,2,slc:instacare,1.4,163
+ed_rsv_pct,2,slc:inversion,1.0,163
+ed_rsv_pct,2,slc:pedialyte,3.9,163
+ed_rsv_pct,2,slc:rsv,-5.2,163
+ed_rsv_pct,2,slc:sore throat,1.4,163
+ed_rsv_pct,2,slc:stomach bug,3.0,163
+ed_rsv_pct,2,slc:strep throat,1.1,163
+ed_rsv_pct,2,slc:tamiflu,1.1,163
+ed_rsv_pct,2,slc:urgent care,5.2,163
+ed_rsv_pct,2,slc:urgent care near me,1.5,163
+ed_rsv_pct,2,slc:walk in clinic,4.5,163

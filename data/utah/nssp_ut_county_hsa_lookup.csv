@@ -1,0 +1,30 @@
+county,fips,hsa,hsa_nci_id,hsa_counties
+Beaver,49001,"Iron, UT - Beaver, UT",755,"Beaver, Iron"
+Box Elder,49003,"Davis, UT - Weber (Ogden), UT",744,"Box Elder, Davis, Morgan, Rich, Weber"
+Cache,49005,"Cache, UT",966,Cache
+Carbon,49007,"Carbon, UT - Emery, UT",809,"Carbon, Emery"
+Daggett,49009,"Daggett, UT",799,Daggett
+Davis,49011,"Davis, UT - Weber (Ogden), UT",744,"Box Elder, Davis, Morgan, Rich, Weber"
+Duchesne,49013,"Salt Lake (Salt Lake City), UT - Tooele, UT",708,"Duchesne, Salt Lake, Summit, Tooele, Uintah, Wasatch"
+Emery,49015,"Carbon, UT - Emery, UT",809,"Carbon, Emery"
+Garfield,49017,"Washington, UT - Kane, UT",964,"Garfield, Kane, Piute, Washington"
+Grand,49019,"Grand, UT",965,Grand
+Iron,49021,"Iron, UT - Beaver, UT",755,"Beaver, Iron"
+Juab,49023,"Utah (Provo), UT - Sanpete, UT",703,"Juab, Millard, Sanpete, Sevier, Utah, Wayne"
+Kane,49025,"Washington, UT - Kane, UT",964,"Garfield, Kane, Piute, Washington"
+Millard,49027,"Utah (Provo), UT - Sanpete, UT",703,"Juab, Millard, Sanpete, Sevier, Utah, Wayne"
+Morgan,49029,"Davis, UT - Weber (Ogden), UT",744,"Box Elder, Davis, Morgan, Rich, Weber"
+Piute,49031,"Washington, UT - Kane, UT",964,"Garfield, Kane, Piute, Washington"
+Rich,49033,"Davis, UT - Weber (Ogden), UT",744,"Box Elder, Davis, Morgan, Rich, Weber"
+Salt Lake,49035,"Salt Lake (Salt Lake City), UT - Tooele, UT",708,"Duchesne, Salt Lake, Summit, Tooele, Uintah, Wasatch"
+San Juan,49037,"San Juan, UT",970,San Juan
+Sanpete,49039,"Utah (Provo), UT - Sanpete, UT",703,"Juab, Millard, Sanpete, Sevier, Utah, Wayne"
+Sevier,49041,"Utah (Provo), UT - Sanpete, UT",703,"Juab, Millard, Sanpete, Sevier, Utah, Wayne"
+Summit,49043,"Salt Lake (Salt Lake City), UT - Tooele, UT",708,"Duchesne, Salt Lake, Summit, Tooele, Uintah, Wasatch"
+Tooele,49045,"Salt Lake (Salt Lake City), UT - Tooele, UT",708,"Duchesne, Salt Lake, Summit, Tooele, Uintah, Wasatch"
+Uintah,49047,"Salt Lake (Salt Lake City), UT - Tooele, UT",708,"Duchesne, Salt Lake, Summit, Tooele, Uintah, Wasatch"
+Utah,49049,"Utah (Provo), UT - Sanpete, UT",703,"Juab, Millard, Sanpete, Sevier, Utah, Wayne"
+Wasatch,49051,"Salt Lake (Salt Lake City), UT - Tooele, UT",708,"Duchesne, Salt Lake, Summit, Tooele, Uintah, Wasatch"
+Washington,49053,"Washington, UT - Kane, UT",964,"Garfield, Kane, Piute, Washington"
+Wayne,49055,"Utah (Provo), UT - Sanpete, UT",703,"Juab, Millard, Sanpete, Sevier, Utah, Wayne"
+Weber,49057,"Davis, UT - Weber (Ogden), UT",744,"Box Elder, Davis, Morgan, Rich, Weber"
