@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hospital Signals">
+<meta name="theme-color" content="#ffffff">
+<title>Hospital Signals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #f1f0f5; font-family: 'Manrope', system-ui, sans-serif; }
+  button { font-family: inherit; }
+  #app { min-height: 100%; display: flex; align-items: center; justify-content: center; }
+  .device { width: 402px; height: min(874px, calc(100vh - 48px)); border-radius: 48px; overflow: hidden; background: #fff; position: relative;
+            box-shadow: 0 40px 80px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.12); margin: 24px 0; }
+  .screen { height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 500px) {
+    #app { display: block; }
+    .device { width: 100%; height: 100dvh; border-radius: 0; box-shadow: none; margin: 0; }
+    .screen > div { padding-top: max(24px, env(safe-area-inset-top)) !important; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="screen"><x-import><div ref="{{ p9b.ref }}" style="min-height:100%;background:#ffffff;padding:60px 22px 44px;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;color:#2b2550;-webkit-font-smoothing:antialiased">
+<sc-if value="{{ p9b.isOv }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+      <div style="font-size:17px;font-weight:700;letter-spacing:-0.01em">{{ p9b.hosp.name }}</div>
+      <div style="font-size:13px;color:#77718f">{{ p9b.hosp.place }}</div>
+    </div>
+    <button onClick="{{ p9b.openInfo }}" aria-label="About the data and model" style="flex:none;display:flex;align-items:center;gap:5px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:5px 11px 5px 8px;font:600 12px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer"><span style="width:15px;height:15px;border-radius:50%;border:1.5px solid #7464c4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;box-sizing:border-box">i</span>Info</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:40px;line-height:1.04;font-weight:500;letter-spacing:-0.035em;text-wrap:balance">{{ p9b.hero.t1 }} <span style="background:linear-gradient(90deg,#3d3275,#7464c4);-webkit-background-clip:text;background-clip:text;color:transparent">{{ p9b.hero.t2 }}</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+    <sc-for list="{{ p9b.hero.stats }}" as="st" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;color:{{ st.c }};white-space:nowrap">{{ st.v }}</div><div style="font-size:12px;color:#77718f">{{ st.l }}</div></div></sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:13px;font-weight:600;color:#3a3360">{{ p9b.hero.title }}</div>
+    <div style="position:relative;height:118px;display:flex;align-items:flex-end;gap:8px;padding-top:8px">
+      <sc-for list="{{ p9b.hero.bars }}" as="b" hint-placeholder-count="7">
+        <div style="flex:1;min-width:0;height:100%;position:relative">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:{{ b.h }};background:{{ b.c }};border-radius:3px 3px 0 0"></div>
+          <div style="display:{{ b.typD }};position:absolute;left:-2px;right:-2px;bottom:{{ b.typ }};border-top:1.5px dashed #2b2550;opacity:.55"></div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:8px">
+      <sc-for list="{{ p9b.hero.bars }}" as="b" hint-placeholder-count="7"><div style="flex:1;min-width:0;text-align:center;font-size:11px;color:{{ b.fc }};font-weight:{{ b.fw }};white-space:nowrap">{{ b.label }}</div></sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12px;color:#5d5779">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;background:#d8d3ee"></span>Reported</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;background:#5b4aa8"></span>Forecast</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:1.5px dashed #2b2550;opacity:.6"></span>Typical for that week</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:15px;font-weight:600">Utah illness mix, next week</div></div>
+    <sc-for list="{{ p9b.illness }}" as="il" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:14px;font-weight:600;width:56px">{{ il.name }}</div><div style="font-size:18px;font-weight:600;letter-spacing:-0.02em">{{ il.pred }}</div><div style="flex:1"></div><div style="font-size:12px;font-weight:700;color:{{ il.vsColor }}">{{ il.vs }}</div></div>
+        <div style="position:relative;height:10px;border-radius:3px;background:#f1eff7">
+          <div style="position:absolute;top:2px;bottom:2px;left:0;width:{{ il.barW }};background:{{ il.barC }};border-radius:2px"></div>
+          <div style="position:absolute;top:-3px;bottom:-3px;left:{{ il.typL }};width:2px;background:#2b2550"></div>
+        </div>
+      </div>
+    </sc-for>
+    <div style="font-size:11px;color:#77718f">Bar: next week's forecast · tick: typical for this week of the year</div>
+  </div>
+  <div style="display:flex;align-items:center;margin:2px 0"><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div><div style="flex:1;border-top:1px solid #d9d4ef"></div><div style="width:6px;height:6px;border:1px solid #b6aee0;flex:none"></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em">Signals</div><div style="font-size:12px;color:#8a85a3;line-height:1.4">How strongly each signal moves next week's forecast, and which way.</div></div>
+    <sc-for list="{{ p9b.signals }}" as="s" hint-placeholder-count="7">
+      <button onClick="{{ s.open }}" style="text-align:left;font-family:inherit;color:inherit;border:1px solid #e8e6ef;border-radius:14px;background:#fbfbfc;padding:15px 15px 13px;display:flex;flex-direction:column;gap:12px;cursor:pointer;width:100%">
+        <div style="display:flex;gap:12px;align-items:flex-start;width:100%">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:12px;font-weight:600;color:#77718f">{{ s.name }}</div>
+            <div style="font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;text-wrap:pretty">{{ s.headline }}</div>
+          </div>
+          <svg width="56" height="28" viewBox="0 0 56 28" style="flex:none;margin-top:4px;overflow:visible" aria-hidden="true"><path d="{{ s.spark }}" style="fill:none;stroke:#6656ab;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding-top:11px;border-top:1px solid #eeecf3;width:100%">
+          <span style="display:flex;gap:3px" aria-hidden="true"><sc-for list="{{ s.meter }}" as="m" hint-placeholder-count="4"><span style="width:10px;height:10px;border-radius:2px;background:{{ m.c }}"></span></sc-for></span>
+          <span style="font-size:13.5px;font-weight:700;color:{{ s.lvC }}">{{ s.lvName }}</span>
+          <sc-if value="{{ s.hasEff }}" hint-placeholder-val="{{ true }}"><span style="display:flex;align-items:center;gap:4px;font-size:13px;color:#6e6888"><span style="font-size:15px;font-weight:700;color:{{ s.arC }}" aria-label="{{ s.arLabel }}">{{ s.ar }}</span>{{ s.effT }}</span></sc-if>
+          <sc-if value="{{ s.noEff }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#8a85a3">Context only</span></sc-if>
+          <span style="flex:1"></span>
+          <span style="flex:none;font-size:18px;color:#a39dbd" aria-hidden="true">›</span>
+        </div>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ p9b.isDet }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+  <button onClick="{{ p9b.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Overview</button>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">{{ p9b.sel.name }}</div>
+    <div style="font-size:16px;line-height:1.45;color:#6e6888;text-wrap:pretty">{{ p9b.sel.headline }}</div>
+  </div>
+  <div style="padding:16px;background:#f7f6fc;border-radius:12px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6656ab">Effect on our forecast</div>
+    <div style="font-size:12px;color:#77718f;margin-top:-6px">Admissions this signal adds to, or takes off, next week's Utah forecast, compared with a typical year</div>
+    <sc-if value="{{ p9b.sel.hasEff }}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{ p9b.sel.effRows }}" as="e" hint-placeholder-count="1">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0"><span style="font-size:14px;color:#3a3360">{{ e.t }}</span><span style="font-size:20px;font-weight:700;color:{{ e.c }}">{{ e.v }}</span></div>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{ p9b.sel.noEff }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#3a3360">None. Shown for context; the forecast doesn't use it.</div></sc-if>
+    <div style="font-size:13px;line-height:1.5;color:#5d5779;text-wrap:pretty">{{ p9b.sel.effNote }}</div>
+  </div>
+  <sc-if value="{{ p9b.sel.hasChart }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;color:#8a85a3">{{ p9b.sel.unit }}</div>
+    <svg viewBox="0 0 358 150" width="100%" style="display:block;overflow:visible" role="img" aria-label="This season compared with last season">
+      <line x1="0" y1="150" x2="358" y2="150" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p9b.sel.ly }}" style="fill:none;stroke:#b6aee0;stroke-width:1.5;stroke-dasharray:4 4"></path>
+      <path d="{{ p9b.sel.line }}" style="fill:none;stroke:#5b4aa8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+      <path d="{{ p9b.sel.fdash }}" style="fill:none;stroke:#5b4aa8;stroke-width:2;stroke-dasharray:5 4"></path>
+      <circle cx="{{ p9b.sel.fdotX }}" cy="{{ p9b.sel.fdotY }}" r="{{ p9b.sel.fdotR }}" style="fill:#5b4aa8;stroke:#ffffff;stroke-width:2"></circle>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p9b.sel.from }}</span><span>{{ p9b.sel.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #5b4aa8"></span>{{ p9b.sel.curLabel }}</div>
+      <sc-if value="{{ p9b.sel.hasFc }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #5b4aa8"></span>{{ p9b.sel.fcLabel }}</div></sc-if>
+      <sc-if value="{{ p9b.sel.hasLy }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #b6aee0"></span>Same weeks last year</div></sc-if>
+    </div>
+    <sc-if value="{{ p9b.sel.hasFc }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;font-weight:600;color:#3d3275">{{ p9b.sel.fcText }}</div></sc-if>
+  </div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;padding-bottom:6px">Current readings</div>
+    <sc-for list="{{ p9b.sel.readings }}" as="rd" hint-placeholder-count="3">
+      <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #eeecf3">
+        <div style="flex:1;min-width:0;font-size:14px;color:#3a3360">{{ rd.label }}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><div style="font-size:14px;font-weight:700">{{ rd.value }}</div><div style="font-size:11.5px;color:#8a85a3;text-align:right">{{ rd.note }}</div></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">{{ p9b.sel.why }}</div>
+  <sc-if value="{{ p9b.sel.hasActions }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Suggested actions</div>
+    <sc-for list="{{ p9b.sel.actions }}" as="a" hint-placeholder-count="2">
+      <button onClick="{{ a.toggle }}" style="text-align:left;font-family:inherit;display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1px solid #e8e6ef;border-radius:12px;background:#fbfbfc;cursor:pointer;width:100%">
+        <span style="flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid #9d94c9;border-radius:4px;background:{{ a.box }};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{ a.check }}</span>
+        <span style="font-size:14px;line-height:1.45;color:{{ a.fg }};text-decoration:{{ a.deco }};text-wrap:pretty">{{ a.text }}</span>
+      </button>
+    </sc-for>
+  </div>
+  </sc-if>
+  <div style="font:11px/1.5 ui-monospace,Menlo,monospace;color:#8a85a3;padding-top:4px;border-top:1px solid #eeecf3">Source · {{ p9b.sel.source }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ p9b.isInfo }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:26px">
+  <button onClick="{{ p9b.back }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:1px solid #e6e3ef;background:#faf9fc;border-radius:999px;padding:7px 14px 7px 11px;font:600 13px 'Manrope',sans-serif;color:#5b4aa8;cursor:pointer">‹ Back</button>
+  <div style="font-size:34px;line-height:1.05;font-weight:500;letter-spacing:-0.035em">How this works</div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Replay · winter 2023–24</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888;text-wrap:pretty">{{ p9b.rp.who }}: each week's forecast, made the week before, against what actually happened. Real per-hospital reports.</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;border:1px solid #e6e3ef;border-radius:10px;background:#faf9fc">
+      <sc-for list="{{ p9b.metrics }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="border:0;border-radius:7px;padding:7px 0;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }};box-shadow:{{ m.shadow }}">{{ m.label }}</button></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600;color:#5b4aa8">{{ p9b.rp.mape }}</div><div style="font-size:12px;color:#77718f">typical miss</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p9b.rp.peak }}</div><div style="font-size:12px;color:#77718f">actual peak</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:22px;font-weight:600">{{ p9b.rp.peakF }}</div><div style="font-size:12px;color:#77718f">forecast that week</div></div>
+    </div>
+    <div style="font-size:12px;color:#8a85a3">{{ p9b.rp.unit }}</div>
+    <svg viewBox="0 0 358 160" width="100%" style="display:block;overflow:visible" role="img" aria-label="Weekly forecast compared with actual load, winter 2023 to 2024">
+      <line x1="0" y1="160" x2="358" y2="160" style="stroke:#e6e3ef;stroke-width:1"></line>
+      <path d="{{ p9b.rp.actual }}" style="fill:none;stroke:#2b2550;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"></path>
+      <path d="{{ p9b.rp.pred }}" style="fill:none;stroke:#7464c4;stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a85a3"><span>{{ p9b.rp.from }}</span><span>{{ p9b.rp.lo }} – {{ p9b.rp.hi }}</span><span>{{ p9b.rp.to }}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#6e6888">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px solid #2b2550"></span>Actual</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #7464c4"></span>Forecast made the week before</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a85a3">Settings · hospital</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <sc-for list="{{ p9b.hosps }}" as="h" hint-placeholder-count="3"><button onClick="{{ h.pick }}" style="border:1px solid {{ h.bd }};border-radius:999px;padding:7px 12px;font:600 12.5px 'Manrope',sans-serif;cursor:pointer;background:{{ h.bg }};color:{{ h.fg }}">{{ h.short }}</button></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Where the data comes from</div>
+    <div style="font-size:13.5px;line-height:1.5;color:#6e6888;text-wrap:pretty">14 public sources, refreshed daily or weekly. Solid lines feed the forecast; dashed lines are shown for context.</div>
+    <div style="position:relative;height:500px">
+      <svg viewBox="0 0 358 500" width="358" height="500" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">
+        <sc-for list="{{ p9b.sources }}" as="src" hint-placeholder-count="14"><path d="{{ src.path }}" style="fill:none;stroke:{{ src.c }};stroke-width:1.6;stroke-dasharray:{{ src.dash }};opacity:{{ src.op }}"></path></sc-for>
+      </svg>
+      <sc-for list="{{ p9b.sources }}" as="src" hint-placeholder-count="14">
+        <div style="position:absolute;left:0;top:{{ src.top }};width:116px;display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#2b2550;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:{{ src.c }};flex:none"></span>{{ src.name }}</div>
+          <div style="font-size:9.5px;color:#8a85a3;padding-left:12px;white-space:nowrap">{{ src.what }}</div>
+        </div>
+      </sc-for>
+      <div style="position:absolute;left:262px;top:205px;width:96px;height:90px;border-radius:14px;background:linear-gradient(160deg,#3d3275,#7464c4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 8px 24px rgba(61,50,117,.3)">
+        <div style="font-size:12px;font-weight:700">Forecast</div><div style="font-size:10px;opacity:.85">model</div><div style="font-size:10px;opacity:.85">→ this app</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#77718f">
+      <sc-for list="{{ p9b.legend }}" as="lg" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:{{ lg.c }}"></span>{{ lg.name }}</div></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">The model</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Each Saturday, a separate model for each measure predicts next week from everything known that day: the last three weeks, the same weeks in past years, holidays, and the outside signals that proved useful for that measure. It is a ridge regression, a linear model kept deliberately simple so a few years of weekly data can't fool it. It is retrained every week, and the likely range comes from its own past misses.</div>
+    <div style="font-size:14px;line-height:1.55;color:#5d5779;text-wrap:pretty">Public per-hospital reporting stopped in April 2024, so hospital numbers today are the Utah forecast times that hospital's past share. Connecting a hospital's own census replaces the estimate with a true forecast.</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Error: our model vs. last year's numbers</div>
+    <div style="font-size:13px;line-height:1.5;color:#6e6888;text-wrap:pretty">Average miss as a share of a typical week, on weeks the model never saw. Shorter is better.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#5d5779">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;background:#c9c2e6"></span>Last year's numbers</div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;background:#5b4aa8"></span>Our model</div>
+    </div>
+    <sc-for list="{{ p9b.err9 }}" as="r" hint-placeholder-count="6">
+      <div style="display:flex;flex-direction:column;gap:6px;padding:8px 0 12px;border-bottom:1px solid #eeecf3">
+        <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13.5px;font-weight:600">{{ r.name }}</span><span style="font-size:12px;font-weight:700;color:#5b4aa8;white-space:nowrap">{{ r.x }}</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:12px;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ r.lyW }};background:#c9c2e6;border-radius:3px"></span></span><span style="font-size:13px;font-weight:600;color:#8a85a3;width:48px;text-align:right">{{ r.ly }}</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:12px;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ r.meW }};background:#5b4aa8;border-radius:3px"></span></span><span style="font-size:13px;font-weight:800;color:#3d3275;width:48px;text-align:right">{{ r.me }}</span></div>
+      </div>
+    </sc-for>
+    <div style="font-size:11.5px;line-height:1.5;color:#77718f;text-wrap:pretty">Flu and COVID waves come at different times and sizes each year, so last year's numbers miss badly there. Total ER visits and beds move slowly, so the gap is smaller.</div>
+  </div>
+
+  <div style="font-size:11.5px;line-height:1.5;color:#8a85a3">{{ p9b.asof }}</div>
+</div>
+</sc-if>
+</div></x-import></template>
+<script>
+// Minimal runtime for the Claude Design (.dc.html) template syntax used by the app:
+// {{ path }} holes, <sc-for list as>, <sc-if value>, onClick handlers, ref, and the IOSDevice frame.
+// Re-renders the whole screen on every setState (the app is small).
+(function () {
+  window.React = { createRef: () => ({ current: null }) };
+  window.DCLogic = class {
+    constructor() { this.props = {}; }
+    setState(update, cb) {
+      const next = typeof update === 'function' ? update(this.state) : update;
+      this.state = { ...this.state, ...next };
+      window.__dcRender();
+      if (cb) cb();
+    }
+    forceUpdate() { window.__dcRender(); }
+  };
+
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    let v = scope;
+    for (const part of path.split('.')) { if (v == null) return undefined; v = v[part]; }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, (_, p) => { const v = lookup(p, scope); return v == null ? '' : String(v); });
+  }
+  function whole(str) { const m = str.match(/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/); return m ? m[1] : null; }
+
+  function render(node, scope, out) {
+    if (node.nodeType === 3) { out.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = lookup(whole(node.getAttribute('list')), scope) || [];
+      const as = node.getAttribute('as');
+      list.forEach((item, i) => { const s = Object.create(scope); s[as] = item; s.$index = i; node.childNodes.forEach(c => render(c, s, out)); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      if (lookup(whole(node.getAttribute('value')), scope)) node.childNodes.forEach(c => render(c, scope, out));
+      return;
+    }
+    if (tag === 'x-import') {  // IOSDevice: a phone frame on desktop, full screen on a phone
+      const frame = document.createElement('div'); frame.className = 'device';
+      const screen = document.createElement('div'); screen.className = 'screen';
+      frame.appendChild(screen); node.childNodes.forEach(c => render(c, scope, screen)); out.appendChild(frame);
+      return;
+    }
+    const el = node.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(node.namespaceURI, node.tagName) : document.createElement(tag);
+    for (const { name, value } of Array.from(node.attributes)) {
+      if (name.startsWith('hint-') || name === 'style-hover') continue;
+      if (name === 'onclick') { const fn = lookup(whole(value), scope); if (typeof fn === 'function') el.addEventListener('click', e => { e.preventDefault(); fn(e); }); continue; }
+      if (name === 'ref') { const r = lookup(whole(value), scope); if (r) r.current = el; continue; }
+      el.setAttribute(name, interp(value, scope));
+    }
+    node.childNodes.forEach(c => render(c, scope, el));
+    out.appendChild(el);
+  }
+
+  window.mountDC = function (templateEl, Component, mountEl) {
+    const comp = new Component();
+    const tpl = templateEl.content;
+    window.__dcRender = () => {
+      const scroller = mountEl.querySelector('.screen'), top = scroller ? scroller.scrollTop : 0;
+      const frag = document.createDocumentFragment();
+      const vals = comp.renderVals();
+      tpl.childNodes.forEach(c => render(c, vals, frag));
+      mountEl.replaceChildren(frag);
+      const s2 = mountEl.querySelector('.screen'); if (s2) s2.scrollTop = top;
+    };
+    // the logic scrolls to top by walking up to the first scrollable ancestor: make .screen that element
+    window.__dcRender();
+    return comp;
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  state = { h: null, sel: 'search', screen0: 'overview', range: 30, done: {}, v2h: 'imc', v2mode: 'live', v2scr: 'ov', v2sel: 'er', v2m: 'ed', a5scr: 'info', a9scr: 'info', b9scr: 'ov' };
+  v2ref = React.createRef();
+  detailRef = React.createRef();
+  ref0 = React.createRef();
+
+  static CURVE = [1.10,1.13,1.19,1.18,1.15,1.17,1.21,1.20,1.16,1.14,1.12,1.11,1.10,1.08];
+  static DAYS = ['Thu','Fri','Sat','Sun','Mon','Tue','Wed'];
+  static HEAD = { 3: ['A heavier', 'weekend ahead.'], 7: ['A busier', 'week ahead.'], 14: ['Elevated load', 'into mid‑December.'] };
+  static LV = [
+    { n: 1, name: 'Low', c: '#9d94c9' },
+    { n: 2, name: 'Moderate', c: '#7465bd' },
+    { n: 3, name: 'High', c: '#46378f' },
+    { n: 4, name: 'Severe', c: '#c0503a' },
+  ];
+  // Real Utah data, exported by scripts/utah/app_export.py + app_view.py (data through 2026-11-28)
+  static V2 = {"asof":"Data through Nov 28 · forecast made Dec 4, 2026","weekLabel":"Dec 6–12","hospitals":[{"id":"imc","name":"Intermountain Medical Center","place":"Murray, UT · Level I trauma","est":true,"stats":[{"value":"1,953","label":"ED visits next wk","range":"1,777–2,282"},{"value":"522","label":"beds in use (avg)","range":"486–597"},{"value":"137","label":"ICU beds in use","range":"117–169"}],"note":"Estimated: Utah load forecast × this hospital's share of it (Nov–Jan, 2021–24). Public per-hospital reporting ended 2024-04-27; connect your own census to sharpen it."},{"id":"pch","name":"Primary Children's Hospital","place":"Salt Lake City, UT · pediatric","est":true,"stats":[{"value":"1,000","label":"ED visits next wk","range":"725–1,466"},{"value":"264","label":"beds in use (avg)","range":"204–365"},{"value":"92","label":"ICU beds in use","range":"81–110"}],"note":"Estimated: Utah load forecast × this hospital's share of it (Nov–Jan, 2021–24). Public per-hospital reporting ended 2024-04-27; connect your own census to sharpen it."},{"id":"ut","name":"Utah · all hospitals","place":"CDC NHSN weekly reports","est":false,"stats":[{"value":"4,178","label":"beds in use (avg)","range":"4,128–4,497"},{"value":"216","label":"flu admissions","range":"71–424"},{"value":"25","label":"COVID admissions","range":"8–47"}],"note":"Forecast from CDC NHSN data through 2026-11-21 (reported with a one-week delay)."}],"illness":[{"name":"Flu","pred":"216","range":"71–424","vs":"3.6× typical","barW":"50.8%","lowL":"16.8%","rangeW":"83.2%","typL":"14.0%","hot":true},{"name":"COVID","pred":"25","range":"8–47","vs":"below typical","barW":"6.0%","lowL":"1.9%","rangeW":"9.1%","typL":"27.1%","hot":false},{"name":"RSV","pred":"8","range":"4–43","vs":"about typical","barW":"1.8%","lowL":"0.8%","rangeW":"9.3%","typL":"2.0%","hot":false}],"signals":[{"id":"er","name":"ER visits · Salt Lake County","role":"Drives flu forecast","drives":true,"headline":"Flu is 4.7% of ER visits, 3.1× usual for late November","short":"Flu ER share +209% vs. typical","pctv":209,"unit":"% of ER visits for flu (7-day average)","series":[0.09,0.03,0.07,0.11,0.08,0.09,0.07,0.08,0.2,0.46,0.42,0.52,0.93,1.24,1.29,1.83,2.19,3.35,3.68,4.67],"ly":[0.07,0.13,0.05,0.1,0.04,0.1,0.08,0.04,0.12,0.15,0.11,0.12,0.19,0.16,0.15,0.12,0.59,0.9,1.23,2.04],"readings":[["Flu","4.7%","+209% vs. typical"],["COVID","0.7%","-43% vs. typical"],["RSV","0.06%","-55% vs. typical"]],"why":"ER visits for flu turn into admissions within days. Adding this surveillance group cut the statewide COVID forecast error by 33% in testing.","depts":["Emergency","Inpatient medicine","Pediatrics"],"actions":["Open the respiratory fast-track for the coming week","Confirm flu swab and antiviral stock"],"source":"Utah DHHS syndromic surveillance · through 2026-11-28","lv":4,"effects":[{"t":"COVID forecast","v":"−13%","c":"#c0503a","w":"9%"}],"effNote":"Used for COVID (shared with wastewater). Not used for flu: it didn't improve the flu forecast in testing.","hasEff":true},{"id":"season","name":"Past seasons","role":"Drives flu forecast","drives":true,"lv":4,"headline":"In past years flu admissions climbed steeply through December","short":"Seasonal climb ahead","pctv":150,"unit":"Utah flu admissions per week: this season vs. last","series":[3.0,2.0,1.0,6.0,3.0,4.0,7.0,11.0,19.0,19.0,18.0,24.0,30.0,42.0,42.0,53.0,83.0,117.0,133.0,null],"ly":[3.0,4.0,1.0,8.0,3.0,3.0,4.0,2.0,4.0,1.0,2.0,2.0,1.0,2.0,1.0,1.0,2.0,11.0,15.0,32.0,47.0,64.0,130.0,234.0],"readings":[["Last reported week","133","admissions, week ending Nov 21"],["Typical next week","59","average of the past 3 years"]],"why":"The model learns how each week of the year usually moves from the past seasons. Adding seasonal history cut the flu forecast error 7% in testing.","depts":["Inpatient medicine","Emergency"],"actions":["Plan December staffing for a flu peak"],"source":"CDC NHSN, Utah, 2020–2026","effects":[{"t":"Flu forecast","v":"+150%","c":"#5b4aa8","w":"100%"}],"effNote":"The biggest single driver of the flu forecast this week.","hasEff":true},{"id":"search","name":"Searches near you","role":"Drives flu + COVID forecast","drives":true,"headline":"\"Tamiflu\" searches rising 4 weeks straight; \"urgent care\" +25% vs. typical","short":"\"Tamiflu\" climbing; \"urgent care\" up","pctv":65,"unit":"Google searches for \"tamiflu\", Salt Lake City metro (index)","series":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,2.0,2.0,3.0,3.0,4.0],"ly":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"readings":[["\"tamiflu\"","+60%","vs. prior 4 weeks"],["\"urgent care\"","+22%","vs. prior 4 weeks"],["\"instacare\"","+20%","vs. prior 4 weeks"],["\"fever\"","+8%","vs. prior 4 weeks"],["\"covid test\"","+33%","vs. prior 4 weeks"]],"why":"People search for antivirals and urgent care once they are sick and treated. Adding searches cut the statewide flu forecast error 15% and COVID 18% in testing; symptom searches did not help.","depts":["Emergency","Urgent care"],"actions":["Staff InstaCare and ED triage for a heavier week"],"source":"Google Trends, Salt Lake City DMA · week of 2026-11-28","lv":3,"effects":[{"t":"Flu forecast","v":"+108%","c":"#5b4aa8","w":"72%"},{"t":"COVID forecast","v":"−0%","c":"#c0503a","w":"0%"}],"effNote":"The biggest outside driver of the flu forecast.","hasEff":true},{"id":"ww","name":"Wastewater","role":"Drives COVID forecast","drives":true,"headline":"COVID +111% vs. typical; flu A near typical","short":"COVID +111% vs. typical","pctv":111,"unit":"COVID viral activity level, Utah (CDC WVAL)","series":[1.67,1.36,1.9,3.35,3.07,2.91,3.38,4.54,7.15,6.82,7.54,6.97,7.27,7.58,8.86,9.47,10.23,15.29,16.71,null],"ly":[7.17,7.3,10.32,13.63,15.86,18.68,16.34,20.38,15.37,13.58,9.64,6.65,5.23,4.42,3.23,4.27,3.09,5.08,4.24,3.39],"readings":[["COVID","16.7","+111% vs. typical"],["Influenza A","3.8","+7% vs. typical"],["RSV","1.0","-43% vs. typical"]],"why":"Sewage shows infection before people seek care. Wastewater is part of the surveillance group that improved the COVID forecast; on its own it is a weak predictor.","depts":["Inpatient medicine"],"actions":["Plan isolation rooms if COVID keeps rising"],"source":"CDC NWSS, Utah sewersheds · week of 2026-11-21","lv":3,"effects":[{"t":"COVID forecast","v":"−13%","c":"#c0503a","w":"9%"}],"effNote":"Used for COVID together with ER visits.","hasEff":true},{"id":"weather","name":"Weather + air","role":"Context","drives":false,"headline":"Lows 29–37°F, about 0.2 in of snow; AQI peaks at 63","short":"Lows near 29°F, clean air","pctv":0,"unit":"Overnight low next 7 days (°F)","series":[37,32,30,30,29,30,33],"ly":[],"readings":[["Coldest night","29°F","next 7 days"],["Snow","0.2 in","Salt Lake City, next 7 days"],["Worst AQI","63","no inversion in forecast"]],"why":"Weather moves same-day ER arrivals (ice, heat) but did not improve weekly hospital-load forecasts in Utah. Shown for context; watch for winter inversions.","depts":["Emergency","Orthopedics"],"actions":[],"source":"Open-Meteo forecast for Salt Lake City · issued Dec 3","lv":1,"effects":[],"effNote":"Not used: weather didn't improve weekly forecasts in testing.","hasEff":false},{"id":"injury","name":"Crashes + ski snow","role":"Context","drives":false,"headline":"Wasatch snow depth 14 in (+44% vs. typical); injury crashes near normal","short":"Snowpack +44% vs. typical","pctv":14,"unit":"Snow depth, Wasatch SNOTEL average (in)","series":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.88,0.02,0.0,1.65,1.84,11.69,14.47],"ly":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.27,0.47,0.49,0.0,0.41,0.29,0.25,1.94,1.98],"readings":[["Injury crashes, Salt Lake/Utah/Davis","317","week ending Nov 21"],["Snow depth","14 in","+44% vs. typical"]],"why":"An early snowpack means an earlier ski-injury season for trauma and orthopedics. Crashes and snow did not improve weekly load forecasts; shown for context.","depts":["Emergency","Orthopedics","Trauma"],"actions":["Check orthopedic on-call coverage for weekends"],"source":"UDOT crash data; NRCS SNOTEL","lv":1,"effects":[{"t":"COVID forecast","v":"−1%","c":"#c0503a","w":"1%"}],"effNote":"In the COVID model with almost no effect; shown mainly for context.","hasEff":true},{"id":"rising","name":"Rising searches","role":"Context","drives":false,"headline":"New this season: \"instacare near me\", \"urgent care near me\", \"flu vaccine side effects\"","short":"6 breakout searches in Salt Lake","pctv":0,"unit":"","series":[],"ly":[],"readings":[["\"instacare near me\"","Breakout","Sep–Dec 2026"],["\"urgent care near me\"","Breakout","Sep–Dec 2026"],["\"flu vaccine side effects\"","Breakout","Sep–Dec 2026"],["\"stomach flu symptoms 2026\"","Breakout","Sep–Dec 2026"],["\"pneumonia symptoms\"","Breakout","Sep–Dec 2026"],["\"walmart flu shot\"","Breakout","Sep–Dec 2026"]],"why":"Searches that jumped from near zero in the Salt Lake City metro over the past 3 months. Shown for context.","depts":[],"actions":[],"source":"Google Trends related queries, Salt Lake City DMA","lv":1,"effects":[],"effNote":"Not used: shown so you can see what people near you are searching.","hasEff":false}],"replay":{"imc":{"ed":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[1671.5,1661.8,1585.6,1605.4,1621.4,1592.0,1613.3,1649.9,1614.0,1687.6,1710.8,1734.8,1744.4,1782.8,1775.5,1764.0,1715.3,1668.9,1658.5,1685.2,1660.5,1698.0,1694.4,1663.1,1643.0,1672.3,1672.6],"actual":[1691.0,1526.0,1610.0,1661.0,1567.0,1620.0,1706.0,1596.0,1752.0,1787.0,1777.0,1788.0,1863.0,1823.0,1790.0,1714.0,1653.0,1667.0,1731.0,1662.0,1737.0,1727.0,1649.0,1633.0,1715.0,1698.0,1662.0],"mape":3.3},"beds":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[395.1,362.6,420.6,320.9,360.3,448.0,452.1,454.6,451.3,455.7,475.8,464.1,449.1,429.2,441.2,466.2,469.3,477.9,479.2,469.6,463.2,452.6,469.4,472.1,472.7,474.7,467.7],"actual":[356.0,423.4,285.0,469.4,452.3,455.1,458.4,452.1,460.9,488.9,461.0,446.7,422.6,449.3,479.3,472.6,486.9,484.1,470.0,465.0,451.1,481.7,475.7,477.4,480.0,468.4,470.9],"mape":6.9}},"pch":{"ed":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[822.8,775.9,729.8,746.3,791.9,731.8,771.5,824.5,830.5,837.8,892.2,943.2,1011.6,1060.9,1040.3,847.2,838.1,844.7,876.3,894.0,928.0,1047.6,1066.9,1091.2,1073.4,1157.7,1077.0],"actual":[770.0,708.0,744.0,807.0,714.0,774.0,849.0,840.0,843.0,919.0,979.0,1056.0,1106.0,1064.0,814.0,829.0,856.0,894.0,911.0,951.0,1106.0,1110.0,1127.0,1101.0,1212.0,1096.0,1018.0],"mape":7.0},"beds":{"weeks":["2023-10-07","2023-10-14","2023-10-21","2023-10-28","2023-11-04","2023-11-11","2023-11-18","2023-11-25","2023-12-02","2023-12-09","2023-12-16","2023-12-23","2023-12-30","2024-01-06","2024-01-13","2024-01-20","2024-01-27","2024-02-03","2024-02-10","2024-02-17","2024-02-24","2024-03-02","2024-03-09","2024-03-16","2024-03-23","2024-03-30","2024-04-06"],"pred":[161.7,165.8,228.5,173.0,239.0,230.6,245.0,247.3,234.7,251.2,275.6,271.5,273.0,249.1,283.6,294.7,269.8,270.6,260.0,277.5,282.3,292.6,316.8,309.9,316.1,327.3,334.2],"actual":[164.9,226.9,172.3,238.4,230.3,245.3,247.7,235.1,251.7,276.4,272.6,274.3,250.1,284.7,296.1,271.3,271.9,261.0,278.6,283.6,294.1,318.7,312.0,318.3,329.6,336.7,309.0],"mape":7.5}}},"loads":{"imc":{"title":"ER visits per week","unit":"ER visits / week (estimated)","bars":[{"h":"70.0%","c":"#d8d3ee","typ":"31.1%","lo":"0%","hi":"0%","wh":"none","label":"Sep 27","fw":500,"val":"1,912"},{"h":"72.2%","c":"#d8d3ee","typ":"41.3%","lo":"0%","hi":"0%","wh":"none","label":"Oct 4","fw":500,"val":"1,933"},{"h":"68.6%","c":"#d8d3ee","typ":"31.9%","lo":"0%","hi":"0%","wh":"none","label":"Oct 11","fw":500,"val":"1,898"},{"h":"67.0%","c":"#d8d3ee","typ":"53.0%","lo":"0%","hi":"0%","wh":"none","label":"Oct 18","fw":500,"val":"1,882"},{"h":"73.3%","c":"#d8d3ee","typ":"46.5%","lo":"0%","hi":"0%","wh":"none","label":"Oct 25","fw":500,"val":"1,944"},{"h":"70.8%","c":"#d8d3ee","typ":"52.6%","lo":"0%","hi":"0%","wh":"none","label":"Nov 1","fw":500,"val":"1,920"},{"h":"75.1%","c":"#d8d3ee","typ":"52.5%","lo":"0%","hi":"0%","wh":"none","label":"Nov 8","fw":500,"val":"1,962"},{"h":"75.7%","c":"#d8d3ee","typ":"50.7%","lo":"0%","hi":"0%","wh":"none","label":"Nov 15","fw":500,"val":"1,968"},{"h":"77.6%","c":"#5b4aa8","typ":"58.3%","lo":"72.8%","hi":"87.2%","wh":"block","label":"Nov 29","fw":700,"val":"1,986"},{"h":"74.2%","c":"#5b4aa8","typ":"55.4%","lo":"71.8%","hi":"89.3%","wh":"block","label":"Dec 6","fw":700,"val":"1,953"}],"sentence":"About 1,953 ER visits next week (1,930–2,102). That is about the same as the latest week, and 10% above a typical early-December week."},"pch":{"title":"ER visits per week","unit":"ER visits / week (estimated)","bars":[{"h":"70.0%","c":"#d8d3ee","typ":"31.1%","lo":"0%","hi":"0%","wh":"none","label":"Sep 27","fw":500,"val":"979"},{"h":"72.2%","c":"#d8d3ee","typ":"41.3%","lo":"0%","hi":"0%","wh":"none","label":"Oct 4","fw":500,"val":"990"},{"h":"68.6%","c":"#d8d3ee","typ":"31.9%","lo":"0%","hi":"0%","wh":"none","label":"Oct 11","fw":500,"val":"972"},{"h":"67.0%","c":"#d8d3ee","typ":"53.0%","lo":"0%","hi":"0%","wh":"none","label":"Oct 18","fw":500,"val":"964"},{"h":"73.3%","c":"#d8d3ee","typ":"46.5%","lo":"0%","hi":"0%","wh":"none","label":"Oct 25","fw":500,"val":"995"},{"h":"70.8%","c":"#d8d3ee","typ":"52.6%","lo":"0%","hi":"0%","wh":"none","label":"Nov 1","fw":500,"val":"983"},{"h":"75.1%","c":"#d8d3ee","typ":"52.5%","lo":"0%","hi":"0%","wh":"none","label":"Nov 8","fw":500,"val":"1,005"},{"h":"75.7%","c":"#d8d3ee","typ":"50.7%","lo":"0%","hi":"0%","wh":"none","label":"Nov 15","fw":500,"val":"1,007"},{"h":"77.6%","c":"#5b4aa8","typ":"58.3%","lo":"72.8%","hi":"87.2%","wh":"block","label":"Nov 29","fw":700,"val":"1,017"},{"h":"74.2%","c":"#5b4aa8","typ":"55.4%","lo":"71.8%","hi":"89.3%","wh":"block","label":"Dec 6","fw":700,"val":"1,000"}],"sentence":"About 1,000 ER visits next week (988–1,076). That is about the same as the latest week, and 10% above a typical early-December week."},"ut":{"title":"Beds in use, all Utah hospitals","unit":"Inpatient beds in use (weekly average)","bars":[{"h":"70.0%","c":"#d8d3ee","typ":"31.1%","lo":"0%","hi":"0%","wh":"none","label":"Sep 27","fw":500,"val":"4,090"},{"h":"72.2%","c":"#d8d3ee","typ":"41.3%","lo":"0%","hi":"0%","wh":"none","label":"Oct 4","fw":500,"val":"4,136"},{"h":"68.6%","c":"#d8d3ee","typ":"31.9%","lo":"0%","hi":"0%","wh":"none","label":"Oct 11","fw":500,"val":"4,060"},{"h":"67.0%","c":"#d8d3ee","typ":"53.0%","lo":"0%","hi":"0%","wh":"none","label":"Oct 18","fw":500,"val":"4,027"},{"h":"73.3%","c":"#d8d3ee","typ":"46.5%","lo":"0%","hi":"0%","wh":"none","label":"Oct 25","fw":500,"val":"4,160"},{"h":"70.8%","c":"#d8d3ee","typ":"52.6%","lo":"0%","hi":"0%","wh":"none","label":"Nov 1","fw":500,"val":"4,108"},{"h":"75.1%","c":"#d8d3ee","typ":"52.5%","lo":"0%","hi":"0%","wh":"none","label":"Nov 8","fw":500,"val":"4,198"},{"h":"75.7%","c":"#d8d3ee","typ":"50.7%","lo":"0%","hi":"0%","wh":"none","label":"Nov 15","fw":500,"val":"4,210"},{"h":"77.6%","c":"#5b4aa8","typ":"58.3%","lo":"72.8%","hi":"87.2%","wh":"block","label":"Nov 29","fw":700,"val":"4,250"},{"h":"74.2%","c":"#5b4aa8","typ":"55.4%","lo":"71.8%","hi":"89.3%","wh":"block","label":"Dec 6","fw":700,"val":"4,178"}],"sentence":"About 4,178 beds in use next week (4,128–4,497). That is about the same as the latest week, and 10% above a typical early-December week."}},"drivers":{"flu":{"label":"Flu admissions","from":"133","to":"216","sentence":"Utah flu admissions: 133 last reported week → about 216 next week.","rows":[{"name":"Recent trend","eff":"−70%","dir":"down","w":"50.0%","left":"0.0%","c":"#c0503a","why":"where the last 3 weeks point; fast climbs usually level off"},{"name":"Seasonal pattern","eff":"+150%","dir":"up","w":"38.4%","left":"50%","c":"#5b4aa8","why":"what usually happens in these weeks of the year"},{"name":"Searches","eff":"+108%","dir":"up","w":"30.7%","left":"50%","c":"#5b4aa8","why":"\"tamiflu\", \"urgent care\", \"instacare\" and other searches near you"},{"name":"Holidays","eff":"+2%","dir":"up","w":"1.0%","left":"50%","c":"#5b4aa8","why":"Thanksgiving and Christmas weeks"}]},"covid":{"label":"COVID admissions","from":"28","to":"25","sentence":"Utah COVID admissions: 28 last reported week → about 25 next week.","rows":[{"name":"ER visits + wastewater","eff":"−13%","dir":"down","w":"50.0%","left":"0.0%","c":"#c0503a","why":"flu/COVID share of ER visits and sewage virus levels"},{"name":"Recent trend","eff":"+5%","dir":"up","w":"16.0%","left":"50%","c":"#5b4aa8","why":"where the last 3 weeks point; fast climbs usually level off"},{"name":"Holidays","eff":"+1%","dir":"up","w":"4.0%","left":"50%","c":"#5b4aa8","why":"Thanksgiving and Christmas weeks"},{"name":"Crashes + snow","eff":"−1%","dir":"flat","w":"3.2%","left":"46.8%","c":"#c0503a","why":"injury crashes and Wasatch snow"},{"name":"Searches","eff":"−0%","dir":"flat","w":"0.4%","left":"49.6%","c":"#c0503a","why":"\"tamiflu\", \"urgent care\", \"instacare\" and other searches near you"}]},"beds":{"label":"Beds in use","from":"4,210","to":"4,178","sentence":"Utah beds in use: 4,210 last reported week → about 4,178 next week.","rows":[{"name":"Recent trend","eff":"−3%","dir":"down","w":"50.0%","left":"0.0%","c":"#c0503a","why":"where the last 3 weeks point; fast climbs usually level off"},{"name":"Seasonal pattern","eff":"+2%","dir":"up","w":"36.5%","left":"50%","c":"#5b4aa8","why":"what usually happens in these weeks of the year"},{"name":"Holidays","eff":"−0%","dir":"flat","w":"0.3%","left":"49.7%","c":"#c0503a","why":"Thanksgiving and Christmas weeks"}]}},"accuracy":[{"name":"Utah flu admissions","better":"18%","w":"92%","miss":"±18/wk"},{"name":"Intermountain COVID admissions","better":"9%","w":"47%","miss":"±4/wk"},{"name":"Utah COVID admissions","better":"8%","w":"40%","miss":"±7/wk"},{"name":"Utah beds in use","better":"7%","w":"34%","miss":"3%"},{"name":"Intermountain ER visits","better":"6%","w":"32%","miss":"3%"},{"name":"Primary Children's ER visits","better":"1%","w":"10%","miss":"7%"}],"sources":[{"name":"Google searches","what":"25 terms, Salt Lake metro","top":"0px","c":"#7464c4","dash":"0","path":"M118 10 C 190 10, 200 250, 262 250","op":"1"},{"name":"ER visits by illness","what":"Utah DHHS, daily","top":"37px","c":"#2f7d6d","dash":"0","path":"M118 47 C 190 47, 200 250, 262 250","op":"1"},{"name":"Hospital reports","what":"CDC NHSN, weekly","top":"74px","c":"#3d3275","dash":"0","path":"M118 84 C 190 84, 200 250, 262 250","op":"1"},{"name":"Per-hospital history","what":"HHS, 2020–24","top":"111px","c":"#3d3275","dash":"0","path":"M118 121 C 190 121, 200 250, 262 250","op":"1"},{"name":"Wastewater","what":"33 sewersheds","top":"148px","c":"#2f7d6d","dash":"0","path":"M118 158 C 190 158, 200 250, 262 250","op":"1"},{"name":"Holidays + seasons","what":"calendar","top":"185px","c":"#b07a1f","dash":"0","path":"M118 195 C 190 195, 200 250, 262 250","op":"1"},{"name":"Lab tests","what":"Mountain West positivity","top":"222px","c":"#2f7d6d","dash":"0","path":"M118 232 C 190 232, 200 250, 262 250","op":"1"},{"name":"Crashes","what":"UDOT, nightly","top":"258px","c":"#5a7fa8","dash":"0","path":"M118 268 C 190 268, 200 250, 262 250","op":"1"},{"name":"Snowpack","what":"NRCS SNOTEL","top":"295px","c":"#5a7fa8","dash":"0","path":"M118 305 C 190 305, 200 250, 262 250","op":"1"},{"name":"Weather forecast","what":"Open-Meteo","top":"332px","c":"#5a7fa8","dash":"4 4","path":"M118 342 C 190 342, 200 250, 262 250","op":"0.55"},{"name":"Air quality","what":"EPA + forecast","top":"369px","c":"#5a7fa8","dash":"4 4","path":"M118 379 C 190 379, 200 250, 262 250","op":"0.55"},{"name":"Wildfire smoke","what":"NOAA satellite","top":"406px","c":"#5a7fa8","dash":"4 4","path":"M118 416 C 190 416, 200 250, 262 250","op":"0.55"},{"name":"ER wait times","what":"CMS, per hospital","top":"443px","c":"#3d3275","dash":"4 4","path":"M118 453 C 190 453, 200 250, 262 250","op":"0.55"},{"name":"Rising searches","what":"Google Trends","top":"480px","c":"#7464c4","dash":"4 4","path":"M118 490 C 190 490, 200 250, 262 250","op":"0.55"}],"legend":[{"name":"Behavior","c":"#7464c4"},{"name":"Clinical","c":"#2f7d6d"},{"name":"Hospital","c":"#3d3275"},{"name":"Calendar","c":"#b07a1f"},{"name":"Environment","c":"#5a7fa8"}]};
+  static V4 = {"heroes":{"imc":{"t1":"A busier","t2":"week ahead.","stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"279","l":"ER visits / day","c":"#2b2550"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"bars":[{"h":"59.6%","c":"#d8d3ee","bd":"0","label":"Oct 11","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"57.3%","c":"#d8d3ee","bd":"0","label":"Oct 18","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"66.7%","c":"#d8d3ee","bd":"0","label":"Oct 25","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"63.0%","c":"#d8d3ee","bd":"0","label":"Nov 1","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"69.4%","c":"#d8d3ee","bd":"0","label":"Nov 8","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"#d8d3ee","bd":"0","label":"Nov 15","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"transparent","bd":"1.5px dashed #c9c2e6","label":"Nov 22","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"73.0%","c":"#a89ddc","bd":"0","label":"Nov 29","fw":500,"fc":"#8a85a3","tag":"Forecast","tagD":"block","tagC":"#a89ddc"},{"h":"68.0%","c":"#5b4aa8","bd":"0","label":"Dec 6","fw":700,"fc":"#2b2550","tag":"Forecast","tagD":"block","tagC":"#5b4aa8"}],"typ":"40.1%","typLabel":"Typical for Dec 6–12: 253 ER visits / day","vsLast":"−1% vs. latest reported week","stack":{"bars":[{"parts":[{"h":"0.06%","c":"#c0503a"},{"h":"0.40%","c":"#2f7d6d"},{"h":"1.07%","c":"#5b4aa8"},{"h":"84.47%","c":"#e6e2f3"}],"bd":"0","h":"86.0%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.47%","c":"#2f7d6d"},{"h":"1.10%","c":"#5b4aa8"},{"h":"83.68%","c":"#e6e2f3"}],"bd":"0","h":"85.3%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.60%","c":"#2f7d6d"},{"h":"1.61%","c":"#5b4aa8"},{"h":"85.87%","c":"#e6e2f3"}],"bd":"0","h":"88.1%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.58%","c":"#2f7d6d"},{"h":"1.91%","c":"#5b4aa8"},{"h":"84.48%","c":"#e6e2f3"}],"bd":"0","h":"87.0%","op":"0.75"},{"parts":[{"h":"0.07%","c":"#c0503a"},{"h":"0.38%","c":"#2f7d6d"},{"h":"2.98%","c":"#5b4aa8"},{"h":"85.48%","c":"#e6e2f3"}],"bd":"0","h":"88.9%","op":"0.75"},{"parts":[{"h":"0.04%","c":"#c0503a"},{"h":"0.62%","c":"#2f7d6d"},{"h":"3.28%","c":"#5b4aa8"},{"h":"85.22%","c":"#e6e2f3"}],"bd":"0","h":"89.2%","op":"0.75"},{"parts":[],"bd":"1.5px dashed #c9c2e6","h":"89.2%","op":"1"},{"parts":[{"h":"0.22%","c":"#c0503a"},{"h":"0.61%","c":"#2f7d6d"},{"h":"7.18%","c":"#5b4aa8"},{"h":"82.00%","c":"#e6e2f3"}],"bd":"0","h":"90.0%","op":"0.75"},{"parts":[{"h":"0.21%","c":"#c0503a"},{"h":"0.59%","c":"#2f7d6d"},{"h":"6.70%","c":"#5b4aa8"},{"h":"80.99%","c":"#e6e2f3"}],"bd":"0","h":"88.5%","op":"1"}],"labels":["Oct 11","Oct 18","Oct 25","Nov 1","Nov 8","Nov 15","Nov 22","Nov 29","Dec 6"],"stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"21","l":"flu ER visits / day","c":"#5b4aa8"},{"v":"8%","l":"of ER visits respiratory","c":"#2b2550"}],"legend":[{"n":"Flu","c":"#5b4aa8"},{"n":"COVID","c":"#2f7d6d"},{"n":"RSV","c":"#c0503a"},{"n":"Everything else","c":"#e6e2f3"}]}},"pch":{"t1":"A busier","t2":"week ahead.","stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"143","l":"ER visits / day","c":"#2b2550"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"bars":[{"h":"59.6%","c":"#d8d3ee","bd":"0","label":"Oct 11","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"57.3%","c":"#d8d3ee","bd":"0","label":"Oct 18","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"66.7%","c":"#d8d3ee","bd":"0","label":"Oct 25","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"63.0%","c":"#d8d3ee","bd":"0","label":"Nov 1","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"69.4%","c":"#d8d3ee","bd":"0","label":"Nov 8","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"#d8d3ee","bd":"0","label":"Nov 15","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"transparent","bd":"1.5px dashed #c9c2e6","label":"Nov 22","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"73.0%","c":"#a89ddc","bd":"0","label":"Nov 29","fw":500,"fc":"#8a85a3","tag":"Forecast","tagD":"block","tagC":"#a89ddc"},{"h":"68.0%","c":"#5b4aa8","bd":"0","label":"Dec 6","fw":700,"fc":"#2b2550","tag":"Forecast","tagD":"block","tagC":"#5b4aa8"}],"typ":"40.1%","typLabel":"Typical for Dec 6–12: 129 ER visits / day","vsLast":"−1% vs. latest reported week","stack":{"bars":[{"parts":[{"h":"0.06%","c":"#c0503a"},{"h":"0.40%","c":"#2f7d6d"},{"h":"1.07%","c":"#5b4aa8"},{"h":"84.47%","c":"#e6e2f3"}],"bd":"0","h":"86.0%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.47%","c":"#2f7d6d"},{"h":"1.10%","c":"#5b4aa8"},{"h":"83.68%","c":"#e6e2f3"}],"bd":"0","h":"85.3%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.60%","c":"#2f7d6d"},{"h":"1.61%","c":"#5b4aa8"},{"h":"85.87%","c":"#e6e2f3"}],"bd":"0","h":"88.1%","op":"0.75"},{"parts":[{"h":"0.03%","c":"#c0503a"},{"h":"0.58%","c":"#2f7d6d"},{"h":"1.91%","c":"#5b4aa8"},{"h":"84.48%","c":"#e6e2f3"}],"bd":"0","h":"87.0%","op":"0.75"},{"parts":[{"h":"0.07%","c":"#c0503a"},{"h":"0.38%","c":"#2f7d6d"},{"h":"2.98%","c":"#5b4aa8"},{"h":"85.48%","c":"#e6e2f3"}],"bd":"0","h":"88.9%","op":"0.75"},{"parts":[{"h":"0.04%","c":"#c0503a"},{"h":"0.62%","c":"#2f7d6d"},{"h":"3.28%","c":"#5b4aa8"},{"h":"85.22%","c":"#e6e2f3"}],"bd":"0","h":"89.2%","op":"0.75"},{"parts":[],"bd":"1.5px dashed #c9c2e6","h":"89.2%","op":"1"},{"parts":[{"h":"0.22%","c":"#c0503a"},{"h":"0.61%","c":"#2f7d6d"},{"h":"7.18%","c":"#5b4aa8"},{"h":"82.00%","c":"#e6e2f3"}],"bd":"0","h":"90.0%","op":"0.75"},{"parts":[{"h":"0.21%","c":"#c0503a"},{"h":"0.59%","c":"#2f7d6d"},{"h":"6.70%","c":"#5b4aa8"},{"h":"80.99%","c":"#e6e2f3"}],"bd":"0","h":"88.5%","op":"1"}],"labels":["Oct 11","Oct 18","Oct 25","Nov 1","Nov 8","Nov 15","Nov 22","Nov 29","Dec 6"],"stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"11","l":"flu ER visits / day","c":"#5b4aa8"},{"v":"8%","l":"of ER visits respiratory","c":"#2b2550"}],"legend":[{"n":"Flu","c":"#5b4aa8"},{"n":"COVID","c":"#2f7d6d"},{"n":"RSV","c":"#c0503a"},{"n":"Everything else","c":"#e6e2f3"}]}},"ut":{"t1":"A busier","t2":"week ahead.","stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"4,178","l":"beds in use","c":"#2b2550"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"bars":[{"h":"59.6%","c":"#d8d3ee","bd":"0","label":"Oct 11","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"57.3%","c":"#d8d3ee","bd":"0","label":"Oct 18","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"66.7%","c":"#d8d3ee","bd":"0","label":"Oct 25","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"63.0%","c":"#d8d3ee","bd":"0","label":"Nov 1","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"69.4%","c":"#d8d3ee","bd":"0","label":"Nov 8","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"#d8d3ee","bd":"0","label":"Nov 15","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"70.2%","c":"transparent","bd":"1.5px dashed #c9c2e6","label":"Nov 22","fw":500,"fc":"#8a85a3","tag":"","tagD":"none","tagC":"#a89ddc"},{"h":"73.0%","c":"#a89ddc","bd":"0","label":"Nov 29","fw":500,"fc":"#8a85a3","tag":"Forecast","tagD":"block","tagC":"#a89ddc"},{"h":"68.0%","c":"#5b4aa8","bd":"0","label":"Dec 6","fw":700,"fc":"#2b2550","tag":"Forecast","tagD":"block","tagC":"#5b4aa8"}],"typ":"40.1%","typLabel":"Typical for Dec 6–12: 3,784 beds in use","vsLast":"−1% vs. latest reported week"}},"resp":{"t1":"Flu is pushing","t2":"load up.","bars":[{"parts":[{"h":"0.00%","c":"#c0503a"},{"h":"4.66%","c":"#2f7d6d"},{"h":"15.04%","c":"#5b4aa8"}],"bd":"0","h":"19.7%","op":"0.75"},{"parts":[{"h":"0.72%","c":"#c0503a"},{"h":"6.09%","c":"#2f7d6d"},{"h":"15.04%","c":"#5b4aa8"}],"bd":"0","h":"21.8%","op":"0.75"},{"parts":[{"h":"0.36%","c":"#c0503a"},{"h":"9.31%","c":"#2f7d6d"},{"h":"18.98%","c":"#5b4aa8"}],"bd":"0","h":"28.7%","op":"0.75"},{"parts":[{"h":"0.72%","c":"#c0503a"},{"h":"7.16%","c":"#2f7d6d"},{"h":"29.73%","c":"#5b4aa8"}],"bd":"0","h":"37.6%","op":"0.75"},{"parts":[{"h":"0.00%","c":"#c0503a"},{"h":"8.24%","c":"#2f7d6d"},{"h":"41.91%","c":"#5b4aa8"}],"bd":"0","h":"50.1%","op":"0.75"},{"parts":[{"h":"0.00%","c":"#c0503a"},{"h":"10.03%","c":"#2f7d6d"},{"h":"47.64%","c":"#5b4aa8"}],"bd":"0","h":"57.7%","op":"0.75"},{"parts":[],"bd":"1.5px dashed #c9c2e6","h":"57.7%","op":"1"},{"parts":[{"h":"2.01%","c":"#c0503a"},{"h":"9.17%","c":"#2f7d6d"},{"h":"81.42%","c":"#5b4aa8"}],"bd":"0","h":"92.6%","op":"0.75"},{"parts":[{"h":"2.72%","c":"#c0503a"},{"h":"9.10%","c":"#2f7d6d"},{"h":"77.19%","c":"#5b4aa8"}],"bd":"0","h":"89.0%","op":"1"}],"labels":["Oct 11","Oct 18","Oct 25","Nov 1","Nov 8","Nov 15","Nov 22","Nov 29","Dec 6"],"stats":[{"v":"216","l":"flu admissions","c":"#5b4aa8"},{"v":"3.6×","l":"typical for flu","c":"#c0503a"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"legend":[{"n":"Flu","c":"#5b4aa8"},{"n":"COVID","c":"#2f7d6d"},{"n":"RSV","c":"#c0503a"}],"note":"Utah hospital admissions per week for flu, COVID and RSV: 161 in the latest reported week → about 248 forecast for Dec 6–12."}};
+  static V5 = {"acc2":[{"name":"Utah flu admissions","miss":"±18/wk","ly":"66%","lyW":"66%","lw":"18%","lwW":"18%","lyMiss":"±54","lwMiss":"±22"},{"name":"Utah COVID admissions","miss":"±7/wk","ly":"79%","lyW":"79%","lw":"8%","lwW":"8%","lyMiss":"±34","lwMiss":"±8"},{"name":"Utah beds in use","miss":"±131 beds","ly":"44%","lyW":"44%","lw":"7%","lwW":"7%","lyMiss":"±233","lwMiss":"±141"},{"name":"Intermountain ER visits","miss":"±51 visits/wk","ly":"26%","lyW":"26%","lw":"6%","lwW":"6%","lyMiss":"±69","lwMiss":"±55"},{"name":"Intermountain COVID admissions","miss":"±4/wk","ly":"73%","lyW":"73%","lw":"10%","lwW":"10%","lyMiss":"±13","lwMiss":"±4"},{"name":"Primary Children's ER visits","miss":"±57 visits/wk","ly":"57%","lyW":"57%","lw":"1%","lwW":"2%","lyMiss":"±134","lwMiss":"±57"}],"example":"Example: for Intermountain's weekly ER visits, “same week last year” missed by 69 visits on average, “same as last week” by 55, and our forecast by 51."};
+  static V6 = {"signals":[{"id":"er","name":"ER visits · Salt Lake County","role":"Drives flu forecast","drives":true,"headline":"Flu is 4.7% of ER visits, 3.1× usual for late November","short":"Flu ER share +209% vs. typical","pctv":209,"unit":"% of ER visits for flu (7-day average)","series":[0.09,0.03,0.07,0.11,0.08,0.09,0.07,0.08,0.2,0.46,0.42,0.52,0.93,1.24,1.29,1.83,2.19,3.35,3.68,4.67],"ly":[0.07,0.13,0.05,0.1,0.04,0.1,0.08,0.04,0.12,0.15,0.11,0.12,0.19,0.16,0.15,0.12,0.59,0.9,1.23,2.04],"readings":[["Flu","4.7%","+209% vs. typical"],["COVID","0.7%","-43% vs. typical"],["RSV","0.06%","-55% vs. typical"]],"why":"ER visits for flu turn into admissions within days. Adding this surveillance group cut the statewide COVID forecast error by 33% in testing.","depts":["Emergency","Inpatient medicine","Pediatrics"],"actions":["Open the respiratory fast-track for the coming week","Confirm flu swab and antiviral stock"],"source":"Utah DHHS syndromic surveillance · through 2026-11-28","lv":4,"effects":[{"t":"COVID admissions","v":"−10","c":"#c0503a","w":"9%"}],"effNote":"COVID in ER visits and wastewater is lower than in a typical year, which takes about 10 admissions off next week's COVID forecast. ER visits and wastewater share this one number (the model treats them as one group). Not used for flu.","hasEff":true},{"id":"season","name":"Hospital reports","role":"Drives flu forecast","drives":true,"lv":4,"headline":"Utah flu admissions 133 last reported week, about 4× a typical late November","short":"Flu already running high","pctv":150,"unit":"Utah flu admissions per week: this season vs. last","series":[3.0,2.0,1.0,6.0,3.0,4.0,7.0,11.0,19.0,19.0,18.0,24.0,30.0,42.0,42.0,53.0,83.0,117.0,133.0,null],"ly":[3.0,4.0,1.0,8.0,3.0,3.0,4.0,2.0,4.0,1.0,2.0,2.0,1.0,2.0,1.0,1.0,2.0,11.0,15.0,32.0,47.0,64.0,130.0,234.0],"readings":[["Last reported week","133","admissions, week ending Nov 21"],["Typical next week","59","average of the past 3 years"]],"why":"The model learns how each week of the year usually moves from the past seasons. Adding seasonal history cut the flu forecast error 7% in testing.","depts":["Inpatient medicine","Emergency"],"actions":["Plan December staffing for a flu peak"],"source":"CDC NHSN, Utah, 2020–2026","effects":[{"t":"Flu admissions","v":"+118","c":"#5b4aa8","w":"100%"},{"t":"COVID admissions","v":"−25","c":"#c0503a","w":"21%"}],"effNote":"Where this season already is, compared with the same week in a typical year. The seasonal climb itself adds about nothing here: every year has it.","hasEff":true},{"id":"search","name":"Searches near you","role":"Drives flu + COVID forecast","drives":true,"headline":"\"Tamiflu\" searches rising 4 weeks straight; \"urgent care\" +25% vs. typical","short":"\"Tamiflu\" climbing; \"urgent care\" up","pctv":65,"unit":"Google searches for \"tamiflu\", Salt Lake City metro (index)","series":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,2.0,2.0,3.0,3.0,4.0],"ly":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"readings":[["\"tamiflu\"","+60%","vs. prior 4 weeks"],["\"urgent care\"","+22%","vs. prior 4 weeks"],["\"instacare\"","+20%","vs. prior 4 weeks"],["\"fever\"","+8%","vs. prior 4 weeks"],["\"covid test\"","+33%","vs. prior 4 weeks"]],"why":"People search for antivirals and urgent care once they are sick and treated. Adding searches cut the statewide flu forecast error 15% and COVID 18% in testing; symptom searches did not help.","depts":["Emergency","Urgent care"],"actions":["Staff InstaCare and ED triage for a heavier week"],"source":"Google Trends, Salt Lake City DMA · week of 2026-11-28","lv":3,"effects":[{"t":"Flu admissions","v":"+70","c":"#5b4aa8","w":"59%"},{"t":"COVID admissions","v":"−1","c":"#c0503a","w":"1%"}],"effNote":"Searches for \"tamiflu\", \"urgent care\" and similar terms are higher than in a typical early December, which adds about 70 flu admissions to next week's forecast.","hasEff":true},{"id":"ww","name":"Wastewater","role":"Drives COVID forecast","drives":true,"headline":"COVID +111% vs. typical; flu A near typical","short":"COVID +111% vs. typical","pctv":111,"unit":"COVID viral activity level, Utah (CDC WVAL)","series":[1.67,1.36,1.9,3.35,3.07,2.91,3.38,4.54,7.15,6.82,7.54,6.97,7.27,7.58,8.86,9.47,10.23,15.29,16.71,null],"ly":[7.17,7.3,10.32,13.63,15.86,18.68,16.34,20.38,15.37,13.58,9.64,6.65,5.23,4.42,3.23,4.27,3.09,5.08,4.24,3.39],"readings":[["COVID","16.7","+111% vs. typical"],["Influenza A","3.8","+7% vs. typical"],["RSV","1.0","-43% vs. typical"]],"why":"Sewage shows infection before people seek care. Wastewater is part of the surveillance group that improved the COVID forecast; on its own it is a weak predictor.","depts":["Inpatient medicine"],"actions":["Plan isolation rooms if COVID keeps rising"],"source":"CDC NWSS, Utah sewersheds · week of 2026-11-21","lv":3,"effects":[{"t":"COVID admissions","v":"−10","c":"#c0503a","w":"9%"}],"effNote":"COVID in ER visits and wastewater is lower than in a typical year, which takes about 10 admissions off next week's COVID forecast. ER visits and wastewater share this one number (the model treats them as one group). Not used for flu.","hasEff":true},{"id":"weather","name":"Weather + air","role":"Context","drives":false,"headline":"Lows 29–37°F, about 0.2 in of snow; AQI peaks at 63","short":"Lows near 29°F, clean air","pctv":0,"unit":"Overnight low next 7 days (°F)","series":[37,32,30,30,29,30,33],"ly":[],"readings":[["Coldest night","29°F","next 7 days"],["Snow","0.2 in","Salt Lake City, next 7 days"],["Worst AQI","63","no inversion in forecast"]],"why":"Weather moves same-day ER arrivals (ice, heat) but did not improve weekly hospital-load forecasts in Utah. Shown for context; watch for winter inversions.","depts":["Emergency","Orthopedics"],"actions":[],"source":"Open-Meteo forecast for Salt Lake City · issued Dec 3","lv":1,"effects":[],"effNote":"Not used: weather didn't improve weekly forecasts in testing.","hasEff":false},{"id":"injury","name":"Crashes + ski snow","role":"Context","drives":false,"headline":"Wasatch snow depth 14 in (+44% vs. typical); injury crashes near normal","short":"Snowpack +44% vs. typical","pctv":14,"unit":"Snow depth, Wasatch SNOTEL average (in)","series":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.88,0.02,0.0,1.65,1.84,11.69,14.47],"ly":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.27,0.47,0.49,0.0,0.41,0.29,0.25,1.94,1.98],"readings":[["Injury crashes, Salt Lake/Utah/Davis","317","week ending Nov 21"],["Snow depth","14 in","+44% vs. typical"]],"why":"An early snowpack means an earlier ski-injury season for trauma and orthopedics. Crashes and snow did not improve weekly load forecasts; shown for context.","depts":["Emergency","Orthopedics","Trauma"],"actions":["Check orthopedic on-call coverage for weekends"],"source":"UDOT crash data; NRCS SNOTEL","lv":1,"effects":[{"t":"COVID admissions","v":"−2","c":"#c0503a","w":"1%"}],"effNote":"In the COVID model, with almost no effect. Shown mainly for context.","hasEff":true},{"id":"rising","name":"Rising searches","role":"Context","drives":false,"headline":"New this season: \"instacare near me\", \"urgent care near me\", \"flu vaccine side effects\"","short":"6 breakout searches in Salt Lake","pctv":0,"unit":"","series":[],"ly":[],"readings":[["\"instacare near me\"","Breakout","Sep–Dec 2026"],["\"urgent care near me\"","Breakout","Sep–Dec 2026"],["\"flu vaccine side effects\"","Breakout","Sep–Dec 2026"],["\"stomach flu symptoms 2026\"","Breakout","Sep–Dec 2026"],["\"pneumonia symptoms\"","Breakout","Sep–Dec 2026"],["\"walmart flu shot\"","Breakout","Sep–Dec 2026"]],"why":"Searches that jumped from near zero in the Salt Lake City metro over the past 3 months. Shown for context.","depts":[],"actions":[],"source":"Google Trends related queries, Salt Lake City DMA","lv":1,"effects":[],"effNote":"Not used: shown so you can see what people near you are searching.","hasEff":false}],"drivers":{"flu":{"label":"Flu admissions","from":"31","to":"216","sentence":"Next week's Utah flu admissions: about 216, vs. 31 in a typical year (+184). The rows split that difference.","rows":[{"name":"Recent level","eff":"+118","c":"#5b4aa8","w":"50.0%","left":"50%","why":"where this season already is vs. a typical year"},{"name":"Searches","eff":"+70","c":"#5b4aa8","w":"29.5%","left":"50%","why":"\"tamiflu\", \"urgent care\", \"instacare\" searches vs. a typical early December"},{"name":"Seasonal pattern","eff":"−4","c":"#c0503a","w":"1.7%","left":"48.3%","why":"every year has this climb, so it adds little vs. a typical year"},{"name":"Holidays","eff":"+0","c":"#5b4aa8","w":"0.0%","left":"50%","why":"holiday weeks fall the same way every year"}]},"covid":{"label":"COVID admissions","from":"64","to":"25","sentence":"Next week's Utah COVID admissions: about 25, vs. 64 in a typical year (−38). The rows split that difference.","rows":[{"name":"Recent level","eff":"−25","c":"#c0503a","w":"50.0%","left":"0.0%","why":"where this season already is vs. a typical year"},{"name":"ER visits + wastewater","eff":"−10","c":"#c0503a","w":"20.1%","left":"29.9%","why":"COVID share of ER visits and sewage virus levels"},{"name":"Crashes + snow","eff":"−2","c":"#c0503a","w":"3.3%","left":"46.7%","why":"injury crashes and Wasatch snow"},{"name":"Searches","eff":"−1","c":"#c0503a","w":"2.2%","left":"47.8%","why":"\"tamiflu\", \"urgent care\", \"instacare\" searches vs. a typical early December"},{"name":"Holidays","eff":"+0","c":"#5b4aa8","w":"0.0%","left":"50%","why":"holiday weeks fall the same way every year"}]},"beds":{"label":"Beds in use","from":"3,768","to":"4,178","sentence":"Next week's Utah beds in use: about 4,178, vs. 3,768 in a typical year (+410). The rows split that difference.","rows":[{"name":"Recent level","eff":"+394","c":"#5b4aa8","w":"50.0%","left":"50%","why":"where this season already is vs. a typical year"},{"name":"Seasonal pattern","eff":"+16","c":"#5b4aa8","w":"2.1%","left":"50%","why":"every year has this climb, so it adds little vs. a typical year"},{"name":"Holidays","eff":"+0","c":"#5b4aa8","w":"0.0%","left":"50%","why":"holiday weeks fall the same way every year"}]}}};
+  static V8 = {"heroes":{"imc":{"t1":"A busier","t2":"week ahead.","stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"279","l":"ER visits / day","c":"#2b2550"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"bars":[{"h":"82.3%","typ":"44.0%","typD":"block","c":"#d8d3ee","label":"Oct 25","fw":500,"fc":"#8a85a3"},{"h":"78.8%","typ":"52.6%","typD":"block","c":"#d8d3ee","label":"Nov 1","fw":500,"fc":"#8a85a3"},{"h":"84.9%","typ":"52.6%","typD":"block","c":"#d8d3ee","label":"Nov 8","fw":500,"fc":"#8a85a3"},{"h":"85.7%","typ":"50.0%","typD":"block","c":"#d8d3ee","label":"Nov 15","fw":500,"fc":"#8a85a3"},{"h":"87.1%","typ":"55.4%","typD":"block","c":"#d8d3ee","label":"Nov 22","fw":500,"fc":"#8a85a3"},{"h":"88.4%","typ":"60.8%","typD":"block","c":"#d8d3ee","label":"Nov 29","fw":500,"fc":"#8a85a3"},{"h":"83.6%","typ":"56.7%","typD":"block","c":"#5b4aa8","label":"Dec 6","fw":700,"fc":"#2b2550"}],"title":"ER visits per day, Intermountain (weekly average)"},"pch":{"t1":"A busier","t2":"week ahead.","stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"143","l":"ER visits / day","c":"#2b2550"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"bars":[{"h":"82.3%","typ":"44.0%","typD":"block","c":"#d8d3ee","label":"Oct 25","fw":500,"fc":"#8a85a3"},{"h":"78.8%","typ":"52.6%","typD":"block","c":"#d8d3ee","label":"Nov 1","fw":500,"fc":"#8a85a3"},{"h":"84.9%","typ":"52.6%","typD":"block","c":"#d8d3ee","label":"Nov 8","fw":500,"fc":"#8a85a3"},{"h":"85.7%","typ":"50.0%","typD":"block","c":"#d8d3ee","label":"Nov 15","fw":500,"fc":"#8a85a3"},{"h":"87.1%","typ":"55.4%","typD":"block","c":"#d8d3ee","label":"Nov 22","fw":500,"fc":"#8a85a3"},{"h":"88.4%","typ":"60.8%","typD":"block","c":"#d8d3ee","label":"Nov 29","fw":500,"fc":"#8a85a3"},{"h":"83.6%","typ":"56.7%","typD":"block","c":"#5b4aa8","label":"Dec 6","fw":700,"fc":"#2b2550"}],"title":"ER visits per day, Primary Children's (weekly average)"},"ut":{"t1":"A busier","t2":"week ahead.","stats":[{"v":"+10%","l":"vs. typical","c":"#5b4aa8"},{"v":"4,178","l":"beds in use","c":"#2b2550"},{"v":"Dec 6–12","l":"forecast week","c":"#2b2550"}],"bars":[{"h":"82.3%","typ":"44.0%","typD":"block","c":"#d8d3ee","label":"Oct 25","fw":500,"fc":"#8a85a3"},{"h":"78.8%","typ":"52.6%","typD":"block","c":"#d8d3ee","label":"Nov 1","fw":500,"fc":"#8a85a3"},{"h":"84.9%","typ":"52.6%","typD":"block","c":"#d8d3ee","label":"Nov 8","fw":500,"fc":"#8a85a3"},{"h":"85.7%","typ":"50.0%","typD":"block","c":"#d8d3ee","label":"Nov 15","fw":500,"fc":"#8a85a3"},{"h":"87.1%","typ":"55.4%","typD":"block","c":"#d8d3ee","label":"Nov 22","fw":500,"fc":"#8a85a3"},{"h":"88.4%","typ":"60.8%","typD":"block","c":"#d8d3ee","label":"Nov 29","fw":500,"fc":"#8a85a3"},{"h":"83.6%","typ":"56.7%","typD":"block","c":"#5b4aa8","label":"Dec 6","fw":700,"fc":"#2b2550"}],"title":"Beds in use, all Utah hospitals (weekly average)"}},"places":{"imc":"Murray, UT","pch":"Salt Lake City, UT","ut":"CDC NHSN weekly reports"},"outcome":{"flu":{"title":"Utah flu admissions per week, with our forecast","line":"M0.0 149.2 L17.0 149.4 L34.1 149.7 L51.1 148.3 L68.2 149.2 L85.2 148.9 L102.3 148.0 L119.3 146.9 L136.4 144.7 L153.4 144.7 L170.5 145.0 L187.5 143.3 L204.6 141.6 L221.6 138.3 L238.7 138.3 L255.7 135.2 L272.8 126.8 L289.8 117.3 L306.9 112.9","dash":"M306.9 112.9 L341.0 86.5 L358.0 89.8","whisk":"M358.0 130.1 L358.0 31.6 M341.0 125.3 L341.0 11.1","dotX":"358.0","dotY":"89.8","from":"Jul 12","to":"Dec 6–12","fc":"Forecast for Dec 6–12: 216 (likely 71–424)"},"covid":{"title":"Utah COVID admissions per week, with our forecast","line":"M0.0 117.4 L17.0 138.1 L34.1 135.2 L51.1 141.1 L68.2 138.1 L85.2 114.4 L102.3 123.3 L119.3 126.3 L136.4 111.4 L153.4 78.8 L170.5 84.7 L187.5 81.7 L204.6 102.5 L221.6 111.4 L238.7 99.5 L255.7 72.8 L272.8 90.6 L289.8 81.7 L306.9 66.9","dash":"M306.9 66.9 L341.0 74.0 L358.0 74.6","whisk":"M358.0 126.3 L358.0 11.1 M341.0 109.0 L341.0 31.0","dotX":"358.0","dotY":"74.6","from":"Jul 12","to":"Dec 6–12","fc":"Forecast for Dec 6–12: 25 (likely 8–47)"}},"eff":{"season":{"rows":[{"t":"Flu admissions next week","v":"+118"},{"t":"COVID admissions next week","v":"−25"}],"out":"flu","note":"Flu is already running at about 4× a typical late November, and the model carries that forward: it adds about 118 flu admissions to next week's forecast compared with a typical year. COVID is running low, which takes about 25 off."},"search":{"rows":[{"t":"Flu admissions next week","v":"+70"},{"t":"COVID admissions next week","v":"−1"}],"out":"flu","note":"Searches for \"tamiflu\", \"urgent care\" and \"instacare\" are higher than in a typical early December. That adds about 70 flu admissions to next week's forecast. Searches barely move the COVID forecast."},"er":{"rows":[{"t":"COVID admissions next week","v":"−10"}],"out":"covid","note":"COVID's share of ER visits is 43% below a typical year, which lowers the COVID forecast. Together with wastewater (the model treats them as one group) this takes about 10 admissions off next week's COVID forecast. The flu ER numbers are shown for context; the flu model doesn't use them."},"ww":{"rows":[{"t":"COVID admissions next week","v":"−10"}],"out":"covid","note":"COVID in wastewater is about 2× a typical year, yet it lowers the forecast: in past seasons, high wastewater readings came when admissions were near their peak and about to level off. Together with ER visits this takes about 10 admissions off next week's COVID forecast. This is learned from only a few COVID waves, so treat it with caution."},"injury":{"rows":[{"t":"COVID admissions next week","v":"−2"}],"out":"covid","note":"In the COVID model with almost no effect (about 2 admissions). Shown mainly for context."}},"acc":[{"name":"Utah flu admissions","ly":{"v":"below 0%","w":"0%","c":"#b6aee0","fw":600},"me":{"v":"60%","w":"60%","c":"#5b4aa8","fw":800}},{"name":"Utah COVID admissions","ly":{"v":"below 0%","w":"0%","c":"#b6aee0","fw":600},"me":{"v":"66%","w":"66%","c":"#5b4aa8","fw":800}},{"name":"Utah beds in use","ly":{"v":"94%","w":"94%","c":"#b6aee0","fw":600},"me":{"v":"97%","w":"97%","c":"#5b4aa8","fw":800}},{"name":"Intermountain ER visits","ly":{"v":"96%","w":"96%","c":"#b6aee0","fw":600},"me":{"v":"97%","w":"97%","c":"#5b4aa8","fw":800}},{"name":"Intermountain COVID admissions","ly":{"v":"below 0%","w":"0%","c":"#b6aee0","fw":600},"me":{"v":"70%","w":"70%","c":"#5b4aa8","fw":800}},{"name":"Primary Children's ER visits","ly":{"v":"85%","w":"85%","c":"#b6aee0","fw":600},"me":{"v":"93%","w":"93%","c":"#5b4aa8","fw":800}}],"typ":{"flu":31,"covid":64},"fcChart":{"season":{"line":"M0.0 148.2 L17.0 148.8 L34.1 149.4 L51.1 146.4 L68.2 148.2 L85.2 147.6 L102.3 145.8 L119.3 143.4 L136.4 138.6 L153.4 138.6 L170.5 139.2 L187.5 135.6 L204.6 132.0 L221.6 124.8 L238.7 124.8 L255.7 118.2 L272.8 100.2 L289.8 79.8 L306.9 70.2 L323.9 41.9","ly":"M0.0 148.2 L17.0 147.6 L34.1 149.4 L51.1 145.2 L68.2 148.2 L85.2 148.2 L102.3 147.6 L119.3 148.8 L136.4 147.6 L153.4 149.4 L170.5 148.8 L187.5 148.8 L204.6 149.4 L221.6 148.8 L238.7 149.4 L255.7 149.4 L272.8 148.8 L289.8 143.4 L306.9 141.0 L323.9 130.8 L341.0 121.8 L358.0 111.6","dash":"M323.9 41.9 L341.0 13.6 L358.0 20.7","dotX":"358.0","dotY":"20.7","from":"Jul 12","to":"Dec 6–12","fc":"Our forecast for Dec 6–12: 216 flu admissions","label":"Our forecast"}}};
+  static V9 = {"err":[{"name":"Utah COVID admissions","me":"34%","ly":"181%","meW":"18.6%","lyW":"100.0%","x":"5.4× lower"},{"name":"Utah flu admissions","me":"40%","ly":"91%","meW":"43.9%","lyW":"100.0%","x":"2.3× lower"},{"name":"Intermountain COVID admissions","me":"30%","ly":"113%","meW":"26.7%","lyW":"100.0%","x":"3.7× lower"},{"name":"Primary Children's ER visits","me":"6.6%","ly":"15%","meW":"42.6%","lyW":"100.0%","x":"2.3× lower"},{"name":"Utah beds in use","me":"3.3%","ly":"5.8%","meW":"56.6%","lyW":"100.0%","x":"1.8× lower"},{"name":"Intermountain ER visits","me":"3.0%","ly":"4.1%","meW":"74.0%","lyW":"100.0%","x":"1.4× lower"}],"rp":{"imc":{"ed":{"actual":"M0.0 80.2 L13.8 144.3 L27.5 111.7 L41.3 91.9 L55.1 128.4 L68.8 107.8 L82.6 74.4 L96.4 117.1 L110.2 56.5 L123.9 42.9 L137.7 46.8 L151.5 42.5 L165.2 13.3 L179.0 28.9 L192.8 41.7 L206.5 71.3 L220.3 95.0 L234.1 89.5 L247.8 64.6 L261.6 91.5 L275.4 62.3 L289.2 66.2 L302.9 96.5 L316.7 102.7 L330.5 70.9 L344.2 77.5 L358.0 91.5","pred":"M0.0 87.8 L13.8 91.5 L27.5 121.2 L41.3 113.5 L55.1 107.3 L68.8 118.7 L82.6 110.4 L96.4 96.2 L110.2 110.1 L123.9 81.5 L137.7 72.5 L151.5 63.2 L165.2 59.5 L179.0 44.5 L192.8 47.3 L206.5 51.8 L220.3 70.8 L234.1 88.8 L247.8 92.8 L261.6 82.5 L275.4 92.1 L289.2 77.5 L302.9 78.9 L316.7 91.0 L330.5 98.8 L344.2 87.5 L358.0 87.3","ly":"M0.0 133.8 L13.8 129.2 L27.5 138.5 L41.3 146.7 L55.1 136.6 L68.8 91.1 L82.6 81.7 L96.4 99.2 L110.2 63.9 L123.9 39.0 L137.7 88.0 L151.5 57.3 L165.2 54.5 L179.0 67.0 L192.8 86.0 L206.5 122.2 L220.3 121.0 L234.1 124.9 L247.8 121.4 L261.6 113.2 L275.4 120.2 L289.2 114.0 L302.9 128.8 L316.7 101.2 L330.5 88.4 L344.2 118.7 L358.0 133.1","me":"3.3%","lyE":"4.6%","sentence":"Our forecast's average error: 3.3%. Planning from last year's numbers: 4.6%.","unit":"ER visits per week","from":"Oct 1","to":"Mar 31","lo":"1,520","hi":"1,863"},"beds":{"actual":"M0.0 100.2 L13.8 56.2 L27.5 146.7 L41.3 26.1 L55.1 37.3 L68.8 35.4 L82.6 33.3 L96.4 37.4 L110.2 31.6 L123.9 13.3 L137.7 31.6 L151.5 40.9 L165.2 56.7 L179.0 39.2 L192.8 19.6 L206.5 24.0 L220.3 14.6 L234.1 16.5 L247.8 25.7 L261.6 29.0 L275.4 38.1 L289.2 18.0 L302.9 22.0 L316.7 20.9 L330.5 19.2 L344.2 26.7 L358.0 25.1","pred":"M0.0 74.7 L13.8 95.9 L27.5 58.0 L41.3 123.2 L55.1 97.4 L68.8 40.1 L82.6 37.4 L96.4 35.8 L110.2 37.9 L123.9 35.0 L137.7 21.9 L151.5 29.6 L165.2 39.3 L179.0 52.4 L192.8 44.6 L206.5 28.2 L220.3 26.2 L234.1 20.5 L247.8 19.7 L261.6 26.0 L275.4 30.2 L289.2 37.1 L302.9 26.1 L316.7 24.3 L330.5 23.9 L344.2 22.6 L358.0 27.2","ly":"M0.0 47.9 L13.8 28.6 L27.5 56.0 L41.3 63.0 L55.1 46.2 L68.8 36.4 L82.6 39.9 L96.4 45.5 L110.2 43.3 L123.9 25.4 L137.7 23.5 L151.5 30.3 L165.2 52.9 L179.0 24.6 L192.8 27.9 L206.5 28.0 L220.3 16.1 L234.1 22.0 L247.8 24.0 L261.6 29.4 L275.4 25.4 L289.2 24.8 L302.9 27.0 L316.7 33.1 L330.5 21.3 L344.2 32.2 L358.0 37.0","me":"6.3%","lyE":"4.6%","sentence":"Our forecast's average error: 6.3%. Planning from last year's numbers: 4.6%.","unit":"Inpatient beds in use (weekly average)","from":"Oct 1","to":"Mar 31","lo":"285","hi":"489"}},"pch":{"ed":{"actual":"M0.0 131.3 L13.8 146.7 L27.5 137.7 L41.3 122.1 L55.1 145.2 L68.8 130.3 L82.6 111.7 L96.4 113.9 L110.2 113.1 L123.9 94.3 L137.7 79.4 L151.5 60.3 L165.2 47.8 L179.0 58.3 L192.8 120.3 L206.5 116.6 L220.3 109.9 L234.1 100.5 L247.8 96.3 L261.6 86.3 L275.4 47.8 L289.2 46.9 L302.9 42.6 L316.7 49.1 L330.5 21.5 L344.2 50.3 L358.0 69.7","pred":"M0.0 118.2 L13.8 129.8 L27.5 141.2 L41.3 137.1 L55.1 125.8 L68.8 140.8 L82.6 130.9 L96.4 117.7 L110.2 116.3 L123.9 114.4 L137.7 100.9 L151.5 88.3 L165.2 71.3 L179.0 59.0 L192.8 64.2 L206.5 112.1 L220.3 114.4 L234.1 112.7 L247.8 104.9 L261.6 100.5 L275.4 92.0 L289.2 62.3 L302.9 57.6 L316.7 51.5 L330.5 55.9 L344.2 35.0 L358.0 55.1","ly":"M0.0 95.8 L13.8 126.8 L27.5 103.5 L41.3 130.0 L55.1 88.1 L68.8 39.4 L82.6 37.7 L96.4 20.0 L110.2 13.3 L123.9 35.4 L137.7 83.8 L151.5 77.6 L165.2 82.6 L179.0 120.3 L192.8 144.4 L206.5 136.5 L220.3 144.4 L234.1 134.0 L247.8 109.4 L261.6 104.7 L275.4 109.2 L289.2 106.9 L302.9 113.9 L316.7 96.3 L330.5 103.0 L344.2 115.9 L358.0 130.5","me":"7.0%","lyE":"20%","sentence":"Our forecast's average error: 7.0%. Planning from last year's numbers: 20%.","unit":"ER visits per week","from":"Oct 1","to":"Mar 31","lo":"708","hi":"1,245"},"beds":{"actual":"M0.0 144.3 L13.8 97.0 L27.5 138.6 L41.3 88.2 L55.1 94.4 L68.8 83.0 L82.6 81.2 L96.4 90.8 L110.2 78.1 L123.9 59.3 L137.7 62.2 L151.5 60.9 L165.2 79.3 L179.0 53.0 L192.8 44.3 L206.5 63.2 L220.3 62.7 L234.1 71.0 L247.8 57.6 L261.6 53.8 L275.4 45.8 L289.2 27.1 L302.9 32.2 L316.7 27.4 L330.5 18.7 L344.2 13.3 L358.0 34.4","pred":"M0.0 146.7 L13.8 143.6 L27.5 95.8 L41.3 138.1 L55.1 87.8 L68.8 94.2 L82.6 83.2 L96.4 81.5 L110.2 91.1 L123.9 78.5 L137.7 59.9 L151.5 63.0 L165.2 61.9 L179.0 80.1 L192.8 53.8 L206.5 45.3 L220.3 64.3 L234.1 63.7 L247.8 71.8 L261.6 58.5 L275.4 54.8 L289.2 47.0 L302.9 28.5 L316.7 33.8 L330.5 29.1 L344.2 20.5 L358.0 15.2","ly":"M0.0 85.4 L13.8 82.5 L27.5 77.2 L41.3 84.8 L55.1 74.8 L68.8 53.7 L82.6 53.6 L96.4 61.2 L110.2 47.6 L123.9 56.1 L137.7 56.3 L151.5 74.8 L165.2 94.1 L179.0 74.4 L192.8 86.5 L206.5 81.5 L220.3 82.7 L234.1 84.4 L247.8 71.6 L261.6 63.5 L275.4 62.9 L289.2 59.1 L302.9 61.4 L316.7 54.2 L330.5 58.8 L344.2 79.2 L358.0 85.6","me":"6.9%","lyE":"13%","sentence":"Our forecast's average error: 6.9%. Planning from last year's numbers: 13%.","unit":"Inpatient beds in use (weekly average)","from":"Oct 1","to":"Mar 31","lo":"162","hi":"337"}}}};
+  static SIGNALS = [
+    { id: 'search', name: 'Search trends', headline: '“flu symptoms” searches up 210% this week', short: 'Flu symptom searches up 210%',
+      pct: { 3: 6, 7: 5, 14: 4 }, lagA: 2, lagB: 4, lag: '2–4 days', when: 'Dec 5–7',
+      unit: 'Flu‑related search index (100 = 4‑week average)', yoy: 'Last year: peaked at 150',
+      why: 'Symptom searches in Salt Lake County typically lead respiratory ED visits by 2–4 days. This is the sharpest weekly rise in three seasons.',
+      readings: [['“flu symptoms”','+210%','vs. 4‑wk avg'],['“fever won’t go down”','+120%','vs. 4‑wk avg'],['“urgent care near me”','+64%','vs. 4‑wk avg'],['“ER wait time”','+38%','vs. 4‑wk avg'],['“stomach bug”','+9%','vs. 4‑wk avg']],
+      depts: ['Emergency','Urgent care','Pediatrics'], actions: ['Open fast‑track respiratory bay from Saturday','Confirm flu swab and antiviral stock'],
+      source: 'Google Trends, Salt Lake County · updated 3 hrs ago',
+      gen: { base: 100, end: 310, start: 72, pow: 2, nz: 7, lyBase: 100, lyEnd: 150, lyStart: 60 } },
+    { id: 'sewage', name: 'Wastewater', headline: 'Influenza A at 2.8× baseline and rising', short: 'Influenza A 2.8× baseline, RSV rising',
+      pct: { 3: 2, 7: 6, 14: 7 }, lagA: 5, lagB: 10, lag: '5–10 days', when: 'Dec 8–13',
+      unit: 'Influenza A concentration (× seasonal baseline)', yoy: 'Last year: 1.5× at this date',
+      why: 'Viral levels in wastewater rise before people seek care. Influenza A has doubled in 10 days across Salt Lake Valley sewersheds; RSV is also climbing.',
+      readings: [['Influenza A','2.8×','↑ rising'],['RSV','1.7×','↑ rising'],['SARS‑CoV‑2','1.0×','→ flat'],['Norovirus','0.9×','↓ falling']],
+      depts: ['Emergency','Inpatient medicine','ICU'], actions: ['Review med‑surg bed capacity for Dec 9–13','Plan isolation room availability'],
+      source: 'Utah DHHS wastewater surveillance · 6 sewersheds · sampled Dec 1',
+      gen: { base: 1.0, end: 2.8, start: 65, pow: 1.8, nz: 0.08, lyBase: 0.9, lyEnd: 1.5, lyStart: 55 } },
+    { id: 'air', name: 'Air quality', headline: 'Inversion forecast: AQI near 128 by Sunday', short: 'Inversion Dec 5–10, AQI to ~128',
+      pct: { 3: 3, 7: 5, 14: 4 }, lagA: 1, lagB: 6, lag: '1–3 days', when: 'Dec 6–10',
+      unit: 'Air Quality Index (PM2.5)', yoy: 'Last year: AQI averaged 61',
+      why: 'Winter inversions trap particulates in the Salt Lake Valley. Past multi‑day inversions raised asthma, COPD and cardiac ED visits within 1–3 days.',
+      readings: [['AQI today','58','Moderate'],['Forecast AQI, Sunday','128','Unhealthy for sensitive groups'],['PM2.5 today','17 µg/m³','rising'],['Inversion duration','5–6 days','Dec 5–10']],
+      depts: ['Emergency','Pulmonology','Cardiology'], actions: ['Add respiratory therapy coverage Dec 6–10','Message COPD and asthma patients ahead of the inversion'],
+      source: 'Utah DAQ & EPA AirNow · 5 monitors · updated 40 min ago',
+      gen: { base: 32, end: 58, start: 68, pow: 1.5, nz: 7, lyBase: 42, lyEnd: 61, lyStart: 60 } },
+    { id: 'weather', name: 'Weather', headline: 'Cold and stagnant: lows near 18°F, snow Monday', short: 'Lows near 18°F, snow Monday',
+      pct: { 3: 3, 7: 3, 14: 1 }, lagA: 0, lagB: 5, lag: '0–2 days', when: 'Dec 4–8',
+      unit: 'Overnight low (°F)', yoy: 'Last year: lows near 24°F',
+      why: 'Icy sidewalks raise fall and fracture visits within 24 hours. Cold, still air also holds the inversion in place.',
+      readings: [['Low temp, Saturday','18°F','9° below normal'],['Snow, Monday','2–4 in','valley floor'],['Wind','3 mph','stagnant'],['Ice on roads, Sat AM','Likely','advisory possible']],
+      depts: ['Emergency','Orthopedics'], actions: ['Add orthopedic on‑call coverage Saturday and Monday'],
+      source: 'NWS Salt Lake City forecast · updated 1 hr ago',
+      gen: { base: 44, end: 18, start: 0, pow: 1.3, nz: 4, lyBase: 43, lyEnd: 24, lyStart: 0 } },
+    { id: 'school', name: 'School attendance', headline: 'Absenteeism at 8.7%, typical is 5.0%', short: 'Absences 8.7% vs. 5.0% typical',
+      pct: { 3: 2, 7: 2, 14: 1 }, lagA: 3, lagB: 5, lag: '3–5 days', when: 'Dec 6–8',
+      unit: 'Students absent (%)', yoy: 'Last year: 5.8% at this date',
+      why: 'Illness‑related absences among young children come before pediatric visits, then spread to households.',
+      readings: [['Elementary schools','10.6%','typical 5.3%'],['Middle schools','8.1%','typical 4.9%'],['High schools','7.2%','typical 4.7%'],['Schools above 10%','17 of 61','up from 4 last week']],
+      depts: ['Pediatrics','Pediatric ED','Urgent care'], actions: ['Extend pediatric urgent care hours','Check pediatric bed and RSV supply'],
+      source: 'Salt Lake City & Granite school districts · 61 schools · yesterday',
+      gen: { base: 5.0, end: 8.7, start: 74, pow: 1.6, nz: 0.35, lyBase: 5.0, lyEnd: 5.8, lyStart: 70 } },
+  ];
+
+  rng(seed) { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  series(g, seed, ly) {
+    const r = this.rng(seed), b = ly ? g.lyBase : g.base, e = ly ? g.lyEnd : g.end, st = ly ? g.lyStart : g.start, out = [];
+    for (let i = 0; i < 90; i++) {
+      let v = b; if (i > st) v = b + (e - b) * Math.pow((i - st) / (89 - st), g.pow);
+      out.push(i === 89 && !ly ? e : v + (r() - 0.5) * 2 * g.nz);
+    }
+    return out;
+  }
+  getSeries(s, i) {
+    this._cache = this._cache || {};
+    if (!this._cache[s.id]) this._cache[s.id] = { cur: this.series(s.gen, 11 + i * 7, false), ly: this.series(s.gen, 97 + i * 13, true) };
+    return this._cache[s.id];
+  }
+  path(vals, W, H, min, max) { return vals.map((v, i) => (i ? 'L' : 'M') + (i / (vals.length - 1) * W).toFixed(1) + ' ' + (H - (v - min) / (max - min) * H).toFixed(1)).join(' '); }
+  lv(p) { const L = Component.LV; return p <= 1 ? L[0] : p <= 4 ? L[1] : p <= 7 ? L[2] : L[3]; }
+  lvLoad(p) { const L = Component.LV; return p < 5 ? L[0] : p < 10 ? L[1] : p < 16 ? L[2] : L[3]; }
+  meter(l) { return [1, 2, 3, 4].map(k => ({ c: k <= l.n ? l.c : '#e9e6f3' })); }
+  toTop(ref) {
+    let el = ref.current;
+    while (el && el.parentElement) { el = el.parentElement; const o = getComputedStyle(el).overflowY; if (o === 'auto' || o === 'scroll') { el.scrollTop = 0; break; } }
+  }
+  fmt(d, o) { return d.toLocaleDateString('en-US', o); }
+
+  v2path(vals, W, H, mn, mx) {
+    let d = '', pen = false;
+    vals.forEach((v, i) => {
+      if (v === null || v === undefined) { pen = false; return; }
+      const x = (vals.length > 1 ? i / (vals.length - 1) * W : 0).toFixed(1), y = (H - (v - mn) / ((mx - mn) || 1) * H).toFixed(1);
+      d += (pen ? 'L' : 'M') + x + ' ' + y + ' '; pen = true;
+    });
+    return d.trim();
+  }
+  v2fmtDate(s) { const d = new Date(s + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+  v2vals() {
+    const V = Component.V2, st = this.state, LV = Component.LV;
+    const seg = on => ({ bg: on ? '#ffffff' : 'transparent', fg: on ? '#2b2550' : '#8a85a3', shadow: on ? '0 1px 2px rgba(43,37,80,.12), 0 0 0 1px rgba(43,37,80,.05)' : 'none' });
+    const shorts = { imc: 'Intermountain', pch: "Primary Children's", ut: 'All of Utah' };
+    const hosp = V.hospitals.find(h => h.id === st.v2h) || V.hospitals[0];
+    const v2hosps = V.hospitals.map(h => ({ short: shorts[h.id], bg: h.id === st.v2h ? '#2b2550' : '#ffffff', fg: h.id === st.v2h ? '#ffffff' : '#4a4466', bd: h.id === st.v2h ? '#2b2550' : '#e0dcec',
+      pick: () => this.setState({ v2h: h.id }) }));
+    const v2modes = [['live', 'Next week'], ['replay', 'Replay winter 23–24']].map(([k, l]) => ({ label: l, pick: () => this.setState({ v2mode: k }), ...seg(st.v2mode === k) }));
+    const v2illness = V.illness.map(i => ({ ...i, barC: i.hot ? '#5b4aa8' : '#9d94c9', vsColor: i.hot ? '#c0503a' : '#77718f' }));
+    const role = s => ({ roleBg: s.drives ? '#ece9f8' : '#f1f0f4', roleFg: s.drives ? '#4a3a99' : '#77718f' });
+    const sigs = V.signals.map((s, i) => {
+      const l = LV[s.lv - 1], ser = (s.series || []).filter(v => v !== null);
+      const mn = ser.length ? Math.min(...ser) : 0, mx = ser.length ? Math.max(...ser) : 1;
+      return { ...s, i, ...role(s), lvName: s.drives ? l.name : 'Context', lvColor: s.drives ? l.c : '#8a85a3', meter: this.meter(s.drives ? l : { n: 0, c: '#e9e6f3' }),
+        spark: ser.length ? this.v2path(s.series, 64, 30, mn, mx === mn ? mn + 1 : mx) : '',
+        open: () => this.setState({ v2sel: s.id, v2scr: 'det' }, () => this.toTop(this.v2ref)) };
+    }).sort((a, b) => (b.drives - a.drives) || (b.lv - a.lv) || (a.i - b.i));
+    const s = sigs.find(x => x.id === st.v2sel) || sigs[0];
+    const cur = s.series || [], ly = s.ly || [], all = cur.concat(ly).filter(v => v !== null);
+    let mn = all.length ? Math.min(...all) : 0, mx = all.length ? Math.max(...all) : 1; const pad = (mx - mn) * 0.12 || 1; mn -= pad; mx += pad;
+    const done = st.done;
+    const v2sel = { ...s, line: this.v2path(cur, 358, 150, mn, mx), ly: ly.length ? this.v2path(ly, 358, 150, mn, mx) : '',
+      hasChart: cur.length > 0, hasLy: ly.length > 0, hasDepts: (s.depts || []).length > 0, hasActions: (s.actions || []).length > 0,
+      from: s.id === 'weather' ? 'Dec 4' : '20 weeks ago', to: s.id === 'weather' ? 'Dec 10' : 'This week', curLabel: s.id === 'weather' ? 'Forecast' : 'This season',
+      readings: s.readings.map(r => ({ label: r[0], value: r[1], note: r[2] })),
+      actions: (s.actions || []).map((t, k) => { const key = 'v2' + s.id + k, on = !!done[key];
+        return { text: t, check: on ? '✓' : '', box: on ? '#5b4aa8' : 'transparent', fg: on ? '#9a95b0' : '#2b2550', deco: on ? 'line-through' : 'none',
+          toggle: () => this.setState(z => ({ done: { ...z.done, [key]: !z.done[key] } })) }; }) };
+    const R = V.replay[st.v2h];
+    let v2rp = { mape: '', peak: '', peakF: '', unit: '', actual: '', pred: '', from: '', to: '', lo: '', hi: '' };
+    if (R) {
+      const r = R[st.v2m], vals = r.actual.concat(r.pred); let a = Math.min(...vals), b = Math.max(...vals); const p = (b - a) * 0.1; a -= p; b += p;
+      const pk = r.actual.indexOf(Math.max(...r.actual)), f = n => Math.round(n).toLocaleString('en-US');
+      v2rp = { mape: r.mape + '%', peak: f(r.actual[pk]), peakF: f(r.pred[pk]), unit: st.v2m === 'ed' ? 'ER visits per week' : 'Inpatient beds in use (weekly average)',
+        actual: this.v2path(r.actual, 358, 170, a, b), pred: this.v2path(r.pred, 358, 170, a, b),
+        from: this.v2fmtDate(r.weeks[0]), to: this.v2fmtDate(r.weeks[r.weeks.length - 1]), lo: f(a + p), hi: f(b - p) };
+    }
+    const v2metrics = [['ed', 'ER visits'], ['beds', 'Beds in use']].map(([k, l]) => ({ label: l, pick: () => this.setState({ v2m: k }), ...seg(st.v2m === k) }));
+    return { v2ref: this.v2ref, v2hosp: hosp, v2hosps, v2modes, v2illness, v2signals: sigs, v2sel, v2rp, v2metrics,
+      v2isOv: st.v2scr === 'ov', v2isDet: st.v2scr === 'det', v2isLive: st.v2mode === 'live', v2isReplay: st.v2mode === 'replay',
+      v2hasReplay: !!R, v2noReplay: !R, v2week: V.weekLabel, v2asof: V.asof,
+      v2back: () => this.setState({ v2scr: 'ov' }, () => this.toTop(this.v2ref)) };
+  }
+
+  v3vals(px, Vo) {
+    const V = Vo || Component.V2, st = this.state, k = n => px + n, LV = Component.LV;
+    const scr = st[k('scr')] || 'ov', hid = st[k('h')] || 'imc', met = st[k('m')] || 'ed', dt = st[k('t')] || 'flu', selId = st[k('sel')] || 'er';
+    const ref = this['ref' + px] || (this['ref' + px] = React.createRef());
+    const set = o => { const z = {}; Object.keys(o).forEach(n => z[k(n)] = o[n]); return z; };
+    const seg = on => ({ bg: on ? '#ffffff' : 'transparent', fg: on ? '#2b2550' : '#8a85a3', shadow: on ? '0 1px 2px rgba(43,37,80,.12), 0 0 0 1px rgba(43,37,80,.05)' : 'none' });
+    const chip = on => ({ bg: on ? '#2b2550' : '#ffffff', fg: on ? '#ffffff' : '#4a4466', bd: on ? '#2b2550' : '#e0dcec' });
+    const shorts = { imc: 'Intermountain', pch: "Primary Children's", ut: 'All of Utah' };
+    const hosp = V.hospitals.find(h => h.id === hid) || V.hospitals[0];
+    const load = V.loads[hid]; const nb = load.bars.length;
+    const lbars = load.bars.map((b, i) => ({ ...b, short: i >= nb - 2 ? (i === nb - 1 ? 'Next' : 'This') : (i % 2 ? '' : b.label) }));
+    const go = (o, cb) => this.setState(set(o), () => this.toTop(ref));
+    const sigs = V.signals.map((s, i) => {
+      const ser = (s.series || []).filter(v => v !== null), mn = ser.length ? Math.min(...ser) : 0, mx = ser.length ? Math.max(...ser) : 1;
+      const e0 = (s.effects || [])[0];
+      const mag = Math.max(0, ...(s.effects || []).map(e => Math.abs(parseFloat(e.v.replace('−', '-')))));
+      return { ...s, i, mag, noEff: !s.hasEff, spark: ser.length ? this.v2path(s.series, 56, 28, mn, mx === mn ? mn + 1 : mx) : '',
+        pill: e0 ? e0.v : '—', pillC: e0 ? e0.c : '#a39dbd', pillSub: e0 ? e0.t.toLowerCase() : 'context only',
+        open: () => go({ sel: s.id, scr: 'det' }) };
+    }).sort((a, b) => (b.hasEff - a.hasEff) || (b.mag - a.mag) || (a.i - b.i));
+    const s = sigs.find(x => x.id === selId) || sigs[0];
+    const cur = s.series || [], ly = s.ly || [], all = cur.concat(ly).filter(v => v !== null);
+    let mn = all.length ? Math.min(...all) : 0, mx = all.length ? Math.max(...all) : 1; const pad = (mx - mn) * 0.12 || 1; mn -= pad; mx += pad;
+    const done = st.done;
+    const sel = { ...s, line: this.v2path(cur, 358, 150, mn, mx), ly: ly.length ? this.v2path(ly, 358, 150, mn, mx) : '',
+      hasChart: cur.length > 0, hasLy: ly.length > 0, hasActions: (s.actions || []).length > 0,
+      from: s.id === 'weather' ? 'Dec 4' : '20 weeks ago', to: s.id === 'weather' ? 'Dec 10' : 'This week', curLabel: s.id === 'weather' ? 'Forecast' : 'This season',
+      readings: s.readings.map(r => ({ label: r[0], value: r[1], note: r[2] })),
+      actions: (s.actions || []).map((t, j) => { const key = px + s.id + j, on = !!done[key];
+        return { text: t, check: on ? '✓' : '', box: on ? '#5b4aa8' : 'transparent', fg: on ? '#9a95b0' : '#2b2550', deco: on ? 'line-through' : 'none',
+          toggle: () => this.setState(z => ({ done: { ...z.done, [key]: !z.done[key] } })) }; }) };
+    const rk = hid === 'pch' ? 'pch' : 'imc', R = V.replay[rk][met];
+    const vals = R.actual.concat(R.pred); let a = Math.min(...vals), b = Math.max(...vals); const p = (b - a) * 0.1; a -= p; b += p;
+    const pk = R.actual.indexOf(Math.max(...R.actual)), f = n => Math.round(n).toLocaleString('en-US');
+    const rp = { who: rk === 'pch' ? "Primary Children's" : 'Intermountain Medical Center', mape: R.mape + '%', peak: f(R.actual[pk]), peakF: f(R.pred[pk]),
+      unit: met === 'ed' ? 'ER visits per week' : 'Inpatient beds in use (weekly average)', actual: this.v2path(R.actual, 358, 160, a, b), pred: this.v2path(R.pred, 358, 160, a, b),
+      from: this.v2fmtDate(R.weeks[0]), to: this.v2fmtDate(R.weeks[R.weeks.length - 1]), lo: f(a + p), hi: f(b - p) };
+    return { ref, hosp, load: { ...load, bars: lbars }, week: V.weekLabel, asof: V.asof,
+      illness: V.illness.map(i => ({ ...i, barC: i.hot ? '#5b4aa8' : '#9d94c9', vsColor: i.hot ? '#c0503a' : '#77718f' })),
+      signals: sigs, sel, rp, acc: V.accuracy, sources: V.sources, legend: V.legend,
+      drv: V.drivers[dt],
+      dtabs: ['flu', 'covid', 'beds'].map(t => ({ label: V.drivers[t].label, pick: () => this.setState(set({ t })), ...chip(t === dt) })),
+      hosps: V.hospitals.map(h => ({ short: shorts[h.id], pick: () => this.setState(set({ h: h.id })), ...chip(h.id === hid) })),
+      metrics: [['ed', 'ER visits'], ['beds', 'Beds in use']].map(([m, l]) => ({ label: l, pick: () => this.setState(set({ m })), ...seg(m === met) })),
+      isOv: scr === 'ov', isDet: scr === 'det', isInfo: scr === 'info',
+      openInfo: () => go({ scr: 'info' }), back: () => go({ scr: 'ov' }) };
+  }
+
+  v4vals(px, mode, Vo) {
+    const base = this.v3vals(px, Vo), V4 = Component.V4, st = this.state, hid = st[px + 'h'] || 'imc';
+    const h = V4.heroes[hid], weeks = h.bars;
+    const tag = (b, i, n) => ({ tagD: i >= n - 2 ? 'block' : 'none', tagC: i === n - 1 ? '#5b4aa8' : '#a89ddc' });
+    const mk = (src, lab) => ({ ...src, bars: src.bars.map((b, i) => ({ ...b, ...tag(b, i, src.bars.length),
+      parts: (b.parts || []).map(p => ({ c: p.c, hh: (parseFloat(p.h) / (parseFloat(b.h) || 1) * 100).toFixed(2) + '%' })) })) });
+    let hero = h, stk = null, kicker = hid === 'ut' ? 'Beds in use, all of Utah' : 'Expected ER load';
+    if (mode === 'er') {
+      if (hid === 'ut') { stk = mk(V4.resp); hero = { ...V4.resp, bars: weeks }; kicker = 'Utah admissions by illness'; }
+      else { stk = mk(h.stack); hero = { ...h, stats: h.stack.stats }; kicker = 'ER visits by illness'; }
+    }
+    if (mode === 'resp') { stk = mk(V4.resp); hero = { ...V4.resp, bars: weeks }; kicker = 'Utah admissions by illness'; }
+    return { ...base, hero, stk, kicker };
+  }
+
+  static V7 = {
+    // Typical weekly count for each forecast; used for the share-based scores in 7a and 7b.
+    // Beds and ER visits: model miss ÷ model's own % miss. Flu and COVID admissions: estimated, replace with the export's mean.
+    level: { 'Utah flu admissions': 60, 'Utah COVID admissions': 75, 'Utah beds in use': 4367, 'Intermountain ER visits': 1700, 'Intermountain COVID admissions': 16, "Primary Children's ER visits": 814 },
+    typical: { flu: 31, covid: 73 },
+  };
+  v7vals(px, rich) {
+    const V = { ...Component.V2, ...Component.V6 }, base = this.v4vals(px, 'simple', V);
+    const LV = [{ n: 0, name: '' }, { n: 1, name: 'Low' }, { n: 2, name: 'Moderate' }, { n: 3, name: 'High' }, { n: 4, name: 'Very high' }];
+    const bars = base.hero.bars.slice(-7).map((b, i, a) => { const last = i === a.length - 1;
+      return { ...b, c: last ? '#5b4aa8' : '#d8d3ee', bd: '0', fw: last ? 700 : 500, fc: last ? '#2b2550' : '#8a85a3' }; });
+    const num = v => parseFloat(String(v).replace('−', '-'));
+    const signals = base.signals.map(s => {
+      const effs = (s.effects || []).slice().sort((a, b) => Math.abs(num(b.v)) - Math.abs(num(a.v)));
+      const e = effs[0];
+      if (!e || !s.hasEff) return { ...s, lvName: 'None', lvC: '#8a85a3', meter: [1, 2, 3, 4].map(() => ({ c: '#e9e6f3' })), ar: '', arC: '', arLabel: '', effT: '', effV: '', effSub: 'Shown for context; not used in the forecast' };
+      const v = num(e.v), key = /flu/i.test(e.t) ? 'flu' : 'covid', typ = Component.V7.typical[key];
+      const pct = Math.round(v / typ * 100), a = Math.abs(pct);
+      const n = a < 5 ? 1 : a < 25 ? 2 : a < 100 ? 3 : 4, up = v > 0;
+      const c = up ? '#5b4aa8' : '#c0503a';
+      const other = effs[1] && Math.abs(num(effs[1].v)) >= 3 ? ' · also ' + effs[1].v + ' ' + effs[1].t.replace('Flu', 'flu') : '';
+      return { ...s, lvName: LV[n].name, lvC: '#2b2550', meter: [1, 2, 3, 4].map(k => ({ c: k <= n ? '#46378f' : '#e9e6f3' })),
+        ar: up ? '↑' : '↓', arC: c, arLabel: up ? 'raises' : 'lowers', effT: e.t, effV: e.v,
+        effSub: (pct > 0 ? '+' : '−') + a + '% vs. a typical year' + other };
+    });
+    const pctS = x => Math.max(0, Math.round(x)) + '%';
+    const acc7 = Component.V5.acc2.map(r => {
+      const lvl = Component.V7.level[r.name], m = n => 100 * (1 - parseFloat(String(n).replace(/[±,]/g, '')) / lvl);
+      const vals = [m(r.lyMiss), m(r.lwMiss), m(r.miss)], best = Math.max(...vals.map(Math.round));
+      return { name: r.name.replace('Intermountain', 'Intermountain'), cells: vals.map((x, i) => { const top = Math.round(x) === best, me = i === 2;
+        return { v: pctS(x), w: pctS(x), fw: me ? 800 : 600, fg: me ? '#3d3275' : '#4a4466', bar: me ? '#5b4aa8' : '#a39dbd', bg: top ? '#efecfa' : 'transparent' }; }) };
+    });
+    return { ...base, hero: { ...base.hero, bars }, signals, acc7 };
+  }
+
+  v8vals(px) {
+    const base = this.v7vals(px, false), V8 = Component.V8, hid = this.state[px + 'h'] || 'imc';
+    const hosp = { ...base.hosp, place: V8.places[hid] };
+    const num = v => parseFloat(String(v).replace('−', '-'));
+    const mapSig = s => { const e = V8.eff[s.id];
+      return { ...s, effRows: e ? e.rows.map(r => ({ ...r, c: num(r.v) >= 0 ? '#5b4aa8' : '#c0503a' })) : [], hasEff: !!e, noEff: !e,
+        effNote: e ? e.note : 'Shown for context; the forecast does not use it.', hasOut: !!e, out: e ? V8.outcome[e.out] : { title: '', line: '', dash: '', whisk: '', dotX: 0, dotY: 0, from: '', to: '', fc: '' } }; };
+    const signals = base.signals.map(s => { const e = V8.eff[s.id]; if (!e) return mapSig(s);
+      const v = num(e.rows[0].v), typ = V8.typ[e.out] || 1, a = Math.abs(v / typ * 100), n = a < 5 ? 1 : a < 25 ? 2 : a < 100 ? 3 : 4;
+      return { ...mapSig(s), meter: [1, 2, 3, 4].map(k => ({ c: k <= n ? '#46378f' : '#e9e6f3' })), lvName: ['', 'Low', 'Moderate', 'High', 'Very high'][n],
+        ar: v > 0 ? '↑' : '↓', arC: v > 0 ? '#5b4aa8' : '#c0503a', arLabel: v > 0 ? 'raises' : 'lowers', effT: e.out === 'flu' ? 'Flu forecast' : 'COVID forecast' }; });
+    const fc = V8.fcChart[base.sel.id], sel = mapSig(base.sel);
+    const sel8 = fc ? { ...sel, line: fc.line, ly: fc.ly, from: fc.from, to: fc.to, fdash: fc.dash, fdotX: fc.dotX, fdotY: fc.dotY, fdotR: 4.5, hasFc: true, fcText: fc.fc, fcLabel: fc.label, curLabel: 'This season' }
+                    : { ...sel, fdash: '', fdotX: 0, fdotY: 0, fdotR: 0, hasFc: false, fcText: '', fcLabel: '' };
+    const illness = base.illness.map(i => ({ ...i, barC: '#5b4aa8' }));
+    return { ...base, hosp, hero: V8.heroes[hid], signals, sel: sel8, illness, acc8: V8.acc };
+  }
+
+  v9vals(px) {
+    const b = this.v8vals(px), st = this.state, hid = st[px + 'h'] || 'imc', met = st[px + 'm'] || 'ed', rk = hid === 'pch' ? 'pch' : 'imc';
+    return { ...b, rp9: { ...Component.V9.rp[rk][met] }, err9: Component.V9.err, rp: { ...b.rp, who: rk === 'pch' ? "Primary Children's" : 'Intermountain Medical Center' } };
+  }
+
+  renderVals() {
+    const C = Component, hMap = { '3 days': 3, '7 days': 7, '14 days': 14 };
+    const H = this.state.h ?? hMap[this.props.defaultHorizon] ?? 7;
+    const W = 358, CH = 150, day = k => new Date(2026, 11, 3 + k);
+    const colW = 100 / H;
+
+    const sigs = C.SIGNALS.map((s, i) => {
+      const p = s.pct[H], l = this.lv(p), ser = this.getSeries(s, i);
+      const last = ser.cur.slice(-30), mn = Math.min(...last), mx = Math.max(...last);
+      const on = s.id === this.state.sel;
+      const a = Math.min(s.lagA, H), b = Math.min(s.lagB + 1, H);
+      const pctText = p > 0 ? '+' + p + '%' : 'No change';
+      return { ...s, i, p, pctText, lvName: l.name, lvColor: l.c, meter: this.meter(l),
+        extra: 'in ' + s.lag, impactText: p > 0 ? pctText + ' ED · in ' + s.lag : 'No change expected',
+        bd: on ? '#b6aee0' : '#e8e6ef', rowBg: on ? '#f6f5fb' : 'transparent',
+        tl: (a * colW).toFixed(2) + '%', tw: (Math.max(0, b - a) * colW).toFixed(2) + '%',
+        windowText: s.lagA >= H ? 'Impact after this window · ' + s.when : 'Impact ' + s.when + ' · lead time ' + s.lag,
+        spark: this.path(last, 64, 30, mn, mx === mn ? mn + 1 : mx),
+        open: () => this.setState({ sel: s.id }, () => this.toTop(this.detailRef)),
+        open0: () => this.setState({ sel: s.id, screen0: 'detail' }, () => this.toTop(this.ref0)) };
+    });
+    const sorted = [...sigs].sort((a, b) => b.p - a.p || a.i - b.i);
+
+    const vals = C.CURVE.slice(0, H).map(m => Math.round(360 * m));
+    const maxV = Math.max(...vals), lo = 300, top = maxV + 12, peakI = vals.indexOf(maxV);
+    const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+    const totalPct = Math.round((avg / 360 - 1) * 100);
+    const ov = this.lvLoad(totalPct);
+    const bars = vals.map((v, i) => {
+      const d = C.DAYS[i % 7];
+      return { h: ((v - lo) / (top - lo) * 100).toFixed(1) + '%', c: i === peakI ? '#5b4aa8' : '#d8d3ee',
+        label: H === 14 ? (i % 2 ? '' : d.slice(0, 2)) : (i === 0 ? 'Today' : d), fw: i === peakI ? 700 : 500 };
+    });
+    const days = C.CURVE.slice(0, H).map((m, i) => {
+      const d = C.DAYS[i % 7];
+      return { c: this.lvLoad(Math.round((m - 1) * 100)).c, label: H === 14 ? d.slice(0, 1) : (i === 0 ? 'Today' : d), fw: i === 0 ? 700 : 500 };
+    });
+
+    const sel = sigs.find(s => s.id === this.state.sel) || sigs[0];
+    const ser = this.getSeries(sel, sel.i), n = this.state.range;
+    const cur = ser.cur.slice(-n), ly = ser.ly.slice(-n);
+    let mn = Math.min(...cur, ...ly), mx = Math.max(...cur, ...ly); const pad = (mx - mn) * 0.12; mn -= pad; mx += pad;
+    const line = this.path(cur, W, CH, mn, mx);
+    const chart = { line, ly: this.path(ly, W, CH, mn, mx), area: line + ` L${W} ${CH} L0 ${CH} Z`,
+      endY: (CH - (cur[cur.length - 1] - mn) / (mx - mn) * CH).toFixed(1),
+      from: this.fmt(day(-(n - 1)), { month: 'short', day: 'numeric' }) };
+    const done = this.state.done;
+    const selV = { ...sel,
+      readings: sel.readings.map(r => ({ label: r[0], value: r[1], note: r[2] })),
+      actions: sel.actions.map((t, k) => {
+        const key = sel.id + k, on = !!done[key];
+        return { text: t, check: on ? '✓' : '', box: on ? '#5b4aa8' : 'transparent', fg: on ? '#9a95b0' : '#2b2550', deco: on ? 'line-through' : 'none',
+          toggle: () => this.setState(st => ({ done: { ...st.done, [key]: !st.done[key] } })) };
+      }) };
+    const step = d => () => {
+      const ids = C.SIGNALS.map(s => s.id), j = ids.indexOf(sel.id);
+      this.setState({ sel: ids[(j + d + ids.length) % ids.length] }, () => this.toTop(this.detailRef));
+    };
+
+    const seg = on => ({ bg: on ? '#ffffff' : 'transparent', fg: on ? '#2b2550' : '#8a85a3', shadow: on ? '0 1px 2px rgba(43,37,80,.12), 0 0 0 1px rgba(43,37,80,.05)' : 'none' });
+    const top2 = sorted.slice(0, 2).map(s => s.name.toLowerCase());
+    const pd = day(peakI);
+    return {
+      ...this.v2vals(),
+      p3a: this.v3vals('a3'),
+      p3b: this.v3vals('b3'),
+      p4a: this.v4vals('a4', 'simple'),
+      p4b: this.v4vals('b4', 'er'),
+      p4c: this.v4vals('c4', 'resp'),
+      p5a: { ...this.v4vals('a5', 'simple'), ...Component.V5 },
+      p6a: this.v4vals('a6', 'simple', { ...Component.V2, ...Component.V6 }),
+      p6b: this.v3vals('b6', { ...Component.V2, ...Component.V6 }),
+      p7a: this.v7vals('a7', false),
+      p7b: this.v7vals('b7', true),
+      p8a: this.v8vals('a8'),
+      p9a: this.v9vals('a9'),
+      p9b: this.v9vals('b9'),
+      detailRef: this.detailRef, ref0: this.ref0,
+      sel: selV, chart, prev: step(-1), next: step(1),
+      isOv0: this.state.screen0 === 'overview', isDet0: this.state.screen0 === 'detail',
+      back0: () => this.setState({ screen0: 'overview' }, () => this.toTop(this.ref0)),
+      horizons: [3, 7, 14].map(h => ({ label: h + ' days', short: h + 'd', pick: () => this.setState({ h }), ...seg(h === H) })),
+      ranges: [30, 90].map(r => ({ label: r + 'd', pick: () => this.setState({ range: r }), ...seg(r === this.state.range) })),
+      horizonText: 'Next ' + H + ' days',
+      headA: C.HEAD[H][0], headB: C.HEAD[H][1],
+      overall: { ...ov, lower: ov.name.toLowerCase() },
+      totalText: '+' + totalPct + '%', avgVisits: avg,
+      peakDay: C.DAYS[peakI % 7], peakDate: this.fmt(pd, { month: 'short', day: 'numeric' }),
+      todayText: this.fmt(day(0), { weekday: 'short', month: 'short', day: 'numeric' }),
+      endDay: this.fmt(day(H - 1), { weekday: 'short', month: 'short', day: 'numeric' }),
+      endShort: this.fmt(day(H), { month: 'short', day: 'numeric' }),
+      driversText: top2[0][0].toUpperCase() + top2[0].slice(1) + ' and ' + top2[1] + ' are the main drivers. Busiest day is ' + this.fmt(pd, { weekday: 'long', month: 'short', day: 'numeric' }) + ', at about ' + maxV + ' ED visits against a typical 360.',
+      scale: C.LV.map(k => ({ name: k.name, bg: k.n <= ov.n ? k.c : '#eeecf3', mark: k.n === ov.n ? 1 : 0, fw: k.n === ov.n ? 700 : 500, fg: k.n === ov.n ? k.c : '#8a85a3' })),
+      bars, days, barGap: H === 14 ? '3px' : '6px',
+      basePct: ((360 - lo) / (top - lo) * 100).toFixed(1) + '%',
+      legend: C.LV.map(k => ({ name: k.name, c: k.c })),
+      gridBg: `repeating-linear-gradient(90deg, transparent 0, transparent calc(${colW}% - 1px), #ffffff calc(${colW}% - 1px), #ffffff ${colW}%)`,
+      signals: sorted,
+    };
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => mountDC(document.getElementById('screen'), Component, document.getElementById('app')));
+</script>
+</body>
+</html>

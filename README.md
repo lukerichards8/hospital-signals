@@ -70,3 +70,7 @@ Live forecast (made Dec 4, 2026, data through Nov 28): Utah flu admissions ~216 
 - Data is public; no keys needed. Google Trends must be downloaded through the browser (the API gets rate-limited).
 - NHSN reporting was voluntary May–Oct 2024: Utah hospitals reporting dropped from ~55 to as few as 2. Mask or normalize those weeks.
 - Scripts were written in a working folder where outputs lived at `data/proc/utah/` and raw downloads at `data/raw/` (raw data is not in this repo). Adjust paths if you rerun them.
+
+## Live demo
+
+`docs/index.html` is a standalone version of the current design (9b), served by GitHub Pages: no build step, no Claude Design needed. It reuses the design's markup and logic with a small runtime (`web/runtime.js`). Rebuild after updating the design or data: `python3 web/build_web.py`, then push. On a phone, open the link and "Add to Home Screen" for a full-screen app.
